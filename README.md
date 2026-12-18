@@ -1,0 +1,204 @@
+# Pomorsko dobro
+
+Flutter app (Android 8.0+ / iOS 16+) that maps beaches on Croatia's maritime
+domain and shows whether each one is **in general public use** (opća upotreba)
+or **under concession** (koncesija – borrowed from the state).
+
+## Features
+- Map of Croatia (OpenStreetMap), restricted to the Croatian coast/territory.
+- Every beach is a pin: **green / umbrella = public**, **blue / shop = public with
+  municipal permits** (dozvole: sunbed rental, kiosks…), **orange / key = concession**,
+  **grey / clock = concession expired** (counts as public again).
+- Several micro-locations on one parcel share a pin; tapping it shows a chooser.
+  Icons differ too, so the distinction doesn't rely on colour alone.
+- Tap a pin (or a drawn concession area) → bottom panel with status, what it
+  means for you, concessionaire, activity, validity (days remaining / expired),
+  area, grantor, decision number, cadastral parcels, facilities, directions,
+  and a button to check the parcel in the official OSS map.
+- Filter: All / Public / Concessions. Search by beach, place or concessionaire.
+- "?" explainer: maritime domain vs concession (Zakon o pomorskom dobru i
+  morskim lukama, NN 83/2023).
+- Cadastral parcels layer (layers button): real parcel outlines from DGU,
+  loaded at zoom ≥ 16. Tap a parcel → parcel number, cadastral municipality
+  code, area, link to OSS. Each beach panel also looks up the official parcel
+  under the beach live.
+- "My location" + distance to beach.
+
+## Run
+```bash
+flutter pub get
+flutter run                       # demo data
+flutter run --dart-define=BEACHES_URL=https://your.server/beaches.geojson --dart-define=DEMO_DATA=false
+```
+Built with Flutter 3.50 (Dart 3.14). Targets: `minSdk = 26` in `android/app/build.gradle.kts`,
+`IPHONEOS_DEPLOYMENT_TARGET = 16.0` in the Xcode project. Run `pod install`
+on a Mac before the first iOS build (also set `platform :ios, '16.0'` in the
+generated `ios/Podfile`).
+
+## Bundled data (real)
+`assets/data/beaches.geojson` = `tool/merge_geojson.py data/*/*.geojson` (outlines simplified to 0.5 m).
+
+### Istria: county beach concessions
+**50 of the 53 beach locations** in section III "Morske plaže" of Istria County's
+*Pregled važećih koncesija … na pomorskom dobru* (September 2026): 16 contracts held by
+Plava Laguna, Valamar, Maistra, Aminess, Arena and others, each with concessionaire,
+validity, decision (Službene novine IŽ) and parcels.
+
+- Pipeline: `tool/sources/istria_concessions.py` (PDF → CSV) → `tool/import_concessions.py`.
+  The files are in `data/istra/`.
+- **Cadastral municipality check.** Older contracts name only the town, and parcel
+  numbers repeat across municipalities. Each candidate k.o. is checked against DGU:
+  every parcel must exist, none may be more than 10 % smaller than the area granted on
+  it, and exact area matches confirm the choice. A neighbouring k.o. needs at least one
+  exact match. That check moved "Rezidencija Skiper" to Savudrija; the first guess had put it inland.
+  The evidence is written into each beach's note.
+- **Not imported (3):** Melia Coral (parcel 1226 is 111 m² in DGU, but the list grants
+  1,112 m², probably a typo), Park Umag (k.č. 1936/57, 1659/10) and Kanegra (k.č. 460/69).
+  Those parcels exist in no nearby cadastral municipality.
+- Ports, fish farms, aquagans and infrastructure (sections I, II, IV, V) are left out.
+
+### Lika-Senj and Šibenik-Knin: located beach concessions
+Three beaches from the counties' lists of concessions in force (see `docs/data-sources.md`),
+located from each concession *decision* in the county gazette:
+- **Zrće** (NAŠA IDEJA d.o.o., to 27.04.2037). The outline comes from the decision's HTRS96 boundary
+  points (`tool/sources/htrs_outline.py`); the land part and sea area match the decision's areas to
+  the m². The main parcels 1827/2–3 no longer exist after a resurvey, so they aren't drawn (see the note).
+- **Straško** (HADRIA d.o.o., to 16.06.2037). Parcels in k.o. Novalja. The 2017 decision allows fencing and entry fees.
+- **Spongiola, Krapanj** (KRAPANO d.o.o., 13.06.2019–13.06.2027). Parcels in k.o. Krapanj.
+
+The other eight on those lists are in `data/leads/`, each with the reason it wasn't imported:
+the concession has expired (Rača, Gračina, probably Lovišća and Podglavica) or the decision wasn't found
+(Planjka-Trinćel, Solaris, Adriatic, Plitka Vala).
+
+The importer also takes an optional `poligon` column: a WGS84 GeoJSON outline, used alongside or instead of parcels.
+
+### Grad Crikvenica: municipal permits
+**35 of the 39 micro-locations** from Crikvenica's
+*Plan upravljanja pomorskim dobrom 2024.–2028.*: 34 with planned permits, plus Kačjak,
+under concession until 13.07.2028. Each spot is drawn on its real DGU parcels.
+The plan lists **what may be permitted, not who holds the permits**, and it doesn't
+name the concessionaire for Kačjak.
+
+- Pipeline: `tool/sources/crikvenica_plan.py` (PDF → CSV) → `tool/import_concessions.py`
+  (CSV → GeoJSON). The CSV and import report are in `data/crikvenica/`.
+- The 4 spots not imported cite parcel numbers that aren't in today's register under
+  that cadastral municipality: Plaža hotela Kaštel (k.č. 9517), Plaža Jadranka (7807/6),
+  Plaža Bazeni Selce (7921/10), Plaža za pse Uvala Slana (7947/1, 7947/2). Add
+  `lat`/`lon` or corrected parcel numbers to the CSV to include them.
+- 4 parcels have been split since the plan (e.g. 8502 → 8502/1–4). The importer
+  detects this and uses all the sub-parcels.
+- Where the plan says "dio" (part of a parcel), the whole parcel is drawn, and the spot's
+  note says so.
+- A banner states the coverage. The invented demo set is still available:
+  `--dart-define=BEACHES_ASSET=assets/data/beaches.sample.geojson --dart-define=DEMO_DATA=true`.
+
+Re-create it:
+```bash
+pip install pdfplumber
+python3 tool/sources/crikvenica_plan.py plan.pdf -o data/crikvenica/crikvenica.csv
+python3 tool/import_concessions.py data/crikvenica/crikvenica.csv -o data/crikvenica/crikvenica.geojson
+python3 tool/sources/istria_concessions.py pregled.pdf -o data/istra/istra.csv
+python3 tool/import_concessions.py data/istra/istra.csv -o data/istra/istra.geojson
+python3 tool/merge_geojson.py data/crikvenica/*.geojson data/istra/*.geojson data/licko-senjska/*.geojson data/sibensko-kninska/*.geojson -o assets/data/beaches.geojson
+```
+
+## Where the data comes from (important)
+- **oss.uredjenazemlja.hr/map** is the land-registry / cadastre viewer. It has
+  parcels, not concessions. Its own services (`OssWebServices/wms|wfs`)
+  require a token issued by DGU (Državna geodetska uprava). The app therefore uses DGU's
+  **anonymous INSPIRE parcels WFS** (`api.uredjenazemlja.hr/services/inspire/cp/wfs`,
+  type `cp:CadastralParcel`, GeoJSON output), the same parcel data. Its WMS
+  counterpart is switched off on DGU's server ("Service WMS is disabled").
+  Override with `CADASTRE_WFS_URL`.
+- Measured Dec 2026: every WFS request takes ~15–17 s on DGU's side, whatever its
+  size. The app shows a progress bar, fetches a padded area and caches it.
+  For production, put parcel numbers into your beach GeoJSON (`cadastre`)
+  so the beach panel doesn't depend on that service.
+- **Concessions** are recorded in the Ministry of Finance's *Registar koncesija*
+  and in the counties' / cities' concession decisions and permits (koncesijska odobrenja).
+  No public GeoJSON of them exists, so the app reads a **GeoJSON file you host**
+  (`BEACHES_URL`), built from those registers plus the parcel geometry from the
+  cadastre.
+- `assets/data/beaches.sample.geojson` is **DEMO data**: approximate locations,
+  invented concessionaires and decision numbers. A banner says so in the app
+  until you build with `DEMO_DATA=false`.
+
+## Importing real concessions (`tool/import_concessions.py`)
+Turns a CSV export of concessions (Registar koncesija, county/city decisions,
+koncesijska odobrenja) into the GeoJSON the app reads. Python 3.9+, standard
+library only.
+
+```bash
+python3 tool/import_concessions.py --template > koncesije.csv   # blank template (also in tool/)
+python3 tool/import_concessions.py koncesije.csv -o beaches.geojson
+```
+Then host `beaches.geojson` and build the app with
+`--dart-define=BEACHES_URL=https://…/beaches.geojson --dart-define=DEMO_DATA=false`.
+
+What it does:
+- **Location from the cadastre:** for `ko` (name such as `Bol`, or code such as
+  `301558`) plus `kc` (one or more parcels, `753/1; 744/1`; use `3997@Dramalj; 9155@Crikvenica`
+  when one spot spans several cadastral municipalities; `dio 1442/1` marks a partly covered
+  parcel) it fetches the real parcel shapes from DGU. Pins go inside fully covered parcels
+  where possible, because a shared coastal parcel would stack several beaches on one point.
+  Parcels split since the source was written are found via their sub-parcels. A concession becomes a MultiPolygon with one tappable area
+  per parcel. Without parcels, `lat`/`lon` gives a point.
+- **Pin inside the parcel:** coastal parcels are often curved strips whose centre
+  lies in the sea, so the pin is placed at a computed point inside the largest parcel
+  (or at `lat`/`lon` if given).
+- **Accepts real-world exports:** `;`, `,` or tab separated; UTF-8 or Windows-1250;
+  Croatian or English headers with many spellings (`Naziv plaže`, `K.O.`, `K.Č.`,
+  `Datum isteka`, `Koncesionar`, `OIB`…); dates `31.12.2030.` or `2030-12-31`;
+  numbers `4.200,50`.
+- **Checks every row** and writes `<output>.report.md`. Errors skip the row:
+  no location, unknown or ambiguous cadastral municipality, impossible dates, concession
+  without holder, coordinates outside Croatia. Warnings keep the row:
+  expired concession, swapped lat/lon (fixed), duplicate id, parcel not found.
+  `--strict` exits with code 1 when there are errors (useful in CI).
+- **Statuses:** `javno`, `dozvola` (municipal permits; `koncesijsko odobrenje` is
+  read as this too), `koncesija`. Optional `dozvole` column (permitted activities,
+  separated by `|`) and `napomena` (caveats shown in the app).
+- **Fast re-runs:** DGU takes ~15 s per request, so parcels are fetched per cadastral
+  municipality, scoped to its bounding box (unscoped filters time out), and cached in `tool/.dgu_cache.json`. Re-runs only fetch new parcels;
+  `--offline` uses the cache only.
+
+Tests: `python3 -m unittest discover -s tool/tests` (offline, uses real DGU responses
+and rows from the Crikvenica PDF).
+
+## Data format
+GeoJSON FeatureCollection, WGS84. Geometry: `Point`, `Polygon` or `MultiPolygon`
+(every part is drawn and tappable). The pin goes at `properties.pin` (`[lon, lat]`)
+if present, else at the centre of the largest part.
+```json
+{
+  "type": "Feature",
+  "geometry": { "type": "Point", "coordinates": [16.6345, 43.2557] },
+  "properties": {
+    "id": "hr-sdz-bol-01",
+    "name": "…",
+    "status": "concession",            // or "public"
+    "place": "Bol", "municipality": "Općina Bol", "county": "Splitsko-dalmatinska županija",
+    "beachType": "uređena",            // or "prirodna"
+    "facilities": ["ležaljke", "tuš"],
+    "concession": {                    // only for status=concession
+      "holder": "…", "activity": "…",
+      "validFrom": "2022-01-01", "validTo": "2031-12-31",
+      "areaM2": 4200, "grantor": "…", "decision": "KLASA: …", "annualFee": "…"
+    },
+    "cadastre": [{ "ko": "Bol", "kc": "1234/5" }],
+    "source": "…", "updated": "2026-12-01"
+  }
+}
+```
+
+## Code map
+- `lib/config.dart` – endpoints and build-time switches
+- `lib/models/beach.dart` – model, GeoJSON parsing, point-in-polygon
+- `lib/data/beach_repository.dart` – remote GeoJSON with fallback to bundled asset
+- `lib/ui/map_screen.dart` – map, pins, search, filters, legend, layers, location
+- `lib/ui/beach_sheet.dart` – tap-to-open detail panel
+- `lib/ui/info_sheet.dart` – public vs concession explainer
+- `lib/data/cadastre_service.dart`, `lib/models/parcel.dart` – DGU parcels WFS
+- `test/widget_test.dart` – parsing, parcel fixture (real DGU response), detail panel
+- `test/live_cadastre_test.dart` – calls the real DGU service:
+  `LIVE=1 flutter test test/live_cadastre_test.dart`

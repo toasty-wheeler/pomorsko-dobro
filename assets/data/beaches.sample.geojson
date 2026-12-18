@@ -1,0 +1,538 @@
+{
+ "type": "FeatureCollection",
+ "name": "pomorsko_dobro_demo",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.6345,
+     43.2557
+    ]
+   },
+   "properties": {
+    "id": "hr-sdz-bol-01",
+    "name": "Demo plaža – Bol",
+    "status": "concession",
+    "place": "Bol",
+    "municipality": "Općina Bol",
+    "county": "Splitsko-dalmatinska županija",
+    "beachType": "uređena",
+    "facilities": [
+     "ležaljke",
+     "suncobrani",
+     "tuš"
+    ],
+    "source": "DEMO – izmišljeni podaci za razvoj aplikacije",
+    "updated": "2026-12-01",
+    "concession": {
+     "holder": "Demo koncesionar d.o.o. (primjer)",
+     "activity": "iznajmljivanje ležaljki i suncobrana",
+     "validFrom": "2022-01-01",
+     "validTo": "2031-12-31",
+     "areaM2": 4200,
+     "decision": "DEMO-KLASA: 342-01/22-01/001",
+     "grantor": "Splitsko-dalmatinska županija",
+     "annualFee": "primjer"
+    },
+    "cadastre": [
+     {
+      "ko": "Bol",
+      "kc": "DEMO/1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.013,
+     43.293
+    ]
+   },
+   "properties": {
+    "id": "hr-sdz-mak-01",
+    "name": "Demo plaža – Makarska",
+    "status": "concession",
+    "place": "Makarska",
+    "municipality": "Grad Makarska",
+    "county": "Splitsko-dalmatinska županija",
+    "beachType": "uređena",
+    "facilities": [
+     "ležaljke",
+     "bar",
+     "tuš",
+     "WC"
+    ],
+    "source": "DEMO – izmišljeni podaci za razvoj aplikacije",
+    "updated": "2026-12-01",
+    "concession": {
+     "holder": "Demo koncesionar d.o.o. (primjer)",
+     "activity": "ugostiteljstvo i rekreacija",
+     "validFrom": "2020-05-01",
+     "validTo": "2030-04-30",
+     "areaM2": 3100,
+     "decision": "DEMO-KLASA: 342-01/20-01/014",
+     "grantor": "Splitsko-dalmatinska županija"
+    },
+    "cadastre": [
+     {
+      "ko": "Makarska",
+      "kc": "DEMO/1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.923,
+     43.364
+    ]
+   },
+   "properties": {
+    "id": "hr-sdz-bre-01",
+    "name": "Demo plaža – Brela",
+    "status": "public",
+    "place": "Brela",
+    "municipality": "Općina Brela",
+    "county": "Splitsko-dalmatinska županija",
+    "beachType": "prirodna",
+    "facilities": [],
+    "source": "DEMO – izmišljeni podaci za razvoj aplikacije",
+    "updated": "2026-12-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.44,
+     43.17
+    ]
+   },
+   "properties": {
+    "id": "hr-sdz-hva-01",
+    "name": "Demo plaža – Hvar",
+    "status": "public",
+    "place": "Hvar",
+    "municipality": "Grad Hvar",
+    "county": "Splitsko-dalmatinska županija",
+    "beachType": "prirodna",
+    "facilities": [],
+    "source": "DEMO – izmišljeni podaci za razvoj aplikacije",
+    "updated": "2026-12-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.117,
+     42.64
+    ]
+   },
+   "properties": {
+    "id": "hr-ddz-ban-01",
+    "name": "Demo plaža – Dubrovnik istok",
+    "status": "concession",
+    "place": "Dubrovnik",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "beachType": "uređena",
+    "facilities": [
+     "ležaljke",
+     "bar"
+    ],
+    "source": "DEMO – izmišljeni podaci za razvoj aplikacije",
+    "updated": "2026-12-01",
+    "concession": {
+     "holder": "Demo koncesionar d.o.o. (primjer)",
+     "activity": "ugostiteljstvo",
+     "validFrom": "2014-06-01",
+     "validTo": "2024-05-31",
+     "areaM2": 2600,
+     "decision": "DEMO-KLASA: 342-01/14-01/007",
+     "grantor": "Dubrovačko-neretvanska županija"
+    },
+    "cadastre": [
+     {
+      "ko": "Dubrovnik",
+      "kc": "DEMO/1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.07,
+     42.656
+    ]
+   },
+   "properties": {
+    "id": "hr-ddz-lap-01",
+    "name": "Demo plaža – Lapad",
+    "status": "public",
+    "place": "Dubrovnik",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "beachType": "uređena",
+    "facilities": [
+     "tuš"
+    ],
+    "source": "DEMO – izmišljeni podaci za razvoj aplikacije",
+    "updated": "2026-12-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.238,
+     44.107
+    ]
+   },
+   "properties": {
+    "id": "hr-zdz-kol-01",
+    "name": "Demo plaža – Zadar",
+    "status": "public",
+    "place": "Zadar",
+    "municipality": "Grad Zadar",
+    "county": "Zadarska županija",
+    "beachType": "uređena",
+    "facilities": [
+     "tuš",
+     "WC"
+    ],
+    "source": "DEMO – izmišljeni podaci za razvoj aplikacije",
+    "updated": "2026-12-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.177,
+     44.244
+    ]
+   },
+   "properties": {
+    "id": "hr-zdz-nin-01",
+    "name": "Demo plaža – Nin",
+    "status": "public",
+    "place": "Nin",
+    "municipality": "Grad Nin",
+    "county": "Zadarska županija",
+    "beachType": "prirodna",
+    "facilities": [],
+    "source": "DEMO – izmišljeni podaci za razvoj aplikacije",
+    "updated": "2026-12-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.893,
+     43.735
+    ]
+   },
+   "properties": {
+    "id": "hr-szz-sib-01",
+    "name": "Demo plaža – Šibenik",
+    "status": "public",
+    "place": "Šibenik",
+    "municipality": "Grad Šibenik",
+    "county": "Šibensko-kninska županija",
+    "beachType": "uređena",
+    "facilities": [
+     "tuš"
+    ],
+    "source": "DEMO – izmišljeni podaci za razvoj aplikacije",
+    "updated": "2026-12-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.921,
+     43.585
+    ]
+   },
+   "properties": {
+    "id": "hr-szz-pri-01",
+    "name": "Demo plaža – Primošten",
+    "status": "concession",
+    "place": "Primošten",
+    "municipality": "Općina Primošten",
+    "county": "Šibensko-kninska županija",
+    "beachType": "uređena",
+    "facilities": [
+     "ležaljke",
+     "sportski rekviziti"
+    ],
+    "source": "DEMO – izmišljeni podaci za razvoj aplikacije",
+    "updated": "2026-12-01",
+    "concession": {
+     "holder": "Demo koncesionar d.o.o. (primjer)",
+     "activity": "sport i rekreacija",
+     "validFrom": "2023-03-01",
+     "validTo": "2028-02-28",
+     "areaM2": 1800,
+     "decision": "DEMO-KLASA: 342-01/23-01/003",
+     "grantor": "Šibensko-kninska županija"
+    },
+    "cadastre": [
+     {
+      "ko": "Primošten",
+      "kc": "DEMO/1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.841,
+     44.835
+    ]
+   },
+   "properties": {
+    "id": "hr-isz-pul-01",
+    "name": "Demo plaža – Pula",
+    "status": "public",
+    "place": "Pula",
+    "municipality": "Grad Pula",
+    "county": "Istarska županija",
+    "beachType": "prirodna",
+    "facilities": [],
+    "source": "DEMO – izmišljeni podaci za razvoj aplikacije",
+    "updated": "2026-12-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.595,
+     45.225
+    ]
+   },
+   "properties": {
+    "id": "hr-isz-por-01",
+    "name": "Demo plaža – Poreč",
+    "status": "concession",
+    "place": "Poreč",
+    "municipality": "Grad Poreč",
+    "county": "Istarska županija",
+    "beachType": "uređena",
+    "facilities": [
+     "ležaljke",
+     "bar",
+     "WC"
+    ],
+    "source": "DEMO – izmišljeni podaci za razvoj aplikacije",
+    "updated": "2026-12-01",
+    "concession": {
+     "holder": "Demo koncesionar d.o.o. (primjer)",
+     "activity": "turistička namjena (hotelska plaža)",
+     "validFrom": "2019-01-01",
+     "validTo": "2039-12-31",
+     "areaM2": 9500,
+     "decision": "DEMO-KLASA: 342-01/19-01/021",
+     "grantor": "Vlada Republike Hrvatske"
+    },
+    "cadastre": [
+     {
+      "ko": "Poreč",
+      "kc": "DEMO/1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.309,
+     45.338
+    ]
+   },
+   "properties": {
+    "id": "hr-pgz-opa-01",
+    "name": "Demo plaža – Opatija",
+    "status": "concession",
+    "place": "Opatija",
+    "municipality": "Grad Opatija",
+    "county": "Primorsko-goranska županija",
+    "beachType": "uređena",
+    "facilities": [
+     "ležaljke",
+     "bar",
+     "tuš"
+    ],
+    "source": "DEMO – izmišljeni podaci za razvoj aplikacije",
+    "updated": "2026-12-01",
+    "concession": {
+     "holder": "Demo koncesionar d.o.o. (primjer)",
+     "activity": "ugostiteljstvo i iznajmljivanje opreme",
+     "validFrom": "2021-04-01",
+     "validTo": "2036-03-31",
+     "areaM2": 5200,
+     "decision": "DEMO-KLASA: 342-01/21-01/005",
+     "grantor": "Primorsko-goranska županija"
+    },
+    "cadastre": [
+     {
+      "ko": "Opatija",
+      "kc": "DEMO/1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.753,
+     44.968
+    ]
+   },
+   "properties": {
+    "id": "hr-pgz-bas-01",
+    "name": "Demo plaža – Baška",
+    "status": "public",
+    "place": "Baška",
+    "municipality": "Općina Baška",
+    "county": "Primorsko-goranska županija",
+    "beachType": "prirodna",
+    "facilities": [
+     "tuš"
+    ],
+    "source": "DEMO – izmišljeni podaci za razvoj aplikacije",
+    "updated": "2026-12-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.883,
+     44.542
+    ]
+   },
+   "properties": {
+    "id": "hr-lsz-zrc-01",
+    "name": "Demo plaža – Novalja",
+    "status": "concession",
+    "place": "Novalja",
+    "municipality": "Grad Novalja",
+    "county": "Ličko-senjska županija",
+    "beachType": "uređena",
+    "facilities": [
+     "bar",
+     "ležaljke"
+    ],
+    "source": "DEMO – izmišljeni podaci za razvoj aplikacije",
+    "updated": "2026-12-01",
+    "concession": {
+     "holder": "Demo koncesionar d.o.o. (primjer)",
+     "activity": "ugostiteljstvo i zabava",
+     "validFrom": "2018-05-01",
+     "validTo": "2033-04-30",
+     "areaM2": 12000,
+     "decision": "DEMO-KLASA: 342-01/18-01/011",
+     "grantor": "Ličko-senjska županija"
+    },
+    "cadastre": [
+     {
+      "ko": "Novalja",
+      "kc": "DEMO/1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       16.4463,
+       43.5021
+      ],
+      [
+       16.448700000000002,
+       43.5021
+      ],
+      [
+       16.448700000000002,
+       43.5029
+      ],
+      [
+       16.4463,
+       43.5029
+      ],
+      [
+       16.4463,
+       43.5021
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "hr-sdz-spl-01",
+    "name": "Demo plaža – Split (poligon)",
+    "status": "concession",
+    "place": "Split",
+    "municipality": "Grad Split",
+    "county": "Splitsko-dalmatinska županija",
+    "beachType": "uređena",
+    "facilities": [
+     "ležaljke",
+     "tuš",
+     "WC"
+    ],
+    "source": "DEMO – izmišljeni podaci za razvoj aplikacije",
+    "updated": "2026-12-01",
+    "concession": {
+     "holder": "Demo koncesionar d.o.o. (primjer)",
+     "activity": "iznajmljivanje ležaljki",
+     "validFrom": "2024-01-01",
+     "validTo": "2029-12-31",
+     "areaM2": 2100,
+     "decision": "DEMO-KLASA: 342-01/24-01/002",
+     "grantor": "Grad Split (koncesijsko odobrenje)"
+    },
+    "cadastre": [
+     {
+      "ko": "Split",
+      "kc": "DEMO/2"
+     }
+    ]
+   }
+  }
+ ]
+}
