@@ -4,9 +4,13 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../config.dart';
 import '../data/cadastre_service.dart';
+import '../data/weather_service.dart';
 import '../models/parcel.dart';
 import '../models/beach.dart';
+import '../models/sea_quality.dart';
+import 'sea_quality_view.dart';
 import 'status_style.dart';
+import 'weather_view.dart';
 
 /// Detail panel opened when a beach is tapped on the map.
 Future<void> showBeachSheet(
@@ -14,6 +18,9 @@ Future<void> showBeachSheet(
   Beach beach, {
   LatLng? userLocation,
   CadastreService? cadastre,
+  SeaQuality? seaQuality,
+  WeatherService? weather,
+  VoidCallback? onGuide,
 }) {
   return showModalBottomSheet(
     context: context,
@@ -29,6 +36,14 @@ Future<void> showBeachSheet(
         userLocation: userLocation,
         controller: controller,
         cadastre: cadastre,
+        seaQuality: seaQuality,
+        weather: weather,
+        onGuide: onGuide == null
+            ? null
+            : () {
+                Navigator.pop(context);
+                onGuide();
+              },
       ),
     ),
   );
@@ -41,7 +56,19 @@ class BeachDetails extends StatelessWidget {
     this.userLocation,
     this.controller,
     this.cadastre,
+    this.seaQuality,
+    this.weather,
+    this.onGuide,
   });
+
+  /// Shows "Vrijeme i more" when given.
+  final WeatherService? weather;
+
+  /// Starts in-app guidance to the beach (works without internet).
+  final VoidCallback? onGuide;
+
+  /// Grades of the nearest IZOR testing site are shown when one is close.
+  final SeaQuality? seaQuality;
 
   /// When given, the official parcel under the beach is looked up live.
   final CadastreService? cadastre;
@@ -54,6 +81,7 @@ class BeachDetails extends StatelessWidget {
     final style = StatusStyle.of(beach);
     final text = Theme.of(context).textTheme;
     final c = beach.concession;
+    final sea = seaQuality?.nearest(beach.point);
     final distance = userLocation == null
         ? null
         : const Distance().as(LengthUnit.Meter, userLocation!, beach.point);
@@ -87,6 +115,22 @@ class BeachDetails extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         _MeaningBox(beach: beach, style: style),
+        if (weather != null) ...[
+          const SizedBox(height: 20),
+          Text('Vrijeme i more', style: text.titleMedium),
+          const SizedBox(height: 8),
+          WeatherSection(service: weather!, point: beach.point),
+        ],
+        if (sea != null) ...[
+          const SizedBox(height: 20),
+          Text('Kakvoća mora', style: text.titleMedium),
+          const SizedBox(height: 6),
+          SeaQualityTile(
+            site: sea.$1,
+            year: seaQuality!.year,
+            distanceMetres: sea.$2,
+          ),
+        ],
         if (c != null) ...[
           const SizedBox(height: 20),
           Text('Koncesija', style: text.titleMedium),
@@ -179,10 +223,16 @@ class BeachDetails extends StatelessWidget {
           spacing: 12,
           runSpacing: 8,
           children: [
-            FilledButton.icon(
+            if (onGuide != null)
+              FilledButton.icon(
+                onPressed: onGuide,
+                icon: const Icon(Icons.near_me),
+                label: const Text('Vodi me (i bez interneta)'),
+              ),
+            OutlinedButton.icon(
               onPressed: () => _navigate(beach.point),
               icon: const Icon(Icons.directions),
-              label: const Text('Upute do plaže'),
+              label: const Text('Google karte'),
             ),
             OutlinedButton.icon(
               onPressed: () => launchUrl(
@@ -251,6 +301,11 @@ class _MeaningBox extends StatelessWidget {
           'Plaža je javna (opća upotreba). Grad ovdje izdaje dozvole na '
           'pomorskom dobru za navedene usluge – npr. najam ležaljki ili kiosk. '
           'Dozvola daje pravo obavljati tu djelatnost, a ne pravo na cijelu plažu.';
+    } else if (style == StatusStyle.unknown) {
+      msg =
+          'Plaža je ucrtana, ali njezin pravni status još nije unesen u '
+          'aplikaciju. Po zakonu su plaže javne osim dijelova danih u '
+          'koncesiju ili pod dozvolom – za ovu plažu to još ne znamo.';
     } else if (style == StatusStyle.expired) {
       msg =
           'Koncesija je istekla. Prostor je ponovno u općoj upotrebi dok se '

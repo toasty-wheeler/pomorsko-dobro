@@ -72,6 +72,43 @@ Future<void> showInfoSheet(BuildContext context) {
                   'prikazuje kao opća upotreba.',
             ],
           ),
+          SizedBox(height: 12),
+          _StatusCard(
+            style: StatusStyle.unknown,
+            title: 'Bez podataka o statusu',
+            points: [
+              'Plaža postoji (OpenStreetMap ili točka ispitivanja mora), ali '
+                  'njezine koncesije i dozvole još nisu unesene.',
+              'Zato je ne prikazujemo kao javnu – moguće je da je dio plaže '
+                  'u koncesiji ili pod dozvolom.',
+            ],
+          ),
+          SizedBox(height: 20),
+          _Title('Kakvoća mora'),
+          _P(
+            'Gumb s kapljicom prikazuje točke na kojima Institut za '
+            'oceanografiju i ribarstvo (IZOR) od sredine svibnja do kraja '
+            'rujna ispituje more za kupanje. Boja je godišnja ocjena: plava '
+            'izvrsna, zelena dobra, žuta zadovoljavajuća, crvena '
+            'nezadovoljavajuća. Detalji plaže prikazuju najbližu točku '
+            '(do 500 m).',
+          ),
+          SizedBox(height: 20),
+          _Title('Filteri, vrijeme i vođenje'),
+          _P(
+            'Filteri: vrsta plaže (pijesak, šljunak, stijene, uređena obala), '
+            'sadržaji (naturistička, za pse, pristupačna, spasilac, tuš) i '
+            'izvrsno more. Podaci dolaze iz OpenStreetMapa i nisu potpuni.',
+          ),
+          _P(
+            'Detalji plaže prikazuju vrijeme, temperaturu mora, vjetar i '
+            'valove za 5 dana (Open-Meteo) – za to treba internet.',
+          ),
+          _P(
+            '„Vodi me“ prati GPS i pokazuje udaljenost i smjer do plaže, i '
+            'bez interneta. Karta radi bez interneta za područja koja ste '
+            'već pregledali: dijelovi karte spremaju se na uređaj.',
+          ),
           SizedBox(height: 20),
           _P(
             'Pravni okvir: Zakon o pomorskom dobru i morskim lukama '

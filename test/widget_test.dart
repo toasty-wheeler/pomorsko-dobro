@@ -1,10 +1,13 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:pomorsko_dobro/data/beach_repository.dart';
 import 'package:pomorsko_dobro/data/cadastre_service.dart';
+import 'package:pomorsko_dobro/data/sea_quality_service.dart';
+import 'package:pomorsko_dobro/models/sea_quality.dart';
 import 'package:pomorsko_dobro/models/beach.dart';
 import 'package:pomorsko_dobro/ui/beach_sheet.dart';
 import 'package:pomorsko_dobro/ui/map_screen.dart';
@@ -165,7 +168,7 @@ void main() {
     });
 
     test('every spot has parcels and a pin inside its area, in its region', () {
-      for (final b in beaches) {
+      for (final b in beaches.where((b) => b.hasStatus)) {
         expect(b.areas, isNotEmpty, reason: b.id);
         expect(b.areaContains(b.point), isTrue, reason: b.id);
       }
@@ -218,7 +221,12 @@ void main() {
     addTearDown(tester.view.reset);
     final data = File('assets/data/beaches.geojson').readAsStringSync();
     await tester.pumpWidget(
-      MaterialApp(home: MapScreen(repository: _StaticRepo(data))),
+      MaterialApp(
+        home: MapScreen(
+          repository: _StaticRepo(data),
+          seaQuality: _NoSea(),
+        ),
+      ),
     );
     await tester.pumpAndSettle();
     // Five Selce micro-locations share one parcel, hence one pin.
@@ -243,6 +251,49 @@ void main() {
     expect(find.text('Plaža Maslina'), findsOneWidget);
     expect(find.text('Javno – s dozvolama za usluge'), findsOneWidget);
   });
+  testWidgets('tapping a beach without status (a dot) opens its sheet', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final data = File('assets/data/beaches.geojson').readAsStringSync();
+    final beaches = BeachRepository.parse(data);
+    // A point-only beach (IZOR site) with a name no other beach shares.
+    final target = beaches.firstWhere(
+      (b) =>
+          b.id.startsWith('izor-') &&
+          beaches.where((o) => o.name == b.name).length == 1,
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MapScreen(repository: _StaticRepo(data), seaQuality: _NoSea()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    // Search opens it once (and centres the map on it)...
+    await tester.enterText(find.byType(TextField), target.name);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ListTile, target.name).first);
+    await tester.pumpAndSettle();
+    expect(find.text('Status nije unesen'), findsOneWidget);
+    Navigator.of(tester.element(find.text('Status nije unesen'))).pop();
+    await tester.pumpAndSettle();
+    expect(find.text('Status nije unesen'), findsNothing);
+    // ...then a tap on its dot in the middle of the map opens it again.
+    final map = tester.getRect(find.byType(FlutterMap));
+    await tester.tapAt(map.center);
+    // flutter_map reports a single tap only after the double-tap timeout.
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
+    expect(find.text('Status nije unesen'), findsOneWidget);
+    expect(find.text(target.name), findsWidgets);
+  });
+}
+
+class _NoSea extends SeaQualityService {
+  @override
+  Future<SeaQuality> load({DateTime? now}) async => SeaQuality.empty;
 }
 
 class _StaticRepo extends BeachRepository {

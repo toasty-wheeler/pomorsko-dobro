@@ -37,7 +37,16 @@ class StatusStyle {
     'Istekla',
   );
 
+  /// Sand brown: clearly a beach, clearly not one of the legal statuses.
+  static const unknown = StatusStyle(
+    Color(0xFF9A6B2F),
+    Icons.help_outline,
+    'Status nije unesen',
+    'Bez podataka',
+  );
+
   static StatusStyle of(Beach b) {
+    if (b.status == BeachStatus.unknown) return unknown;
     if (b.status == BeachStatus.permit) return permit;
     if (!b.isConcession) return public;
     if (b.concession?.isExpired() ?? false) return expired;

@@ -12,7 +12,12 @@ enum BeachStatus {
   /// Still general use, but the city/municipality issues permits here
   /// (dozvola na pomorskom dobru, formerly koncesijsko odobrenje) for
   /// services such as sunbed rental or a kiosk.
-  permit;
+  permit,
+
+  /// A beach we know exists (OpenStreetMap, IZOR testing site) but whose
+  /// legal status has not been imported yet. Not shown as public: most
+  /// stretches of coast have concessions or permits somewhere.
+  unknown;
 
   static BeachStatus parse(Object? v) {
     switch ('$v'.toLowerCase()) {
@@ -23,9 +28,40 @@ enum BeachStatus {
       case 'dozvola':
       case 'koncesijsko_odobrenje':
         return BeachStatus.permit;
+      case 'unknown':
+      case 'nepoznato':
+        return BeachStatus.unknown;
       default:
         return BeachStatus.public;
     }
+  }
+}
+
+/// Surface and amenities used by the filters (codes written by
+/// tool/sources/coast_beaches.py from OpenStreetMap tags).
+enum BeachFeature {
+  sand('sand', 'Pijesak', surface: true),
+  pebble('pebble', 'Šljunak', surface: true),
+  rock('rock', 'Stijene', surface: true),
+  paved('paved', 'Uređena obala', surface: true),
+  naturist('naturist', 'Naturistička'),
+  dogs('dogs', 'Za pse'),
+  wheelchair('wheelchair', 'Pristupačna'),
+  lifeguard('lifeguard', 'Spasilac'),
+  shower('shower', 'Tuš');
+
+  const BeachFeature(this.code, this.label, {this.surface = false});
+  final String code;
+  final String label;
+
+  /// Surfaces are alternatives (pijesak OR šljunak); amenities add up.
+  final bool surface;
+
+  static BeachFeature? fromCode(Object? c) {
+    for (final f in values) {
+      if (f.code == c) return f;
+    }
+    return null;
   }
 }
 
@@ -95,6 +131,9 @@ class Beach {
   final String? beachType;
   final List<String> facilities;
 
+  /// Filterable surface/amenities (subset of what [facilities] describes).
+  final Set<BeachFeature> features;
+
   /// Permitted activities, e.g. "suncobrani, ležaljke (120 kom, 5 godina)".
   final List<String> permits;
 
@@ -123,6 +162,7 @@ class Beach {
     this.county,
     this.beachType,
     this.facilities = const [],
+    this.features = const {},
     this.permits = const [],
     this.note,
     this.concession,
@@ -132,6 +172,8 @@ class Beach {
   });
 
   bool get isConcession => status == BeachStatus.concession;
+
+  bool get hasStatus => status != BeachStatus.unknown;
 
   /// A concession whose term has ended returns to general (public) use.
   BeachStatus effectiveStatus([DateTime? now]) =>
@@ -187,6 +229,10 @@ class Beach {
       facilities: ((props['facilities'] as List?) ?? const [])
           .map((e) => '$e')
           .toList(),
+      features: {
+        for (final c in (props['features'] as List?) ?? const [])
+          ?BeachFeature.fromCode(c),
+      },
       concession: concessionJson is Map
           ? Concession.fromJson(concessionJson.cast<String, dynamic>())
           : null,

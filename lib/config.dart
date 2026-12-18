@@ -21,9 +21,9 @@ class AppConfig {
   static const coverageNote = String.fromEnvironment(
     'COVERAGE_NOTE',
     defaultValue:
-        'Zasad: županijske koncesije na plažama u Istri, Zrće i Straško '
-        '(Novalja), plaža Spongiola (Krapanj) i dozvole Grada Crikvenice. '
-        'Ostala obala još nije unesena.',
+        'Status (koncesija/dozvole) zasad imaju: županijske koncesije u Istri, '
+        'Zrće i Straško (Novalja), Spongiola (Krapanj) i dozvole Grada '
+        'Crikvenice. Ostale plaže su prikazane smeđe, bez podataka o statusu.',
   );
 
   /// Cadastral parcels (Državna geodetska uprava, INSPIRE CP WFS for
@@ -41,6 +41,39 @@ class AppConfig {
   /// Public OSS map, opened from the detail sheet so users can check
   /// the official parcel record themselves.
   static const ossMapUrl = 'https://oss.uredjenazemlja.hr/map';
+
+  /// Bathing-water quality (IZOR). The app asks for the annual grade under
+  /// the Croatian regulation (p_ciklus=-1) of the current season.
+  static const seaQualityUrl = String.fromEnvironment(
+    'SEA_QUALITY_URL',
+    defaultValue: 'https://vrtlac.izor.hr/ords/kakvoca/kakvoce_sve_json',
+  );
+  static Uri seaQualityUri(int year) => Uri.parse(seaQualityUrl).replace(
+    queryParameters: {
+      'p_jezik': 'hr',
+      'p_god': '$year',
+      'p_usif': '',
+      'p_ciklus': '-1',
+    },
+  );
+  static const seaQualityAsset = 'assets/data/sea_quality.json';
+
+  /// IZOR's public page for one testing site (all samples of the season).
+  static Uri seaSiteUri(int siteId, int year) => Uri.parse(
+    'https://vrtlac.izor.hr/kakvoca/index.html'
+    '?p_god=$year&p_ciklus=-1&p_lok_id=$siteId',
+  );
+
+  /// Weather and sea forecast (Open-Meteo: free, no key, non-commercial
+  /// use; a commercial release needs their paid plan or another provider).
+  static const weatherUrl = String.fromEnvironment(
+    'WEATHER_URL',
+    defaultValue: 'https://api.open-meteo.com/v1/forecast',
+  );
+  static const marineUrl = String.fromEnvironment(
+    'MARINE_URL',
+    defaultValue: 'https://marine-api.open-meteo.com/v1/marine',
+  );
 
   /// Base map tiles.
   static const baseTilesUrl = String.fromEnvironment(

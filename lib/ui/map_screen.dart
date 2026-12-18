@@ -9,20 +9,34 @@ import 'dart:async';
 
 import '../data/beach_repository.dart';
 import '../data/cadastre_service.dart';
+import '../data/sea_quality_service.dart';
+import '../data/weather_service.dart';
+import '../models/guide.dart';
 import '../models/parcel.dart';
 import '../models/beach.dart';
+import '../models/sea_quality.dart';
 import 'beach_sheet.dart';
+import 'filter_sheet.dart';
 import 'info_sheet.dart';
+import 'sea_quality_view.dart';
 import 'status_style.dart';
 
-enum BeachFilter { all, public, permit, concession }
+enum BeachFilter { all, public, permit, concession, unknown }
 
 class MapScreen extends StatefulWidget {
-  const MapScreen({super.key, this.repository, this.cadastre});
+  const MapScreen({
+    super.key,
+    this.repository,
+    this.cadastre,
+    this.seaQuality,
+    this.weather,
+  });
 
   /// Injectable for tests.
+  final WeatherService? weather;
   final BeachRepository? repository;
   final CadastreService? cadastre;
+  final SeaQualityService? seaQuality;
 
   @override
   State<MapScreen> createState() => _MapScreenState();
@@ -51,8 +65,20 @@ class _MapScreenState extends State<MapScreen> {
   String? _warning;
   BeachFilter _filter = BeachFilter.all;
   bool _showCadastre = false;
+  bool _showSea = false;
+  SeaQuality _sea = SeaQuality.empty;
   LatLng? _me;
   bool _bannerClosed = false;
+  BeachFilters _filters = const BeachFilters();
+
+  /// Beaches whose nearest IZOR site (≤ 500 m) is graded excellent.
+  Set<String> _excellent = const {};
+
+  late final WeatherService _weather = widget.weather ?? WeatherService();
+
+  /// Offline guidance: GPS stream towards [_guideTo].
+  Beach? _guideTo;
+  StreamSubscription<Position>? _guideSub;
 
   String get _bannerText => [
     if (AppConfig.demoData)
@@ -74,6 +100,7 @@ class _MapScreenState extends State<MapScreen> {
   void initState() {
     super.initState();
     _load();
+    _loadSea();
     _search.addListener(() => setState(() {}));
     _searchFocus.addListener(() => setState(() {}));
   }
@@ -83,6 +110,7 @@ class _MapScreenState extends State<MapScreen> {
     _search.dispose();
     _searchFocus.dispose();
     _parcelDebounce?.cancel();
+    _guideSub?.cancel();
     super.dispose();
   }
 
@@ -94,12 +122,26 @@ class _MapScreenState extends State<MapScreen> {
       setState(() {
         _beaches = res.beaches;
         _warning = res.warning;
+        if (_sea.sites.isNotEmpty) _excellent = _excellentIds();
       });
       _frameData();
     } catch (_) {
       if (mounted) setState(() => _warning = 'Podaci o plažama nisu učitani.');
     } finally {
       if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _loadSea() async {
+    try {
+      final q = await (widget.seaQuality ?? SeaQualityService()).load();
+      if (!mounted) return;
+      setState(() {
+        _sea = q;
+        _excellent = _excellentIds();
+      });
+    } catch (_) {
+      // Sea quality is extra information; the map works without it.
     }
   }
 
@@ -120,13 +162,23 @@ class _MapScreenState extends State<MapScreen> {
     }
   }
 
-  bool _matchesFilter(Beach b) {
+  Set<String> _excellentIds() => {
+    for (final b in _beaches)
+      if (_sea.nearest(b.point)?.$1.grade == SeaGrade.excellent) b.id,
+  };
+
+  bool _matchesFilter(Beach b) =>
+      _matchesStatus(b) &&
+      _filters.matches(b, hasExcellentSea: _excellent.contains(b.id));
+
+  bool _matchesStatus(Beach b) {
     final s = b.effectiveStatus();
     return switch (_filter) {
       BeachFilter.all => true,
       BeachFilter.public => s == BeachStatus.public,
       BeachFilter.permit => s == BeachStatus.permit,
       BeachFilter.concession => s == BeachStatus.concession,
+      BeachFilter.unknown => s == BeachStatus.unknown,
     };
   }
 
@@ -206,7 +258,113 @@ class _MapScreenState extends State<MapScreen> {
   void _open(Beach b) {
     _searchFocus.unfocus();
     _map.move(b.point, _map.camera.zoom < 13 ? 14 : _map.camera.zoom);
-    showBeachSheet(context, b, userLocation: _me, cadastre: _cadastre);
+    showBeachSheet(
+      context,
+      b,
+      userLocation: _me,
+      cadastre: _cadastre,
+      seaQuality: _sea,
+      weather: _weather,
+      onGuide: () => _startGuide(b),
+    );
+  }
+
+  Future<void> _openFilters() async {
+    final f = await showFilterSheet(
+      context,
+      initial: _filters,
+      seaAvailable: _sea.sites.isNotEmpty,
+      countMatches: (f) => _beaches
+          .where(
+            (b) =>
+                _matchesStatus(b) &&
+                f.matches(b, hasExcellentSea: _excellent.contains(b.id)),
+          )
+          .length,
+    );
+    if (f != null && mounted) setState(() => _filters = f);
+  }
+
+  /// Asks for location; null (after telling the user why) when unavailable.
+  Future<bool> _locationAllowed() async {
+    final messenger = ScaffoldMessenger.of(context);
+    if (!await Geolocator.isLocationServiceEnabled()) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Uključite lokaciju na uređaju.')),
+      );
+      return false;
+    }
+    var perm = await Geolocator.checkPermission();
+    if (perm == LocationPermission.denied) {
+      perm = await Geolocator.requestPermission();
+    }
+    if (perm == LocationPermission.denied ||
+        perm == LocationPermission.deniedForever) {
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Bez dozvole za lokaciju ne možemo vas prikazati.'),
+        ),
+      );
+      return false;
+    }
+    return true;
+  }
+
+  /// Follows GPS towards the beach. GPS needs no internet, and the map
+  /// tiles already viewed stay in the on-device cache.
+  Future<void> _startGuide(Beach b) async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      if (!await _locationAllowed() || !mounted) return;
+      await _guideSub?.cancel();
+      setState(() => _guideTo = b);
+      _guideSub =
+          Geolocator.getPositionStream(
+            locationSettings: const LocationSettings(
+              accuracy: LocationAccuracy.high,
+              distanceFilter: 5,
+            ),
+          ).listen(
+            (pos) {
+              if (!mounted) return;
+              final me = LatLng(pos.latitude, pos.longitude);
+              final first = _me == null;
+              setState(() => _me = me);
+              if (first) _frameGuide();
+            },
+            onError: (_) => messenger.showSnackBar(
+              const SnackBar(content: Text('Lokacija trenutno nije dostupna.')),
+            ),
+          );
+      _frameGuide();
+    } catch (_) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Lokacija trenutno nije dostupna.')),
+      );
+    }
+  }
+
+  void _frameGuide() {
+    final to = _guideTo;
+    if (to == null) return;
+    final me = _me;
+    if (me == null) {
+      _map.move(to.point, 14);
+      return;
+    }
+    _map.fitCamera(
+      CameraFit.bounds(
+        bounds: LatLngBounds.fromPoints([me, to.point]),
+        padding: const EdgeInsets.fromLTRB(48, 260, 48, 160),
+        maxZoom: 17,
+      ),
+    );
+  }
+
+  void _stopGuide() {
+    _guideSub?.cancel();
+    _guideSub = null;
+    setState(() => _guideTo = null);
   }
 
   void _onCameraChanged() {
@@ -271,6 +429,13 @@ class _MapScreenState extends State<MapScreen> {
     final hits = _visible.where((b) => b.areaContains(p)).toList();
     if (hits.length == 1) return _open(hits.single);
     if (hits.length > 1) return _choose(hits);
+    if (_dotAt(p) case final hit?) {
+      return switch (hit) {
+        Beach b => _openAt(b),
+        SeaSite s => showSeaSiteSheet(context, s, _sea.year),
+        _ => null,
+      };
+    }
     if (_showCadastre) {
       for (final parcel in _parcels) {
         if (parcel.contains(p)) {
@@ -281,28 +446,37 @@ class _MapScreenState extends State<MapScreen> {
     }
   }
 
+  /// Beach dot or sea-quality dot within finger reach of [p], nearest first.
+  Object? _dotAt(LatLng p) {
+    final camera = _map.camera;
+    final tap = camera.latLngToScreenOffset(p);
+    const reach = 18.0;
+    Object? best;
+    var bestD = reach;
+    void consider(Object o, LatLng at) {
+      if ((at.latitude - p.latitude).abs() > 0.5) return; // cheap reject
+      final d = (camera.latLngToScreenOffset(at) - tap).distance;
+      if (d <= bestD) {
+        best = o;
+        bestD = d;
+      }
+    }
+
+    if (_showSea) {
+      for (final s in _sea.sites) {
+        consider(s, s.point);
+      }
+    }
+    for (final b in _visible) {
+      if (!b.hasStatus) consider(b, b.point);
+    }
+    return best;
+  }
+
   Future<void> _locate() async {
     final messenger = ScaffoldMessenger.of(context);
     try {
-      if (!await Geolocator.isLocationServiceEnabled()) {
-        messenger.showSnackBar(
-          const SnackBar(content: Text('Uključite lokaciju na uređaju.')),
-        );
-        return;
-      }
-      var perm = await Geolocator.checkPermission();
-      if (perm == LocationPermission.denied) {
-        perm = await Geolocator.requestPermission();
-      }
-      if (perm == LocationPermission.denied ||
-          perm == LocationPermission.deniedForever) {
-        messenger.showSnackBar(
-          const SnackBar(
-            content: Text('Bez dozvole za lokaciju ne možemo vas prikazati.'),
-          ),
-        );
-        return;
-      }
+      if (!await _locationAllowed()) return;
       final pos = await Geolocator.getCurrentPosition();
       if (!mounted) return;
       final me = LatLng(pos.latitude, pos.longitude);
@@ -318,6 +492,8 @@ class _MapScreenState extends State<MapScreen> {
   @override
   Widget build(BuildContext context) {
     final visible = _visible;
+    final known = visible.where((b) => b.hasStatus).toList();
+    final others = visible.where((b) => !b.hasStatus).toList();
     return Scaffold(
       body: Stack(
         children: [
@@ -358,9 +534,10 @@ class _MapScreenState extends State<MapScreen> {
                       ),
                   ],
                 ),
+              _OtherBeachesLayer(beaches: others),
               PolygonLayer(
                 polygons: [
-                  for (final b in visible)
+                  for (final b in known)
                     for (final ring in b.areas)
                       Polygon(
                         points: ring,
@@ -372,7 +549,7 @@ class _MapScreenState extends State<MapScreen> {
               ),
               MarkerLayer(
                 markers: [
-                  for (final b in visible)
+                  for (final b in known)
                     Marker(
                       point: b.point,
                       width: 44,
@@ -380,6 +557,22 @@ class _MapScreenState extends State<MapScreen> {
                       alignment: Alignment.topCenter,
                       child: _BeachPin(beach: b, onTap: () => _openAt(b)),
                     ),
+                ],
+              ),
+              if (_showSea) _SeaLayer(sites: _sea.sites),
+              if (_guideTo != null && _me != null)
+                PolylineLayer(
+                  polylines: [
+                    Polyline(
+                      points: [_me!, _guideTo!.point],
+                      strokeWidth: 4,
+                      color: const Color(0xFF1D6FD1),
+                      pattern: StrokePattern.dashed(segments: const [12, 8]),
+                    ),
+                  ],
+                ),
+              MarkerLayer(
+                markers: [
                   if (_me != null)
                     Marker(
                       point: _me!,
@@ -393,9 +586,11 @@ class _MapScreenState extends State<MapScreen> {
                 child: ExpandableAttributionLayer(
                   alignment: Alignment.bottomLeft,
                   expandedBuilder: (context) => Text(
-                    _showCadastre
-                        ? '© OpenStreetMap suradnici · Katastar © DGU'
-                        : '© OpenStreetMap suradnici',
+                    [
+                      '© OpenStreetMap suradnici',
+                      if (_showCadastre) 'Katastar © DGU',
+                      if (_showSea) 'Kakvoća mora © IZOR',
+                    ].join(' · '),
                   ),
                 ),
               ),
@@ -418,7 +613,18 @@ class _MapScreenState extends State<MapScreen> {
                   _FilterChips(
                     value: _filter,
                     onChanged: (f) => setState(() => _filter = f),
+                    extraCount: _filters.count,
+                    onMore: _openFilters,
                   ),
+                  if (_guideTo != null) ...[
+                    const SizedBox(height: 8),
+                    _GuideCard(
+                      beach: _guideTo!,
+                      me: _me,
+                      onStop: _stopGuide,
+                      onFrame: _frameGuide,
+                    ),
+                  ],
                   if (!_bannerClosed && _bannerText.isNotEmpty) ...[
                     const SizedBox(height: 8),
                     _Banner(
@@ -442,13 +648,36 @@ class _MapScreenState extends State<MapScreen> {
           Positioned(
             left: 12,
             bottom: 40,
-            child: SafeArea(child: _Legend(beaches: _beaches)),
+            child: SafeArea(
+              child: _Legend(
+                beaches: _beaches,
+                seaYear: _showSea ? _sea.year : null,
+              ),
+            ),
           ),
         ],
       ),
       floatingActionButton: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          FloatingActionButton.small(
+            heroTag: 'sea',
+            tooltip: 'Kakvoća mora',
+            onPressed: () {
+              setState(() => _showSea = !_showSea);
+              if (_showSea && _sea.sites.isEmpty) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Podaci o kakvoći mora još se učitavaju.'),
+                  ),
+                );
+              }
+            },
+            child: Icon(
+              _showSea ? Icons.water_drop : Icons.water_drop_outlined,
+            ),
+          ),
+          const SizedBox(height: 12),
           FloatingActionButton.small(
             heroTag: 'cadastre',
             tooltip: 'Katastarske čestice',
@@ -482,6 +711,77 @@ class _MapScreenState extends State<MapScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Beaches without a legal status: light dots at every zoom (thousands of
+/// them, so no widget pins), plus their outlines once zoomed in.
+class _OtherBeachesLayer extends StatelessWidget {
+  const _OtherBeachesLayer({required this.beaches});
+  final List<Beach> beaches;
+
+  @override
+  Widget build(BuildContext context) {
+    final camera = MapCamera.of(context);
+    final zoom = camera.zoom;
+    final view = camera.visibleBounds;
+    final inView = [
+      for (final b in beaches)
+        if (view.contains(b.point)) b,
+    ];
+    final color = StatusStyle.unknown.color;
+    return Stack(
+      children: [
+        if (zoom >= 13)
+          PolygonLayer(
+            polygons: [
+              for (final b in inView)
+                for (final ring in b.areas)
+                  Polygon(
+                    points: ring,
+                    color: color.withValues(alpha: 0.18),
+                    borderColor: color,
+                    borderStrokeWidth: 1.5,
+                  ),
+            ],
+          ),
+        CircleLayer(
+          circles: [
+            for (final b in inView)
+              CircleMarker(
+                point: b.point,
+                radius: zoom < 9 ? 2.5 : (zoom < 12 ? 4 : 6),
+                color: color,
+                borderColor: Colors.white,
+                borderStrokeWidth: zoom < 9 ? 0 : 1.5,
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// IZOR testing sites coloured by their annual grade.
+class _SeaLayer extends StatelessWidget {
+  const _SeaLayer({required this.sites});
+  final List<SeaSite> sites;
+
+  @override
+  Widget build(BuildContext context) {
+    final zoom = MapCamera.of(context).zoom;
+    return CircleLayer(
+      circles: [
+        for (final s in sites)
+          CircleMarker(
+            point: s.point,
+            radius: zoom < 9 ? 4 : 7,
+            color: seaGradeColor(s.grade),
+            borderColor: Colors.white,
+            borderStrokeWidth: 2,
+          ),
+      ],
     );
   }
 }
@@ -617,9 +917,18 @@ class _SearchResults extends StatelessWidget {
 }
 
 class _FilterChips extends StatelessWidget {
-  const _FilterChips({required this.value, required this.onChanged});
+  const _FilterChips({
+    required this.value,
+    required this.onChanged,
+    required this.extraCount,
+    required this.onMore,
+  });
   final BeachFilter value;
   final ValueChanged<BeachFilter> onChanged;
+
+  /// Surface/amenity/sea filters active in the filter sheet.
+  final int extraCount;
+  final VoidCallback onMore;
 
   @override
   Widget build(BuildContext context) {
@@ -638,11 +947,90 @@ class _FilterChips extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: FilterChip(
+              selected: extraCount > 0,
+              onSelected: (_) => onMore(),
+              avatar: const Icon(Icons.tune, size: 18),
+              label: Text(extraCount > 0 ? 'Filteri ($extraCount)' : 'Filteri'),
+              backgroundColor: Theme.of(context).colorScheme.surface,
+              elevation: 2,
+              showCheckmark: false,
+            ),
+          ),
           chip(BeachFilter.all, 'Sve'),
           chip(BeachFilter.public, 'Javne plaže', StatusStyle.public),
           chip(BeachFilter.permit, 'S dozvolama', StatusStyle.permit),
           chip(BeachFilter.concession, 'Koncesije', StatusStyle.concession),
+          chip(BeachFilter.unknown, 'Bez podataka', StatusStyle.unknown),
         ],
+      ),
+    );
+  }
+}
+
+/// Top card while guiding: distance and direction to the beach.
+class _GuideCard extends StatelessWidget {
+  const _GuideCard({
+    required this.beach,
+    required this.me,
+    required this.onStop,
+    required this.onFrame,
+  });
+  final Beach beach;
+  final LatLng? me;
+  final VoidCallback onStop;
+  final VoidCallback onFrame;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final String line;
+    if (me == null) {
+      line = 'Tražim GPS signal…';
+    } else {
+      final g = guideTo(me!, beach.point);
+      line = g.metres <= arrivedMetres
+          ? 'Stigli ste!'
+          : '${formatDistance(g.metres)} ${directionWord(g.bearing)} '
+                '(zračnom linijom)';
+    }
+    return Material(
+      elevation: 3,
+      borderRadius: BorderRadius.circular(12),
+      color: Theme.of(context).colorScheme.primaryContainer,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: onFrame,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
+          child: Row(
+            children: [
+              const Icon(Icons.near_me),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      beach.name,
+                      style: t.titleSmall,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(line, style: t.bodyMedium),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: 'Prekini vođenje',
+                onPressed: onStop,
+                icon: const Icon(Icons.close),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -692,8 +1080,11 @@ class _Banner extends StatelessWidget {
 }
 
 class _Legend extends StatelessWidget {
-  const _Legend({required this.beaches});
+  const _Legend({required this.beaches, this.seaYear});
   final List<Beach> beaches;
+
+  /// Set while the sea-quality layer is on.
+  final int? seaYear;
 
   @override
   Widget build(BuildContext context) {
@@ -729,6 +1120,30 @@ class _Legend extends StatelessWidget {
             row(StatusStyle.concession, counts[StatusStyle.concession] ?? 0),
             if ((counts[StatusStyle.expired] ?? 0) > 0)
               row(StatusStyle.expired, counts[StatusStyle.expired]!),
+            if ((counts[StatusStyle.unknown] ?? 0) > 0)
+              row(StatusStyle.unknown, counts[StatusStyle.unknown]!),
+            if (seaYear != null) ...[
+              const Divider(height: 12),
+              Text(
+                'Kakvoća mora ${seaYear! > 0 ? seaYear : ''}',
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              for (final g in SeaGrade.values)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 2),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.circle, color: seaGradeColor(g), size: 12),
+                      const SizedBox(width: 6),
+                      Text(g.label, style: const TextStyle(fontSize: 12)),
+                    ],
+                  ),
+                ),
+            ],
           ],
         ),
       ),

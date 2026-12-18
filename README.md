@@ -14,13 +14,36 @@ Android 8.0+: get the APK from the [latest release](https://github.com/toasty-wh
 - Every beach is a pin: **green / umbrella = public**, **blue / shop = public with
   municipal permits** (dozvole: sunbed rental, kiosks…), **orange / key = concession**,
   **grey / clock = concession expired** (counts as public again).
+- **Every other beach on the coast** (about 3,200, from OpenStreetMap and the IZOR
+  testing sites) is a **brown dot = status not entered yet**, with its outline from
+  zoom 13. These are deliberately not shown as public: a beach being on a map says
+  nothing about concessions or permits on it.
+- **Sea quality** (water-drop button): IZOR's bathing-water testing sites coloured by
+  the season's annual grade (blue excellent, green good, yellow sufficient, red poor).
+  Tap a dot for the site, or open any beach: its panel shows the nearest testing site
+  within 500 m and links to all its samples on IZOR's map.
+- **Filters** ("Filteri" chip): surface (sand, pebble, rock, paved) and amenities
+  (naturist, dogs allowed, wheelchair access, lifeguard, shower) from OpenStreetMap tags,
+  plus "Izvrsno more" (nearest IZOR site graded excellent). Surfaces are alternatives,
+  amenities must all match; the sheet shows the live match count. OSM tagging is
+  incomplete (about 1,700 beaches have a surface, a few dozen have amenities), so a
+  filter hides beaches nobody has tagged yet.
+- **Weather and sea forecast** in every beach panel: now plus 5 days of weather, air
+  temperature, rain chance, UV, wind with its Adriatic name (bura, jugo, maestral…),
+  sea temperature and waves, from [Open-Meteo](https://open-meteo.com) (free, no key;
+  its free tier is for non-commercial use, so a commercial release needs their paid plan).
+- **"Vodi me" guidance, works offline:** follows GPS towards the beach with a dashed
+  line, distance and direction ("1,2 km sjeverozapadno"), "Stigli ste!" on arrival.
+  GPS needs no internet, and flutter_map keeps every map tile you have viewed in an
+  on-device cache (up to 1 GB), so browse the area once on Wi-Fi before you go.
+  "Google karte" still opens turn-by-turn directions.
 - Several micro-locations on one parcel share a pin; tapping it shows a chooser.
   Icons differ too, so the distinction doesn't rely on colour alone.
 - Tap a pin (or a drawn concession area) → bottom panel with status, what it
   means for you, concessionaire, activity, validity (days remaining / expired),
   area, grantor, decision number, cadastral parcels, facilities, directions,
   and a button to check the parcel in the official OSS map.
-- Filter: All / Public / Concessions. Search by beach, place or concessionaire.
+- Filter: All / Public / Permits / Concessions / No data. Search by beach, place or concessionaire.
 - "?" explainer: maritime domain vs concession (Zakon o pomorskom dobru i
   morskim lukama, NN 83/2023).
 - Cadastral parcels layer (layers button): real parcel outlines from DGU,
@@ -42,6 +65,18 @@ generated `ios/Podfile`).
 
 ## Bundled data (real)
 `assets/data/beaches.geojson` = `tool/merge_geojson.py data/*/*.geojson` (outlines simplified to 0.5 m).
+
+### Sea quality and the rest of the coast
+- `assets/data/sea_quality.json`: snapshot of IZOR's annual grades
+  (`tool/sources/sea_quality.py`), 1,125 coastal sites for 2026. The app fetches the
+  same endpoint live (`vrtlac.izor.hr/ords/kakvoca/kakvoce_sve_json`, override with
+  `SEA_QUALITY_URL`) and falls back to this file offline; before a season's first
+  samples it uses the previous year. Inland lakes and rivers are left out.
+- `data/obala/obala.geojson`: every beach on the coast without legal status
+  (`tool/sources/coast_beaches.py`): OpenStreetMap `natural=beach` within 250 m of the
+  coastline (outlines, surface, nudism/dogs/showers tags), plus IZOR sites with no OSM
+  beach within 200 m. Town and county come from the nearest IZOR site.
+  `merge_geojson.py` drops these where a beach with a known status covers the spot.
 
 ### Istria: county beach concessions
 **50 of the 53 beach locations** in section III "Morske plaže" of Istria County's
@@ -104,10 +139,21 @@ python3 tool/sources/crikvenica_plan.py plan.pdf -o data/crikvenica/crikvenica.c
 python3 tool/import_concessions.py data/crikvenica/crikvenica.csv -o data/crikvenica/crikvenica.geojson
 python3 tool/sources/istria_concessions.py pregled.pdf -o data/istra/istra.csv
 python3 tool/import_concessions.py data/istra/istra.csv -o data/istra/istra.geojson
-python3 tool/merge_geojson.py data/crikvenica/*.geojson data/istra/*.geojson data/licko-senjska/*.geojson data/sibensko-kninska/*.geojson -o assets/data/beaches.geojson
+python3 tool/sources/sea_quality.py --year 2026 -o assets/data/sea_quality.json
+python3 tool/sources/coast_beaches.py --sea assets/data/sea_quality.json -o data/obala/obala.geojson
+python3 tool/merge_geojson.py data/*/*.geojson -o assets/data/beaches.geojson
 ```
 
 ## Where the data comes from (important)
+- **Licences.** Beach outlines in `data/obala/` and the merged
+  `assets/data/beaches.geojson` contain OpenStreetMap data: © OpenStreetMap contributors,
+  available under the [Open Database Licence](https://opendatacommons.org/licenses/odbl/).
+  Sea-quality grades are published by IZOR (Institut za oceanografiju i ribarstvo) for the
+  Ministry; the app credits both in its map attribution. Forecasts: Open-Meteo.com
+  (CC BY 4.0), credited under the forecast.
+- **Plaja.hr is not a source.** Its beach list, photos and descriptions are its own
+  work with no open licence or API, so none of it is copied; the filters, forecast and
+  offline guidance here are built from the open sources above instead.
 - **oss.uredjenazemlja.hr/map** is the land-registry / cadastre viewer. It has
   parcels, not concessions. Its own services (`OssWebServices/wms|wfs`)
   require a token issued by DGU (Državna geodetska uprava). The app therefore uses DGU's
@@ -202,6 +248,9 @@ if present, else at the centre of the largest part.
 - `lib/data/beach_repository.dart` – remote GeoJSON with fallback to bundled asset
 - `lib/ui/map_screen.dart` – map, pins, search, filters, legend, layers, location
 - `lib/ui/beach_sheet.dart` – tap-to-open detail panel
+- `lib/ui/filter_sheet.dart` – surface/amenity/sea filters
+- `lib/models/weather.dart`, `lib/data/weather_service.dart`, `lib/ui/weather_view.dart` – Open-Meteo forecast
+- `lib/models/guide.dart` – distance/direction for offline guidance
 - `lib/ui/info_sheet.dart` – public vs concession explainer
 - `lib/data/cadastre_service.dart`, `lib/models/parcel.dart` – DGU parcels WFS
 - `test/widget_test.dart` – parsing, parcel fixture (real DGU response), detail panel
