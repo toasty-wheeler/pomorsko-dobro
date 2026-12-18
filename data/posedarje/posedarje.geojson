@@ -1,0 +1,301 @@
+{
+ "type": "FeatureCollection",
+ "name": "pomorsko_dobro",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.4603,
+     44.257265
+    ]
+   },
+   "properties": {
+    "id": "posedarje-vinjerac-podmorje",
+    "name": "Plaža Podmorje",
+    "status": "permit",
+    "place": "Vinjerac",
+    "municipality": "Općina Posedarje",
+    "county": "Zadarska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina"
+    ],
+    "permits": [
+     "kiosk, montažni objekt do 12 m² – beach bar (1 kom, 5 godina)",
+     "pripadajuća terasa do 20 m² (1 kom, 5 godina)"
+    ],
+    "note": "Plan ne navodi čestice: lokacija je ucrtana prema karti mikrolokacija (Prilog 1). Nositelj dozvole nije objavljen.",
+    "source": "Plan upravljanja pomorskim dobrom na području Općine Posedarje za razdoblje od 2025. do 2028. godine (26.02.2025.), čl. 12 i Prilog 1. https://opcina-posedarje.hr/dokumenti/pomorsko-dobro/item/download/1269_7fad6431302a7430496c5fff6d726b46",
+    "updated": "2025-02-26"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.473029,
+     44.254319
+    ]
+   },
+   "properties": {
+    "id": "posedarje-vinjerac-pistac",
+    "name": "Plaža Pištac",
+    "status": "permit",
+    "place": "Vinjerac",
+    "municipality": "Općina Posedarje",
+    "county": "Zadarska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina"
+    ],
+    "permits": [
+     "kiosk, montažni objekt do 12 m² – beach bar (1 kom, 5 godina)",
+     "pripadajuća terasa do 20 m² (1 kom, 5 godina)"
+    ],
+    "note": "Plan ne navodi čestice: lokacija je ucrtana prema karti mikrolokacija (Prilog 1). Nositelj dozvole nije objavljen.",
+    "source": "Plan upravljanja pomorskim dobrom na području Općine Posedarje za razdoblje od 2025. do 2028. godine (26.02.2025.), čl. 12 i Prilog 1. https://opcina-posedarje.hr/dokumenti/pomorsko-dobro/item/download/1269_7fad6431302a7430496c5fff6d726b46",
+    "updated": "2025-02-26"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.472443,
+     44.20557
+    ]
+   },
+   "properties": {
+    "id": "posedarje-zabokrek",
+    "name": "Uvala Žabokrek",
+    "status": "permit",
+    "place": "Posedarje",
+    "municipality": "Općina Posedarje",
+    "county": "Zadarska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "najam plažne opreme",
+     "sport i zabava"
+    ],
+    "permits": [
+     "Ž1: daske, sandoline, pedaline (5 kom, 3 dozvole, 5 godina)",
+     "Ž2: oprema za ronjenje i plivanje (10 kom, 5 godina)",
+     "Ž3, Ž5, Ž6, Ž7: kiosk, montažni objekt do 12 m² – beach bar (po 1 kom, 5 godina)",
+     "Ž4: kiosk, montažni objekt do 12 m² – brza hrana (1 kom, 5 godina)",
+     "Ž3–Ž7: pripadajuća terasa do 200 m² (po 1 kom, 5 godina)",
+     "Ž8: kiosk, montažni objekt do 12 m² – masaža (1 kom, 5 godina)",
+     "Ž9: aquapark i ostale zabavne naprave u moru (1 dozvola, 5 godina)",
+     "Ž10: suncobrani i ležaljke (50 kom, 2 dozvole, 5 godina)"
+    ],
+    "note": "Plan ne navodi čestice: lokacija je ucrtana prema karti mikrolokacija (Prilog 1) i česticama na njoj (k.o. Posedarje 3229). Plan ucrtava deset mikrolokacija (Ž1–Ž10) uz Ulicu sv. Duha. Nositelj dozvole nije objavljen.",
+    "source": "Plan upravljanja pomorskim dobrom na području Općine Posedarje za razdoblje od 2025. do 2028. godine (26.02.2025.), čl. 12 i Prilog 1. https://opcina-posedarje.hr/dokumenti/pomorsko-dobro/item/download/1269_7fad6431302a7430496c5fff6d726b46",
+    "updated": "2025-02-26"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.482903,
+     44.210748
+    ]
+   },
+   "properties": {
+    "id": "posedarje-punta",
+    "name": "Plaža Punta",
+    "status": "permit",
+    "place": "Posedarje",
+    "municipality": "Općina Posedarje",
+    "county": "Zadarska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "najam plažne opreme",
+     "sport i zabava"
+    ],
+    "permits": [
+     "Punta 1: daske, sandoline, pedaline (4 kom, 5 godina)",
+     "Punta 2: jet ski i sl. (4 kom, 5 godina)",
+     "Punta 3: oprema za ronjenje i plivanje (10 kom, 5 godina)",
+     "Punta 4: kiosk, montažni objekt do 12 m² – brza hrana, terasa do 50 m² (1 kom, 5 godina)",
+     "Punta 5: kiosk, montažni objekt do 12 m² – beach bar, terasa do 50 m² (2 dozvole, 5 godina)",
+     "Punta 6: kiosk, montažni objekt do 12 m² – masaža; aquapark (1 dozvola, 5 godina)"
+    ],
+    "note": "Plan ne navodi čestice: lokacija je ucrtana prema karti mikrolokacija (Prilog 1) i česticama na njoj (k.o. Posedarje 874/1, 875/3). Nositelj dozvole nije objavljen.",
+    "source": "Plan upravljanja pomorskim dobrom na području Općine Posedarje za razdoblje od 2025. do 2028. godine (26.02.2025.), čl. 12 i Prilog 1. https://opcina-posedarje.hr/dokumenti/pomorsko-dobro/item/download/1269_7fad6431302a7430496c5fff6d726b46",
+    "updated": "2025-02-26"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.490791,
+     44.211963
+    ]
+   },
+   "properties": {
+    "id": "posedarje-tunjarice",
+    "name": "Plaža Tunjarice",
+    "status": "permit",
+    "place": "Posedarje",
+    "municipality": "Općina Posedarje",
+    "county": "Zadarska županija",
+    "facilities": [
+     "Najam plažne opreme"
+    ],
+    "permits": [
+     "Tunjarice 1: 6 suncobrana i 12 ležaljki (1 dozvola, 5 godina)",
+     "Tunjarice 2: 6 suncobrana i 12 ležaljki (1 dozvola, 5 godina)"
+    ],
+    "note": "Plan ne navodi čestice: lokacija je ucrtana prema karti mikrolokacija (Prilog 1) i česticama na njoj (k.o. Posedarje 893, 894, 909/2, 914/25). Nositelj dozvole nije objavljen.",
+    "source": "Plan upravljanja pomorskim dobrom na području Općine Posedarje za razdoblje od 2025. do 2028. godine (26.02.2025.), čl. 12 i Prilog 1. https://opcina-posedarje.hr/dokumenti/pomorsko-dobro/item/download/1269_7fad6431302a7430496c5fff6d726b46",
+    "updated": "2025-02-26"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.479616,
+     44.210115
+    ]
+   },
+   "properties": {
+    "id": "posedarje-promenada",
+    "name": "Promenadna šetnica Posedarje",
+    "status": "permit",
+    "place": "Posedarje",
+    "municipality": "Općina Posedarje",
+    "county": "Zadarska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina"
+    ],
+    "permits": [
+     "Promenada 1: kiosk do 6 m² – brza hrana, terasa do 20 m² (1 kom, 5 godina)",
+     "Promenada 2: kiosk, montažni objekt do 12 m² – beach bar, terasa do 20 m² (1 kom, 5 godina)"
+    ],
+    "note": "Plan ne navodi čestice: lokacija je ucrtana prema karti mikrolokacija (Prilog 1) i česticama na njoj (k.o. Posedarje 857/12, 857/24). Nositelj dozvole nije objavljen.",
+    "source": "Plan upravljanja pomorskim dobrom na području Općine Posedarje za razdoblje od 2025. do 2028. godine (26.02.2025.), čl. 12 i Prilog 1. https://opcina-posedarje.hr/dokumenti/pomorsko-dobro/item/download/1269_7fad6431302a7430496c5fff6d726b46",
+    "updated": "2025-02-26"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.510357,
+     44.214972
+    ]
+   },
+   "properties": {
+    "id": "posedarje-pavlinka",
+    "name": "Plaža Pavlinka",
+    "status": "permit",
+    "place": "Posedarje",
+    "municipality": "Općina Posedarje",
+    "county": "Zadarska županija",
+    "facilities": [
+     "Najam plažne opreme"
+    ],
+    "permits": [
+     "Pavlinka 1: 6 suncobrana i 12 ležaljki (1 dozvola, 5 godina)",
+     "Pavlinka 2: 6 suncobrana i 12 ležaljki (1 dozvola, 5 godina)",
+     "Pavlinka 3: 6 suncobrana i 12 ležaljki (1 dozvola, 5 godina)"
+    ],
+    "note": "Plan ne navodi čestice: lokacija je ucrtana prema karti mikrolokacija (Prilog 1) i česticama na njoj (k.o. Posedarje 940/49, 940/63, 940/104, 940/105). Nositelj dozvole nije objavljen.",
+    "source": "Plan upravljanja pomorskim dobrom na području Općine Posedarje za razdoblje od 2025. do 2028. godine (26.02.2025.), čl. 12 i Prilog 1. https://opcina-posedarje.hr/dokumenti/pomorsko-dobro/item/download/1269_7fad6431302a7430496c5fff6d726b46",
+    "updated": "2025-02-26"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.417401,
+     44.254113
+    ]
+   },
+   "properties": {
+    "id": "posedarje-bokulja",
+    "name": "Plaža Bokulja",
+    "status": "permit",
+    "place": "Slivnica",
+    "municipality": "Općina Posedarje",
+    "county": "Zadarska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina"
+    ],
+    "permits": [
+     "Bokulja 1: kiosk, montažni objekt do 12 m² – beach bar (1 kom, 5 godina)",
+     "pripadajuća terasa do 20 m² (1 kom, 5 godina)"
+    ],
+    "note": "Plan ne navodi čestice: lokacija je ucrtana prema karti mikrolokacija (Prilog 1). Nositelj dozvole nije objavljen.",
+    "source": "Plan upravljanja pomorskim dobrom na području Općine Posedarje za razdoblje od 2025. do 2028. godine (26.02.2025.), čl. 12 i Prilog 1. https://opcina-posedarje.hr/dokumenti/pomorsko-dobro/item/download/1269_7fad6431302a7430496c5fff6d726b46",
+    "updated": "2025-02-26"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.506564,
+     44.249116
+    ]
+   },
+   "properties": {
+    "id": "posedarje-zdrilo-divojacka-poljica",
+    "name": "Plaža Divojačka poljica",
+    "status": "permit",
+    "place": "Ždrilo",
+    "municipality": "Općina Posedarje",
+    "county": "Zadarska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina"
+    ],
+    "permits": [
+     "kiosk, montažni objekt do 12 m² – beach bar (1 kom, 5 godina)",
+     "pripadajuća terasa do 20 m² (1 kom, 5 godina)"
+    ],
+    "note": "Plan ne navodi čestice: lokacija je približna, prema karti mikrolokacija (Prilog 1, oznaka DP). U tablici je mikrolokacija greškom nazvana „Bokulja 1”. Nositelj dozvole nije objavljen.",
+    "source": "Plan upravljanja pomorskim dobrom na području Općine Posedarje za razdoblje od 2025. do 2028. godine (26.02.2025.), čl. 12 i Prilog 1. https://opcina-posedarje.hr/dokumenti/pomorsko-dobro/item/download/1269_7fad6431302a7430496c5fff6d726b46",
+    "updated": "2025-02-26"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.492408,
+     44.191388
+    ]
+   },
+   "properties": {
+    "id": "posedarje-gradina",
+    "name": "Plaža Gradina",
+    "status": "permit",
+    "place": "Podgradina",
+    "municipality": "Općina Posedarje",
+    "county": "Zadarska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina"
+    ],
+    "permits": [
+     "kiosk, montažni objekt do 12 m² – beach bar (1 kom, 5 godina)",
+     "pripadajuća terasa do 20 m² (1 kom, 5 godina)"
+    ],
+    "note": "Plan ne navodi čestice: lokacija je ucrtana prema karti mikrolokacija (Prilog 1) i česticama na njoj (k.o. Posedarje 3003/39, 3003/40, 3003/41). U tablici je mikrolokacija greškom nazvana „Bokulja 1”. Nositelj dozvole nije objavljen.",
+    "source": "Plan upravljanja pomorskim dobrom na području Općine Posedarje za razdoblje od 2025. do 2028. godine (26.02.2025.), čl. 12 i Prilog 1. https://opcina-posedarje.hr/dokumenti/pomorsko-dobro/item/download/1269_7fad6431302a7430496c5fff6d726b46",
+    "updated": "2025-02-26"
+   }
+  }
+ ]
+}

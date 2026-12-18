@@ -21,7 +21,7 @@ import 'info_sheet.dart';
 import 'sea_quality_view.dart';
 import 'status_style.dart';
 
-enum BeachFilter { all, public, permit, concession, unknown }
+enum BeachFilter { all, public, permit, concession }
 
 class MapScreen extends StatefulWidget {
   const MapScreen({
@@ -178,7 +178,6 @@ class _MapScreenState extends State<MapScreen> {
       BeachFilter.public => s == BeachStatus.public,
       BeachFilter.permit => s == BeachStatus.permit,
       BeachFilter.concession => s == BeachStatus.concession,
-      BeachFilter.unknown => s == BeachStatus.unknown,
     };
   }
 
@@ -730,7 +729,7 @@ class _OtherBeachesLayer extends StatelessWidget {
       for (final b in beaches)
         if (view.contains(b.point)) b,
     ];
-    final color = StatusStyle.unknown.color;
+    final color = StatusStyle.unregistered.color;
     return Stack(
       children: [
         if (zoom >= 13)
@@ -963,7 +962,6 @@ class _FilterChips extends StatelessWidget {
           chip(BeachFilter.public, 'Javne plaže', StatusStyle.public),
           chip(BeachFilter.permit, 'S dozvolama', StatusStyle.permit),
           chip(BeachFilter.concession, 'Koncesije', StatusStyle.concession),
-          chip(BeachFilter.unknown, 'Bez podataka', StatusStyle.unknown),
         ],
       ),
     );
@@ -1120,8 +1118,8 @@ class _Legend extends StatelessWidget {
             row(StatusStyle.concession, counts[StatusStyle.concession] ?? 0),
             if ((counts[StatusStyle.expired] ?? 0) > 0)
               row(StatusStyle.expired, counts[StatusStyle.expired]!),
-            if ((counts[StatusStyle.unknown] ?? 0) > 0)
-              row(StatusStyle.unknown, counts[StatusStyle.unknown]!),
+            if ((counts[StatusStyle.unregistered] ?? 0) > 0)
+              row(StatusStyle.unregistered, counts[StatusStyle.unregistered]!),
             if (seaYear != null) ...[
               const Divider(height: 12),
               Text(

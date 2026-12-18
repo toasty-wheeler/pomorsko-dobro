@@ -15,9 +15,10 @@ Android 8.0+: get the APK from the [latest release](https://github.com/toasty-wh
   municipal permits** (dozvole: sunbed rental, kiosks…), **orange / key = concession**,
   **grey / clock = concession expired** (counts as public again).
 - **Every other beach on the coast** (about 3,200, from OpenStreetMap and the IZOR
-  testing sites) is a **brown dot = status not entered yet**, with its outline from
-  zoom 13. These are deliberately not shown as public: a beach being on a map says
-  nothing about concessions or permits on it.
+  testing sites) is a **green dot = public, nothing registered**, with its outline from
+  zoom 13. Only concessions and permits are registered; all other maritime domain is in
+  general use by law. The app's concession and permit data does not yet cover every
+  municipality, and the beach panel says so.
 - **Sea quality** (water-drop button): IZOR's bathing-water testing sites coloured by
   the season's annual grade (blue excellent, green good, yellow sufficient, red poor).
   Tap a dot for the site, or open any beach: its panel shows the nearest testing site
@@ -43,7 +44,7 @@ Android 8.0+: get the APK from the [latest release](https://github.com/toasty-wh
   means for you, concessionaire, activity, validity (days remaining / expired),
   area, grantor, decision number, cadastral parcels, facilities, directions,
   and a button to check the parcel in the official OSS map.
-- Filter: All / Public / Permits / Concessions / No data. Search by beach, place or concessionaire.
+- Filter: All / Public / Permits / Concessions (Public includes the unregistered beaches). Search by beach, place or concessionaire.
 - "?" explainer: maritime domain vs concession (Zakon o pomorskom dobru i
   morskim lukama, NN 83/2023).
 - Cadastral parcels layer (layers button): real parcel outlines from DGU,
@@ -111,6 +112,22 @@ the concession has expired (Rača, Gračina, probably Lovišća and Podglavica) 
 (Planjka-Trinćel, Solaris, Adriatic, Plitka Vala).
 
 The importer also takes an optional `poligon` column: a WGS84 GeoJSON outline, used alongside or instead of parcels.
+
+### Općina Posedarje: municipal permits
+- Source: *Plan upravljanja pomorskim dobrom Općine Posedarje 2025.–2028.* (adopted 26.02.2025), a scanned PDF:
+  permit tables in čl. 12, aerial micro-location maps in Prilog 1.
+- Imported: the two Vinjerac permit spots, **Plaža Podmorje** and **Plaža Pištac** (one beach bar with
+  a terrace up to 20 m² each, 5 years). The plan names no parcels and the beach strips are not cadastral
+  parcels, so each is a point placed from the plan's map (neighbouring k.č. 753/101–102 and 165/18,
+  k.o. Vinjerac) and moved onto the shore using the OSM coastline. The holders are not published.
+- Also imported, same method, one point per beach listing all its permits: **Uvala Žabokrek** (Ž1–Ž10:
+  beach bars, fast food, massage, terraces up to 200 m², boat and diving gear rental, aquapark, 50
+  parasols/sunbeds), **Plaža Punta**, **Promenadna šetnica**, **Plaža Tunjarice**, **Plaža Pavlinka**
+  (Posedarje, placed by the k.č. drawn on the maps, k.o. Posedarje 334871), **Plaža Bokulja** (Slivnica),
+  **Plaža Gradina** (Podgradina, next to k.č. 3003/39–41) and **Plaža Divojačka poljica** (Ždrilo, approximate:
+  the map shows no parcels). The plan's table calls the Divojačka poljica and Gradina spots "Bokulja 1", a
+  copy error; the map labels (DP, Gradina) were followed.
+- Data: `data/posedarje/posedarje.csv`.
 
 ### Grad Crikvenica: municipal permits
 **35 of the 39 micro-locations** from Crikvenica's

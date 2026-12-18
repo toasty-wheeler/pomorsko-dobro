@@ -301,11 +301,13 @@ class _MeaningBox extends StatelessWidget {
           'Plaža je javna (opća upotreba). Grad ovdje izdaje dozvole na '
           'pomorskom dobru za navedene usluge – npr. najam ležaljki ili kiosk. '
           'Dozvola daje pravo obavljati tu djelatnost, a ne pravo na cijelu plažu.';
-    } else if (style == StatusStyle.unknown) {
+    } else if (style == StatusStyle.unregistered) {
       msg =
-          'Plaža je ucrtana, ali njezin pravni status još nije unesen u '
-          'aplikaciju. Po zakonu su plaže javne osim dijelova danih u '
-          'koncesiju ili pod dozvolom – za ovu plažu to još ne znamo.';
+          'Plaža je pomorsko dobro u općoj upotrebi: javna i besplatna za '
+          'sve. Upisuju se samo koncesije i dozvole, a za ovu plažu u '
+          'podacima aplikacije nema koncesije ni dozvole. Podaci još ne '
+          'pokrivaju sve općine, pa naplata ležaljki ili ograda na licu '
+          'mjesta znače da dozvola ipak postoji.';
     } else if (style == StatusStyle.expired) {
       msg =
           'Koncesija je istekla. Prostor je ponovno u općoj upotrebi dok se '

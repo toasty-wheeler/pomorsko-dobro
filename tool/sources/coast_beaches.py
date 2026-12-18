@@ -10,9 +10,10 @@ Two sources:
   * IZOR bathing-water testing sites (see sea_quality.py): each is a named
     swimming spot; those with no OSM beach within MATCH_M become point beaches.
 
-All features get status "unknown": being on a map says nothing about whether
-the beach is under concession. merge_geojson.py drops them where a beach with
-a known status (concession, permit, public) already covers the spot.
+All features get status "unknown" = nothing registered here. Only concessions
+and permits are registered, so the app shows these as public (general use),
+with a note that its concession/permit data is not complete. merge_geojson.py
+drops them where a beach with a known status already covers the spot.
 Town/county come from the nearest IZOR site, since OSM beaches rarely carry
 addresses.
 """

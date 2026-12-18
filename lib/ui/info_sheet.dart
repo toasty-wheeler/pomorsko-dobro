@@ -74,13 +74,13 @@ Future<void> showInfoSheet(BuildContext context) {
           ),
           SizedBox(height: 12),
           _StatusCard(
-            style: StatusStyle.unknown,
-            title: 'Bez podataka o statusu',
+            style: StatusStyle.unregistered,
+            title: 'Javne plaže bez upisa (točke)',
             points: [
-              'Plaža postoji (OpenStreetMap ili točka ispitivanja mora), ali '
-                  'njezine koncesije i dozvole još nisu unesene.',
-              'Zato je ne prikazujemo kao javnu – moguće je da je dio plaže '
-                  'u koncesiji ili pod dozvolom.',
+              'Upisuju se samo koncesije i dozvole; sve ostalo pomorsko dobro '
+                  'po zakonu je u općoj upotrebi.',
+              'Plaže bez koncesije ili dozvole u našim podacima zato su '
+                  'javne. Podaci o dozvolama još ne pokrivaju sve općine.',
             ],
           ),
           SizedBox(height: 20),

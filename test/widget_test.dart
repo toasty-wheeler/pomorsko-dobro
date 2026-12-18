@@ -169,8 +169,27 @@ void main() {
 
     test('every spot has parcels and a pin inside its area, in its region', () {
       for (final b in beaches.where((b) => b.hasStatus)) {
-        expect(b.areas, isNotEmpty, reason: b.id);
+        if (b.areas.isEmpty) {
+          // Point-only spots (source names no parcels) must say why.
+          expect(b.note, contains('ne navodi čestice'), reason: b.id);
+          continue;
+        }
         expect(b.areaContains(b.point), isTrue, reason: b.id);
+      }
+      final vinjerac = beaches.where((b) => b.id.startsWith('posedarje-vinjerac-'));
+      expect(vinjerac.map((b) => b.name), unorderedEquals(['Plaža Podmorje', 'Plaža Pištac']));
+      for (final b in vinjerac) {
+        expect(b.point.latitude, inInclusiveRange(44.25, 44.26), reason: b.id);
+        expect(b.point.longitude, inInclusiveRange(15.45, 15.48), reason: b.id);
+      }
+      // Općina Posedarje: every beach of its 2025-2028 plan, permits only.
+      final posedarje = beaches.where((b) => b.id.startsWith('posedarje-'));
+      expect(posedarje.length, 10);
+      for (final b in posedarje) {
+        expect(b.status, BeachStatus.permit, reason: b.id);
+        expect(b.permits, isNotEmpty, reason: b.id);
+        expect(b.point.latitude, inInclusiveRange(44.18, 44.26), reason: b.id);
+        expect(b.point.longitude, inInclusiveRange(15.41, 15.52), reason: b.id);
       }
       for (final b in crikvenica) {
         expect(b.permits, isNotEmpty, reason: b.id);
@@ -276,17 +295,17 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ListTile, target.name).first);
     await tester.pumpAndSettle();
-    expect(find.text('Status nije unesen'), findsOneWidget);
-    Navigator.of(tester.element(find.text('Status nije unesen'))).pop();
+    expect(find.textContaining('nema koncesije ni dozvole'), findsOneWidget);
+    Navigator.of(tester.element(find.textContaining('nema koncesije ni dozvole'))).pop();
     await tester.pumpAndSettle();
-    expect(find.text('Status nije unesen'), findsNothing);
+    expect(find.textContaining('nema koncesije ni dozvole'), findsNothing);
     // ...then a tap on its dot in the middle of the map opens it again.
     final map = tester.getRect(find.byType(FlutterMap));
     await tester.tapAt(map.center);
     // flutter_map reports a single tap only after the double-tap timeout.
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpAndSettle();
-    expect(find.text('Status nije unesen'), findsOneWidget);
+    expect(find.textContaining('nema koncesije ni dozvole'), findsOneWidget);
     expect(find.text(target.name), findsWidgets);
   });
 }

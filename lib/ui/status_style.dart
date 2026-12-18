@@ -37,16 +37,17 @@ class StatusStyle {
     'Istekla',
   );
 
-  /// Sand brown: clearly a beach, clearly not one of the legal statuses.
-  static const unknown = StatusStyle(
-    Color(0xFF9A6B2F),
-    Icons.help_outline,
-    'Status nije unesen',
-    'Bez podataka',
+  /// Public by default: no concession or permit registered. Same colour as
+  /// public; drawn as dots rather than pins.
+  static const unregistered = StatusStyle(
+    Color(0xFF0E8A5F),
+    Icons.beach_access,
+    'Javno – opća upotreba',
+    'Javne, bez upisa',
   );
 
   static StatusStyle of(Beach b) {
-    if (b.status == BeachStatus.unknown) return unknown;
+    if (b.status == BeachStatus.unknown) return unregistered;
     if (b.status == BeachStatus.permit) return permit;
     if (!b.isConcession) return public;
     if (b.concession?.isExpired() ?? false) return expired;

@@ -69,7 +69,7 @@ void main() {
 
     test('thousands of beaches without status alongside the known ones', () {
       expect(unknown.length, greaterThan(2500));
-      expect(beaches.where((b) => b.hasStatus).length, 88);
+      expect(beaches.where((b) => b.hasStatus).length, 98);
       expect(unknown.where((b) => b.id.startsWith('osm-')), isNotEmpty);
       expect(unknown.where((b) => b.id.startsWith('izor-')), isNotEmpty);
     });
@@ -107,8 +107,8 @@ void main() {
           ),
         ),
       );
-      expect(find.text('Status nije unesen'), findsOneWidget);
-      expect(find.textContaining('još ne znamo'), findsOneWidget);
+      expect(find.text('Javno – opća upotreba'), findsOneWidget);
+      expect(find.textContaining('nema koncesije ni dozvole'), findsOneWidget);
       expect(find.text('Kakvoća mora'), findsOneWidget);
       expect(find.text(site.grade.label), findsOneWidget);
       expect(find.textContaining(site.name), findsOneWidget);

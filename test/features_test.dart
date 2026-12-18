@@ -93,6 +93,11 @@ void main() {
     });
   });
 
+  test('a beach with no concession or permit registered is public', () {
+    expect(_b({}).effectiveStatus(), BeachStatus.public);
+    expect(_b({}).hasStatus, isFalse); // still drawn as a dot, not a pin
+  });
+
   group('weather', () {
     test('parses Open-Meteo forecast and marine responses', () {
       final w = BeachWeather.fromOpenMeteo(_weather, _marine);

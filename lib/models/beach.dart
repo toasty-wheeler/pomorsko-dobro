@@ -14,9 +14,9 @@ enum BeachStatus {
   /// services such as sunbed rental or a kiosk.
   permit,
 
-  /// A beach we know exists (OpenStreetMap, IZOR testing site) but whose
-  /// legal status has not been imported yet. Not shown as public: most
-  /// stretches of coast have concessions or permits somewhere.
+  /// A beach (OpenStreetMap, IZOR testing site) with no concession or permit
+  /// in the app's data. Only concessions and permits are registered; all other
+  /// maritime domain is in general use by law, so it counts as public.
   unknown;
 
   static BeachStatus parse(Object? v) {
@@ -177,7 +177,8 @@ class Beach {
 
   /// A concession whose term has ended returns to general (public) use.
   BeachStatus effectiveStatus([DateTime? now]) =>
-      isConcession && (concession?.isExpired(now) ?? false)
+      status == BeachStatus.unknown ||
+          (isConcession && (concession?.isExpired(now) ?? false))
       ? BeachStatus.public
       : status;
 

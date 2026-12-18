@@ -21,6 +21,22 @@ After the hosts were allowed, the top leads were opened directly:
 | **Istria "Izvješće o danim koncesijama" (2018)** | ✔ Table "Popis sklopljenih ugovora o koncesiji": grantor, type and subject **including k.č. + k.o.** (e.g. "plaže na dijelu k.č.br. 2067/2 k.o. Rovinj – Valdaliso"), municipality, start date, end date (20-year terms), fixed and variable fee. **It does not name the concessionaire.** Match holders via the MFIN register (same dates and location). Only 3 contracts were signed in 2018, so the active set has to be rebuilt from ~20 yearly reports. |
 | **"Pomorsko je dobro" portal (SDŽ)** | The site is live but **refuses automated clients** (HTTP 403 "Access is denied" from the site itself). I stopped there rather than work around it. Getting this data means asking Split-Dalmatia County for an export or API access. |
 
+## National maritime-domain GIS portal (MMPI, checked 18 Dec 2026)
+Launched 7 Dec 2026 at https://pomorsko-dobro.mmpi.hr/ (OpenLayers, EPSG:3765). Layer config:
+`/config/layers.json`. Data comes from a GeoServer behind `/services/wms` (no WFS or GetCapabilities
+exposed; `/services/wfs`, `/services/ows` → 404).
+- Layers `mppi:mppi_koncesija_podrucje`, `mppi:mppi_potkoncesija_podrucje` (concession areas) and
+  `mppi:mppi_pomorsko_dobro_podrucje` (maritime-domain boundary). WMS `GetFeatureInfo` with
+  `INFO_FORMAT=application/json` returns: naziv_koncesije, naziv_podrucja, namjena_koncesije,
+  koncesionar (with OIB), datum_zavrsetka, odluke (decision names + links), zupanija, opcina_grad,
+  bbox_wkt (WGS84). No geometry, only a bbox.
+- **Content today: state-level concessions only** (marinas, shipyards, fish farms, infrastructure,
+  petrol stations). Tested 10 known Istrian beach concessions and Zrće: **none are in it yet**, and it has
+  no municipal permits. News reports say the database is still being filled with all concessions.
+- When county beach concessions appear, this becomes the best single source (holder, end date,
+  decision link). Re-check periodically.
+- Šibenik-Knin also runs its own public system at https://skz.open-sea.hr/ (boundaries + concessions).
+
 ## Imported so far
 - **Grad Crikvenica**: 35 of 39 permit micro-locations from the 2024–2028 plan, drawn on DGU parcels
   (see README, "Bundled data"). This confirmed that a plan with k.č. + k.o. can be imported end to end
@@ -137,8 +153,11 @@ They still need locations: the parcels are in each concession *decision* in the 
 - **County:** draft *Plan davanja koncesija na PD za 2026.* (consultation, likely scanned);
   boundary public-inspection files. Few beach concessions remain (news).
 - **Municipalities:** Zadar (plan DOCX), **Pag (2026 award decision)**, Povljana, Kali, Sali (DOCX),
-  Sukošan, PP Telašćica (plan + map). **Nothing found:** Nin, Biograd, Preko, Tkon, Pakoštane,
-  Posedarje, Ražanac, Novigrad, Jasenice, Kolan, Vir, Starigrad, Bibinje, Privlaka, Pašman, Kukljica.
+  Sukošan, PP Telašćica (plan + map), **Posedarje** (plan 2025–2028, adopted 26.02.2025:
+  https://opcina-posedarje.hr/dokumenti/pomorsko-dobro/item/download/1269_7fad6431302a7430496c5fff6d726b46 ;
+  scanned PDF, permit tables pp. 8–13 and aerial micro-location maps with k.č. labels pp. 17–23; Vinjerac =
+  k.o. 335142: Podmorje P1 next to k.č. 753/101–102, Pištac next to k.č. 165/18; Posedarje = k.o. 334871: Žabokrek k.č. 3229, Punta 874/1 and 875/3, Promenada 857/12 and 857/24, Tunjarice 893–914/25, Pavlinka 940/49–940/105, Gradina 3003/39–41; Divojačka poljica (Ždrilo) has no parcels on its map; all 10 beaches imported as points; no award decision found).
+  **Nothing found:** Nin, Biograd, Preko, Tkon, Pakoštane, Ražanac, Novigrad, Jasenice, Kolan, Vir, Starigrad, Bibinje, Privlaka, Pašman, Kukljica.
 
 ### Šibensko-kninska
 - **County:** draft Plan PD 2024–2028 with "Tablica 2" (planned concessions)
