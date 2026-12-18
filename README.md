@@ -1,8 +1,13 @@
+<p align="center"><img src="assets/icon/icon.png" width="160" alt="Pomorsko dobro app icon"></p>
+
 # Pomorsko dobro
 
 Flutter app (Android 8.0+ / iOS 16+) that maps beaches on Croatia's maritime
 domain and shows whether each one is **in general public use** (opća upotreba)
 or **under concession** (koncesija – borrowed from the state).
+
+## Download
+Android 8.0+: get the APK from the [latest release](https://github.com/toasty-wheeler/pomorsko-dobro/releases/latest).
 
 ## Features
 - Map of Croatia (OpenStreetMap), restricted to the Croatian coast/territory.
