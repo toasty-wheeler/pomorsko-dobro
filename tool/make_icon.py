@@ -1,84 +1,80 @@
-"""Generate the app icon SVGs in assets/icon/.
+"""Build the app icon PNGs in assets/icon/ from the painting.
 
-The umbrella is split green / orange: the app's colours for public beaches
-and concessions. Outputs:
-  icon.svg               full-bleed icon (iOS, legacy Android)
-  adaptive_bg.svg        Android adaptive background (sea + sand)
-  adaptive_fg.svg        Android adaptive foreground (umbrella + sun, in the
-                         66% safe zone, transparent elsewhere)
+assets/icon/painting.png is a painted Croatia (sand on a brush-stroke sea,
+with a beach umbrella) on a white page, its corners rounded. CROP is a
+rectangle inside the painted area that keeps clear of the rounded corners;
+it is squeezed to a square. Outputs, all 1024 x 1024:
+  icon.png          the squared painting (iOS, legacy Android)
+  adaptive_bg.png   Android adaptive background: the squared painting shrunk
+                    so Croatia fits the launcher's round mask, surrounded
+                    by its own mirror images
+  adaptive_fg.png   Android adaptive foreground: empty (transparent)
 
-Render with resvg, then run `dart run flutter_launcher_icons`:
-  py tool/make_icon.py && for n in icon adaptive_bg adaptive_fg; do
-    resvg -w 1024 -h 1024 assets/icon/$n.svg assets/icon/$n.png; done
+Needs Pillow (run with `py -P`, not `-I`), then `dart run flutter_launcher_icons`:
+  py -P tool/make_icon.py
 """
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "assets" / "icon"
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 
-SEA_TOP, SEA_BOTTOM = "#1B86C2", "#0B5C8C"
-SAND, SAND_SHADE = "#F3D7A1", "#E4C084"
-GREEN, GREEN_LIGHT = "#0E8A5F", "#22A876"
-ORANGE, ORANGE_LIGHT = "#D9611C", "#F07C33"
-SUN = "#FFD166"
-
-
-def background(sand_y: int) -> str:
-    """Sea gradient, a faint far wave, foam line and sand. sand_y = sand top."""
-    s = sand_y
-    return f"""
-  <defs>
-    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="{SEA_TOP}"/>
-      <stop offset="1" stop-color="{SEA_BOTTOM}"/>
-    </linearGradient>
-  </defs>
-  <rect width="1024" height="1024" fill="url(#sea)"/>
-  <path d="M0,{s-120} Q128,{s-150} 256,{s-120} T512,{s-120} T768,{s-120} T1024,{s-120}"
-        fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="16" stroke-linecap="round"/>
-  <path d="M0,{s-55} Q128,{s-85} 256,{s-55} T512,{s-55} T768,{s-55} T1024,{s-55}"
-        fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="16" stroke-linecap="round"/>
-  <path d="M0,{s+20} Q256,{s-40} 512,{s} T1024,{s-10} L1024,1024 L0,1024 Z" fill="{SAND}"/>
-  <path d="M0,{s+20} Q256,{s-40} 512,{s} T1024,{s-10}"
-        fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>
-  <path d="M0,{s+130} Q300,{s+90} 640,{s+120} T1024,{s+110} L1024,1024 L0,1024 Z" fill="{SAND_SHADE}" opacity="0.55"/>
-"""
+DIR = Path(__file__).resolve().parent.parent / "assets" / "icon"
+SIZE = 1024
+CROP = (64, 182, 722, 958)       # left, top, right, bottom in painting.png
+FG_SCALE = 0.56                  # painting size within the adaptive layer
 
 
-def umbrella(pole_bottom: int) -> str:
-    """Umbrella with apex at (512,240), canopy rim at y=500, plus the sun."""
-    canopy = ("M262,500 A250,260 0 0 1 762,500 "
-              "Q699.5,452 637,500 Q574.5,452 512,500 Q449.5,452 387,500 Q324.5,452 262,500 Z")
-    return f"""
-  <circle cx="842" cy="188" r="62" fill="{SUN}"/>
-  <defs><clipPath id="canopy"><path d="{canopy}"/></clipPath></defs>
-  <ellipse cx="512" cy="{pole_bottom+6}" rx="120" ry="16" fill="#000000" opacity="0.14"/>
-  <rect x="500" y="470" width="24" height="{pole_bottom-470}" rx="12" fill="#FFFFFF"/>
-  <g clip-path="url(#canopy)">
-    <rect x="200" y="200" width="312" height="340" fill="{GREEN}"/>
-    <rect x="512" y="200" width="312" height="340" fill="{ORANGE}"/>
-    <path d="M512,238 Q392,290 387,540 L512,540 Z" fill="{GREEN_LIGHT}"/>
-    <path d="M512,238 Q632,290 637,540 L512,540 Z" fill="{ORANGE_LIGHT}"/>
-  </g>
-  <circle cx="512" cy="236" r="16" fill="#FFFFFF"/>
-"""
-
-
-def svg(body: str) -> str:
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" '
-            f'viewBox="0 0 1024 1024">{body}</svg>\n')
+def cover_land(img: Image.Image, keep: Image.Image) -> Image.Image:
+    """Inpaint sand and the light shallows outside `keep` with nearby sea."""
+    px = img.load()
+    land = Image.new("L", img.size, 0)
+    lp = land.load()
+    for y in range(img.height):
+        for x in range(img.width):
+            r, g, b = px[x, y]
+            if r > b - 40 or (r + g + b) > 560:   # sand, plants, pale surf
+                lp[x, y] = 255
+    land = land.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(6))
+    land = ImageChops.subtract(land, keep)
+    hard = land.point(lambda v: 255 if v > 0 else 0)
+    sea = ImageStat.Stat(img, ImageChops.invert(hard)).mean
+    filled = Image.composite(Image.new("RGB", img.size, tuple(round(c) for c in sea)), img, hard)
+    for radius in (30, 30, 20, 20, 12, 12, 6):
+        blurred = filled.filter(ImageFilter.GaussianBlur(radius))
+        filled = Image.composite(blurred, img, hard)
+    filled = Image.composite(filled, img, land)
+    return filled
 
 
 def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "icon.svg").write_text(svg(background(790) + umbrella(840)), encoding="utf-8")
-    # Adaptive: the launcher masks to roughly the middle 66%, so the umbrella
-    # is scaled into that zone and the sand is raised to meet the pole.
-    scale = 0.64
-    fg = (f'<g transform="translate(512 512) scale({scale}) translate(-512 -512)">'
-          f"{umbrella(840)}</g>")
-    (OUT / "adaptive_fg.svg").write_text(svg(fg), encoding="utf-8")
-    sand_y = int(512 + (840 - 512) * scale) - 30
-    (OUT / "adaptive_bg.svg").write_text(svg(background(sand_y)), encoding="utf-8")
+    src = Image.open(DIR / "painting.png").convert("RGB")
+    icon = src.crop(CROP).resize((SIZE, SIZE), Image.LANCZOS)
+    icon.save(DIR / "icon.png")
+
+    # Adaptive: the painting shrunk so all of Croatia fits the launcher's
+    # round mask, the space around it filled with the painting mirrored at
+    # each edge (sea meets sea, no seam), on the background layer; the
+    # foreground layer is left empty.
+    side = round(SIZE * FG_SCALE)
+    small = icon.resize((side, side), Image.LANCZOS)
+    tile = Image.new("RGB", (side * 3, side * 3))
+    for i in range(3):
+        for j in range(3):
+            part = small
+            if i != 1:
+                part = part.transpose(Image.FLIP_LEFT_RIGHT)
+            if j != 1:
+                part = part.transpose(Image.FLIP_TOP_BOTTOM)
+            tile.paste(part, (i * side, j * side))
+    off = side + side // 2 - SIZE // 2
+    bg = tile.crop((off, off, off + SIZE, off + SIZE))
+    # Mirrored coast pokes into the margin where Croatia touches the edge;
+    # paint those bits over with the surrounding sea.
+    centre = Image.new("L", (SIZE, SIZE), 0)
+    m = (SIZE - side) // 2
+    ImageDraw.Draw(centre).rectangle((m, m, m + side - 1, m + side - 1), fill=255)
+    bg = cover_land(bg, centre)
+    bg.save(DIR / "adaptive_bg.png")
+    Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0)).save(DIR / "adaptive_fg.png")
 
 
 if __name__ == "__main__":

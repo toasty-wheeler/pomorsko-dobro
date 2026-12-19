@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.2.1+4
+version: 1.2.2+5
 
 environment:
   sdk: ^3.14.3
@@ -97,8 +97,8 @@ flutter:
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
 
-# App icon: regenerate with `py tool/make_icon.py`, render the SVGs with resvg
-# (see the script's docstring), then `dart run flutter_launcher_icons`.
+# App icon: cropped from assets/icon/painting.png by `py -P tool/make_icon.py`,
+# then `dart run flutter_launcher_icons`.
 flutter_launcher_icons:
   image_path: assets/icon/icon.png
   android: true
