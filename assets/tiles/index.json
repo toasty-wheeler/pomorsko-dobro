@@ -1,0 +1,26 @@
+{
+ "minZoom": 6,
+ "maxZoom": 8,
+ "source": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+ "attribution": "\u00a9 OpenStreetMap contributors",
+ "ranges": {
+  "6": [
+   33,
+   36,
+   20,
+   25
+  ],
+  "7": [
+   67,
+   71,
+   43,
+   49
+  ],
+  "8": [
+   136,
+   142,
+   88,
+   96
+  ]
+ }
+}

@@ -292,7 +292,14 @@ class _MeaningBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String msg;
-    if (style == StatusStyle.public) {
+    if (beach.status == BeachStatus.unknown) {
+      msg =
+          'Plaža je pomorsko dobro u općoj upotrebi: javna i besplatna za '
+          'sve. Upisuju se samo koncesije i dozvole, a za ovu plažu u '
+          'podacima aplikacije nema koncesije ni dozvole. Podaci još ne '
+          'pokrivaju sve općine, pa naplata ležaljki ili ograda na licu '
+          'mjesta znače da dozvola ipak postoji.';
+    } else if (style == StatusStyle.public) {
       msg =
           'Ovo je pomorsko dobro u općoj upotrebi. Plaža je javna i '
           'besplatna za sve; nitko nema posebno pravo na ovaj prostor.';
@@ -301,13 +308,6 @@ class _MeaningBox extends StatelessWidget {
           'Plaža je javna (opća upotreba). Grad ovdje izdaje dozvole na '
           'pomorskom dobru za navedene usluge – npr. najam ležaljki ili kiosk. '
           'Dozvola daje pravo obavljati tu djelatnost, a ne pravo na cijelu plažu.';
-    } else if (style == StatusStyle.unregistered) {
-      msg =
-          'Plaža je pomorsko dobro u općoj upotrebi: javna i besplatna za '
-          'sve. Upisuju se samo koncesije i dozvole, a za ovu plažu u '
-          'podacima aplikacije nema koncesije ni dozvole. Podaci još ne '
-          'pokrivaju sve općine, pa naplata ležaljki ili ograda na licu '
-          'mjesta znače da dozvola ipak postoji.';
     } else if (style == StatusStyle.expired) {
       msg =
           'Koncesija je istekla. Prostor je ponovno u općoj upotrebi dok se '

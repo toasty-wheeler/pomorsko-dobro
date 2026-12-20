@@ -21,20 +21,24 @@ After the hosts were allowed, the top leads were opened directly:
 | **Istria "Izvješće o danim koncesijama" (2018)** | ✔ Table "Popis sklopljenih ugovora o koncesiji": grantor, type and subject **including k.č. + k.o.** (e.g. "plaže na dijelu k.č.br. 2067/2 k.o. Rovinj – Valdaliso"), municipality, start date, end date (20-year terms), fixed and variable fee. **It does not name the concessionaire.** Match holders via the MFIN register (same dates and location). Only 3 contracts were signed in 2018, so the active set has to be rebuilt from ~20 yearly reports. |
 | **"Pomorsko je dobro" portal (SDŽ)** | The site is live but **refuses automated clients** (HTTP 403 "Access is denied" from the site itself). I stopped there rather than work around it. Getting this data means asking Split-Dalmatia County for an export or API access. |
 
-## National maritime-domain GIS portal (MMPI, checked 18 Dec 2026)
+## National maritime-domain GIS portal (MMPI, imported 20 Dec 2026)
 Launched 7 Dec 2026 at https://pomorsko-dobro.mmpi.hr/ (OpenLayers, EPSG:3765). Layer config:
-`/config/layers.json`. Data comes from a GeoServer behind `/services/wms` (no WFS or GetCapabilities
-exposed; `/services/wfs`, `/services/ows` → 404).
-- Layers `mppi:mppi_koncesija_podrucje`, `mppi:mppi_potkoncesija_podrucje` (concession areas) and
-  `mppi:mppi_pomorsko_dobro_podrucje` (maritime-domain boundary). WMS `GetFeatureInfo` with
-  `INFO_FORMAT=application/json` returns: naziv_koncesije, naziv_podrucja, namjena_koncesije,
-  koncesionar (with OIB), datum_zavrsetka, odluke (decision names + links), zupanija, opcina_grad,
-  bbox_wkt (WGS84). No geometry, only a bbox.
-- **Content today: state-level concessions only** (marinas, shipyards, fish farms, infrastructure,
-  petrol stations). Tested 10 known Istrian beach concessions and Zrće: **none are in it yet**, and it has
-  no municipal permits. News reports say the database is still being filled with all concessions.
-- When county beach concessions appear, this becomes the best single source (holder, end date,
-  decision link). Re-check periodically.
+`/config/layers.json`. Data comes from a GeoServer behind `/services/wms`; the proxy passes only
+`GetMap` and `GetFeatureInfo` (no WFS, no GetCapabilities). **`GetMap` with
+`FORMAT=application/vnd.google-earth.kml+xml&format_options=KMSCORE:100;KMATTR:true` returns the full
+vector features with every attribute**, so `tool/sources/mmpi_portal.py` reads the whole coast in four
+requests. Also `/services/getAllKoncesije` (JSON, bbox only) and `/services/search-text?searchText=`.
+- `mppi_koncesija_podrucje` – 258 state concession areas: 51 marinas, 27 fish/shellfish farms,
+  20 fuel stations, 16 shipyards, 97 infrastructure (cables, pipelines, bridges), 29 non-profit
+  (anchorages, public bodies), a few sport/industrial/fishing ports, and **3 beaches** (Žnjan Split,
+  Kostabela Rijeka, hotel Medena Seget Donji). Holder with OIB, end date, decision links (Narodne novine).
+- `mppi_potkoncesija_podrucje` – 27 sub-concessions (holder only).
+- `mppi_lucko_podrucje` – 66 port areas (file class, municipality).
+- `mppi_pomorsko_dobro_podrucje` – 562 determined maritime-domain boundaries, almost all as the
+  landward boundary line.
+- In the app: the 3 beaches are concession beaches (`data/mmpi/`); everything else is the
+  anchor-button layer (`assets/data/maritime.geojson`). The county beach concessions (Istria, Zrće …)
+  and municipal permits are still not on the portal, and there is no no-fishing-zone layer.
 - Šibenik-Knin also runs its own public system at https://skz.open-sea.hr/ (boundaries + concessions).
 
 ## Imported so far
@@ -139,20 +143,21 @@ They still need locations: the parcels are in each concession *decision* in the 
   https://www2.pgz.hr/doc/dokumenti/2024/Plan-upravljanjaSN10-24.pdf; annual *Plan davanja koncesija*;
   decisions republished in Narodne novine (ELI URLs); boundary proposals under
   `www2.pgz.hr/doc/pomorstvo/prijedlozi-granica-pomorskog-dobra/<year>/`. No public maritime-domain GIS layer found.
-- **Municipalities:** **Crikvenica (k.č. ✔)**, Rijeka (plan; 41 permits in force per news), Opatija,
-  Novi Vinodolski, Baška, Kraljevica, Mošćenička Draga (DOC), Lovran, Kostrena and Lopar (tenders).
+- **Municipalities:** **Crikvenica (k.č. ✔)**, **Novi Vinodolski (k.č. ✔**, draft plan 2024–2028,
+  Oct 2023: https://novi-vinodolski.hr/wp-content/uploads/2023/10/Plan-upravljanja-pomorskim-dobrom-2024_2028.-godine.pdf ;
+  k.o. Novi 302678, Ledenice 302660, Krmpote 302651; 11 beaches imported**)**, Rijeka (plan; 41 permits in force per news, map-only locations), Opatija (map-only), Baška, Kraljevica, Mošćenička Draga (DOC), Lovran, Kostrena and Lopar (tenders).
   Many publish via the shared SN PGŽ gazette. **Nothing found:** Malinska, Omišalj, Punat, Vrbnik,
   Matulji, Mali Lošinj (city), Rab (2024–28 plan).
 
 ### Ličko-senjska
 - **County:** Plan PD 2024–2028 https://licko-senjska.hr/images/uploads/PLAN_UPRAVLJANJA_P_D_2024_2028.pdf;
   gazette by URL pattern. Zrće concession (procedure opened 2016; current status unverified).
-- **Municipalities:** Senj (plan + **permit-location map**), Novalja (plan with permit table), Karlobag.
+- **Municipalities:** Senj (plan + **permit-location map**, no parcels), **Novalja (k.č. ✔**, plan 2024–2028 adopted 26.03.2024: https://www.novalja.hr/db/db_dir/news/extra_dir/280320245493/plan_upravljanja_pomorskim_dobrom_na_podrucju_grada_novalje_za_razdoblje_od_2024_do_2028_godi.pdf ; 17 beaches imported, 11 on parcels, 6 as points**)**, Karlobag.
 
 ### Zadarska
 - **County:** draft *Plan davanja koncesija na PD za 2026.* (consultation, likely scanned);
   boundary public-inspection files. Few beach concessions remain (news).
-- **Municipalities:** Zadar (plan DOCX), **Pag (2026 award decision)**, Povljana, Kali, Sali (DOCX),
+- **Municipalities:** **Zadar (k.č. ✔**, adopted plan in Glasnik 5/2024: https://www.grad-zadar.hr/repos/doc/2024_GLASNIK%205.pdf ; the DOCX on the site is the draft; 9 beach spots imported**)**, **Pag (2026 award decision)**, Povljana, Kali, Sali (DOCX),
   Sukošan, PP Telašćica (plan + map), **Posedarje** (plan 2025–2028, adopted 26.02.2025:
   https://opcina-posedarje.hr/dokumenti/pomorsko-dobro/item/download/1269_7fad6431302a7430496c5fff6d726b46 ;
   scanned PDF, permit tables pp. 8–13 and aerial micro-location maps with k.č. labels pp. 17–23; Vinjerac =
@@ -171,7 +176,7 @@ They still need locations: the parcels are in each concession *decision* in the 
 - **County:** **"Pomorsko je dobro" portal + ISPD GIS (lead #1)**; gazette decisions (e.g. Bačvice,
   k.o. Split, terminated 69/20); HHI coastline WFS (coastline only).
 - **Municipalities:** Supetar (2026 tender + annex, best documented), Kaštela (2026 tender),
-  Makarska (plan DOCX + map), Trogir, Omiš, Baška Voda, Brela, Tučepi, Podgora, Postira, Pučišća,
+  Makarska (plan DOCX + map), Trogir, Omiš, Baška Voda, **Brela (k.č. ✔**, plan 2024–2028 adopted 27.02.2024: https://opcina-brela.hr/wp-content/uploads/2024/03/PLAN-FINAL-KATARINA-1.pdf ; k.o. Brela 317004; 11 beaches imported, Medvidina has no parcel**)**, Tučepi, Podgora, Postira, Pučišća,
   Stari Grad, Jelsa, Sućuraj, Vis, Marina; Split (mayor's decision on Bačvice micro-locations).
   **Nothing found:** Hvar (town), Bol (Zlatni rat concession annulled 2017), Komiža, Šolta, Okrug,
   Seget, Podstrana, Dugi Rat, Selca, Nerežišća.
@@ -180,7 +185,7 @@ They still need locations: the parcels are in each concession *decision* in the 
 - **County:** Plan PD 2024–2028 (concessions listed by k.o. + place name)
   https://www.dnz.hr/wp-content/uploads/2023/11/Plan-upravljanja-pomorskim-dobrom-na-podrucju-DNZ-za-2024-2028.pdf;
   county gazette (also carries the plans of Janjina and Dubrovačko primorje); assembly minutes (Komarna, Cavtat).
-- **Municipalities:** Dubrovnik (plan DOCX, 2026 tender DOCX), **Vela Luka (2026 tender with
+- **Municipalities:** **Dubrovnik (k.č. ✔**, plan 2024–2028 adopted 19.03.2024: https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx ; 32 beach spots imported, 22 on parcels; 2026 tender DOCX**)**, **Vela Luka (2026 tender with
   micro-location table)**, Korčula, Župa dubrovačka (map), Blato, Smokvica, Lastovo, Ploče.
   **Nothing found:** Konavle, Ston, Slivno, Orebić, Trpanj, Mljet; Opuzen only 2021.
 

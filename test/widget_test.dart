@@ -170,8 +170,12 @@ void main() {
     test('every spot has parcels and a pin inside its area, in its region', () {
       for (final b in beaches.where((b) => b.hasStatus)) {
         if (b.areas.isEmpty) {
-          // Point-only spots (source names no parcels) must say why.
-          expect(b.note, contains('ne navodi čestice'), reason: b.id);
+          // Point-only spots (no parcels, or one too big to outline) say why.
+          expect(
+            b.note,
+            anyOf(contains('ne navodi čestice'), contains('prikazana točkom')),
+            reason: b.id,
+          );
           continue;
         }
         expect(b.areaContains(b.point), isTrue, reason: b.id);
@@ -190,6 +194,64 @@ void main() {
         expect(b.permits, isNotEmpty, reason: b.id);
         expect(b.point.latitude, inInclusiveRange(44.18, 44.26), reason: b.id);
         expect(b.point.longitude, inInclusiveRange(15.41, 15.52), reason: b.id);
+      }
+      // Grad Novi Vinodolski: the beaches of its 2024-2028 draft plan.
+      final novi = beaches.where((b) => b.id.startsWith('novi-vinodolski-'));
+      expect(novi.length, 11);
+      for (final b in novi) {
+        expect(b.status, BeachStatus.permit, reason: b.id);
+        expect(b.permits, isNotEmpty, reason: b.id);
+        expect(b.point.latitude, inInclusiveRange(45.04, 45.14), reason: b.id);
+        expect(b.point.longitude, inInclusiveRange(14.76, 14.90), reason: b.id);
+      }
+      // Općina Brela: plan 2024-2028, every beach drawn on k.o. Brela parcels.
+      final brela = beaches.where((b) => b.id.startsWith('brela-'));
+      expect(brela.length, 11);
+      for (final b in brela) {
+        expect(b.status, BeachStatus.permit, reason: b.id);
+        expect(b.areas, isNotEmpty, reason: b.id);
+        expect(b.point.latitude, inInclusiveRange(43.36, 43.39), reason: b.id);
+        expect(b.point.longitude, inInclusiveRange(16.89, 16.94), reason: b.id);
+      }
+      // Grad Novalja: plan 2024-2028, from Lun to Metajna on Pag.
+      final novalja = beaches.where((b) => b.id.startsWith('novalja-'));
+      expect(novalja.length, 17);
+      for (final b in novalja) {
+        expect(b.status, BeachStatus.permit, reason: b.id);
+        expect(b.permits, isNotEmpty, reason: b.id);
+        expect(b.point.latitude, inInclusiveRange(44.49, 44.66), reason: b.id);
+        expect(b.point.longitude, inInclusiveRange(14.76, 15.04), reason: b.id);
+      }
+      // Grad Zadar: adopted plan 2024-2028 (Glasnik 5/2024), beach spots only.
+      final zadar = beaches.where((b) => b.id.startsWith('zadar-'));
+      expect(zadar.length, 9);
+      for (final b in zadar) {
+        expect(b.status, BeachStatus.permit, reason: b.id);
+        expect(b.permits, isNotEmpty, reason: b.id);
+        expect(b.point.latitude, inInclusiveRange(44.10, 44.28), reason: b.id);
+        expect(b.point.longitude, inInclusiveRange(14.76, 15.24), reason: b.id);
+      }
+      // Grad Dubrovnik: plan 2024-2028, mainland coast plus Elafiti.
+      final dubrovnik = beaches.where((b) => b.id.startsWith('dubrovnik-'));
+      expect(dubrovnik.length, 32);
+      for (final b in dubrovnik) {
+        expect(b.status, BeachStatus.permit, reason: b.id);
+        expect(b.permits, isNotEmpty, reason: b.id);
+        expect(b.point.latitude, inInclusiveRange(42.62, 42.75), reason: b.id);
+        expect(b.point.longitude, inInclusiveRange(17.84, 18.14), reason: b.id);
+      }
+      // State concessions for beaches from pomorsko-dobro.mmpi.hr.
+      final mmpi = {
+        for (final b in beaches.where((b) => b.id.startsWith('mmpi-'))) b.name: b,
+      };
+      expect(mmpi.keys, unorderedEquals([
+        'Plaža Žnjan', 'Plaža Kostabela', 'Plaža ispred hotela Medena',
+      ]));
+      expect(mmpi['Plaža Žnjan']!.concession!.holder, 'Žnjan d.o.o.');
+      expect(mmpi['Plaža Kostabela']!.point.latitude, closeTo(45.34, 0.03));
+      for (final b in mmpi.values) {
+        expect(b.isConcession, isTrue, reason: b.id);
+        expect(b.areas, isNotEmpty, reason: b.id);
       }
       for (final b in crikvenica) {
         expect(b.permits, isNotEmpty, reason: b.id);

@@ -6,18 +6,25 @@ import 'package:latlong2/latlong.dart';
 import '../config.dart';
 
 import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/services.dart' show rootBundle;
 
 import '../data/beach_repository.dart';
 import '../data/cadastre_service.dart';
+import '../data/overview_tiles.dart';
 import '../data/sea_quality_service.dart';
 import '../data/weather_service.dart';
 import '../models/guide.dart';
+import '../models/maritime.dart';
 import '../models/parcel.dart';
 import '../models/beach.dart';
 import '../models/sea_quality.dart';
 import 'beach_sheet.dart';
 import 'filter_sheet.dart';
 import 'info_sheet.dart';
+import 'map_limits.dart';
+import 'maritime_view.dart';
 import 'sea_quality_view.dart';
 import 'status_style.dart';
 
@@ -49,13 +56,6 @@ class _MapScreenState extends State<MapScreen> {
     const LatLng(45.55, 18.55),
   );
 
-  /// Panning limit: Croatia plus a margin, wide enough to hold the whole
-  /// coast on a narrow portrait phone screen.
-  static final _croatiaBounds = LatLngBounds(
-    const LatLng(39.5, 10.0),
-    const LatLng(48.5, 22.5),
-  );
-
   final _map = MapController();
   final _search = TextEditingController();
   final _searchFocus = FocusNode();
@@ -66,6 +66,9 @@ class _MapScreenState extends State<MapScreen> {
   BeachFilter _filter = BeachFilter.all;
   bool _showCadastre = false;
   bool _showSea = false;
+  bool _showMaritime = false;
+  List<MaritimeArea> _maritime = const [];
+  final _tiles = OverviewTileProvider();
   SeaQuality _sea = SeaQuality.empty;
   LatLng? _me;
   bool _bannerClosed = false;
@@ -101,6 +104,7 @@ class _MapScreenState extends State<MapScreen> {
     super.initState();
     _load();
     _loadSea();
+    OverviewTileProvider.preload();
     _search.addListener(() => setState(() {}));
     _searchFocus.addListener(() => setState(() {}));
   }
@@ -129,6 +133,28 @@ class _MapScreenState extends State<MapScreen> {
       if (mounted) setState(() => _warning = 'Podaci o plažama nisu učitani.');
     } finally {
       if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  /// Concessions, ports and boundaries from pomorsko-dobro.mmpi.hr, read
+  /// the first time the layer is switched on. Beach concessions are skipped:
+  /// they are part of the beach data.
+  Future<void> _loadMaritime() async {
+    if (_maritime.isNotEmpty) return;
+    try {
+      final j =
+          jsonDecode(await rootBundle.loadString(AppConfig.maritimeAsset))
+              as Map<String, dynamic>;
+      final areas = MaritimeArea.fromGeoJson(j)
+          .where((a) => a.category != MaritimeCategory.beach)
+          .toList();
+      if (mounted) setState(() => _maritime = areas);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Sloj pomorskog dobra nije učitan.')),
+        );
+      }
     }
   }
 
@@ -435,6 +461,12 @@ class _MapScreenState extends State<MapScreen> {
         _ => null,
       };
     }
+    if (_showMaritime) {
+      if (maritimeAt(_map.camera, _maritime, p) case final a?) {
+        showMaritimeSheet(context, a);
+        return;
+      }
+    }
     if (_showCadastre) {
       for (final parcel in _parcels) {
         if (parcel.contains(p)) {
@@ -499,16 +531,17 @@ class _MapScreenState extends State<MapScreen> {
           FlutterMap(
             mapController: _map,
             options: MapOptions(
+              // Inside the pan limit (flutter_map asserts the first camera
+              // already satisfies it); the fit below then frames the coast.
+              initialCenter: const LatLng(44.6, 15.4),
               initialCameraFit: CameraFit.bounds(
                 bounds: _coast,
                 // Leave room for the search bar/filters above and legend below.
                 padding: const EdgeInsets.fromLTRB(16, 190, 16, 120),
               ),
-              minZoom: 5,
+              minZoom: 6,
               maxZoom: 19,
-              cameraConstraint: CameraConstraint.contain(
-                bounds: _croatiaBounds,
-              ),
+              cameraConstraint: const CroatiaConstraint(),
               interactionOptions: const InteractionOptions(
                 flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
               ),
@@ -520,6 +553,7 @@ class _MapScreenState extends State<MapScreen> {
                 urlTemplate: AppConfig.baseTilesUrl,
                 userAgentPackageName: AppConfig.userAgentPackage,
                 maxNativeZoom: 19,
+                tileProvider: AppConfig.bundledOverviewTiles ? _tiles : null,
               ),
               if (_showCadastre)
                 PolygonLayer(
@@ -533,6 +567,7 @@ class _MapScreenState extends State<MapScreen> {
                       ),
                   ],
                 ),
+              if (_showMaritime) MaritimeLayer(areas: _maritime),
               _OtherBeachesLayer(beaches: others),
               PolygonLayer(
                 polygons: [
@@ -589,6 +624,7 @@ class _MapScreenState extends State<MapScreen> {
                       '© OpenStreetMap suradnici',
                       if (_showCadastre) 'Katastar © DGU',
                       if (_showSea) 'Kakvoća mora © IZOR',
+                      if (_showMaritime) 'Pomorsko dobro © MMPI',
                     ].join(' · '),
                   ),
                 ),
@@ -659,6 +695,18 @@ class _MapScreenState extends State<MapScreen> {
       floatingActionButton: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          FloatingActionButton.small(
+            heroTag: 'maritime',
+            tooltip: 'Luke, koncesije i granice pomorskog dobra',
+            onPressed: () {
+              setState(() => _showMaritime = !_showMaritime);
+              if (_showMaritime) _loadMaritime();
+            },
+            child: Icon(
+              _showMaritime ? Icons.anchor : Icons.anchor_outlined,
+            ),
+          ),
+          const SizedBox(height: 12),
           FloatingActionButton.small(
             heroTag: 'sea',
             tooltip: 'Kakvoća mora',
@@ -1112,14 +1160,14 @@ class _Legend extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
+            // Pins and dots are both public: their styles are the same
+            // const, so this one row counts both.
             row(StatusStyle.public, counts[StatusStyle.public] ?? 0),
             if ((counts[StatusStyle.permit] ?? 0) > 0)
               row(StatusStyle.permit, counts[StatusStyle.permit]!),
             row(StatusStyle.concession, counts[StatusStyle.concession] ?? 0),
             if ((counts[StatusStyle.expired] ?? 0) > 0)
               row(StatusStyle.expired, counts[StatusStyle.expired]!),
-            if ((counts[StatusStyle.unregistered] ?? 0) > 0)
-              row(StatusStyle.unregistered, counts[StatusStyle.unregistered]!),
             if (seaYear != null) ...[
               const Divider(height: 12),
               Text(

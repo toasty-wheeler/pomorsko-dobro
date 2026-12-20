@@ -69,7 +69,7 @@ void main() {
 
     test('thousands of beaches without status alongside the known ones', () {
       expect(unknown.length, greaterThan(2500));
-      expect(beaches.where((b) => b.hasStatus).length, 98);
+      expect(beaches.where((b) => b.hasStatus).length, 181);
       expect(unknown.where((b) => b.id.startsWith('osm-')), isNotEmpty);
       expect(unknown.where((b) => b.id.startsWith('izor-')), isNotEmpty);
     });

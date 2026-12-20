@@ -37,13 +37,15 @@ class StatusStyle {
     'Istekla',
   );
 
-  /// Public by default: no concession or permit registered. Same colour as
-  /// public; drawn as dots rather than pins.
+  /// Public: no concession or permit in the app's data, and only those are
+  /// ever registered. Identical to [public] (Dart makes them the same const
+  /// object), so compare beach.status, not the style, to tell them apart.
+  /// The map draws these beaches as dots rather than pins.
   static const unregistered = StatusStyle(
     Color(0xFF0E8A5F),
     Icons.beach_access,
     'Javno – opća upotreba',
-    'Javne, bez upisa',
+    'Javna',
   );
 
   static StatusStyle of(Beach b) {

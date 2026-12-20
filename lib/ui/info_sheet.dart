@@ -75,7 +75,7 @@ Future<void> showInfoSheet(BuildContext context) {
           SizedBox(height: 12),
           _StatusCard(
             style: StatusStyle.unregistered,
-            title: 'Javne plaže bez upisa (točke)',
+            title: 'Javne plaže (točke)',
             points: [
               'Upisuju se samo koncesije i dozvole; sve ostalo pomorsko dobro '
                   'po zakonu je u općoj upotrebi.',

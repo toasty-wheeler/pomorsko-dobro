@@ -10,7 +10,15 @@ or **under concession** (koncesija – borrowed from the state).
 Android 8.0+: get the APK from the [latest release](https://github.com/toasty-wheeler/pomorsko-dobro/releases/latest).
 
 ## Features
-- Map of Croatia (OpenStreetMap), restricted to the Croatian coast/territory.
+- Map of Croatia (OpenStreetMap). The overview (zoom 6–8) is bundled with the app
+  (`assets/tiles`, `tool/fetch_overview_tiles.py`), so it shows instantly and offline.
+  Panning keeps the map centre over Croatia's land and sea (`lib/ui/map_limits.dart`),
+  so the map can't be dragged over to Italy, Bosnia or Hungary.
+- **State maritime-domain layer** (anchor button), from pomorsko-dobro.mmpi.hr:
+  marinas, fish farms, fuel stations, shipyards, infrastructure and other state
+  concessions with holder, end date and decision links; sub-concessions; port areas;
+  and determined maritime-domain boundaries. Dots when zoomed out, outlines from zoom 12;
+  tap one for its details. Refresh with `tool/sources/mmpi_portal.py`.
 - Every beach is a pin: **green / umbrella = public**, **blue / shop = public with
   municipal permits** (dozvole: sunbed rental, kiosks…), **orange / key = concession**,
   **grey / clock = concession expired** (counts as public again).
@@ -128,6 +136,65 @@ The importer also takes an optional `poligon` column: a WGS84 GeoJSON outline, u
   the map shows no parcels). The plan's table calls the Divojačka poljica and Gradina spots "Bokulja 1", a
   copy error; the map labels (DP, Gradina) were followed.
 - Data: `data/posedarje/posedarje.csv`.
+
+### Grad Novi Vinodolski: municipal permits
+- Source: draft *Plan upravljanja pomorskim dobrom na području Grada Novog Vinodolskog 2024.–2028.*
+  (published for consultation, October 2023):
+  https://novi-vinodolski.hr/wp-content/uploads/2023/10/Plan-upravljanja-pomorskim-dobrom-2024_2028.-godine.pdf .
+  No adopted version was found online, so each note says the source is a draft.
+- Imported: the **11 beaches** whose permit micro-locations name parcels, each drawn on its DGU parcels
+  (k.o. Novi, Ledenice, Krmpote): Zagori, Obala Petra Krešimira IV, Rivica–Lopar, Grabrova,
+  Povile (Brajda, Puntica), Klenovica (Ribarska koliba, Školjić), Smokvica and Sibinj. **Uvala Mala draga**
+  is a point, because its parcel 3347/3 k.o. Ledenice covers the whole bay (76,000 m²).
+  Permits run 2 years; holders are not published.
+- Data: `data/novi-vinodolski/novi-vinodolski.csv`.
+
+### Grad Dubrovnik: municipal permits
+- Source: *Plan upravljanja pomorskim dobrom na području Grada Dubrovnika 2024.–2028.* (adopted 19.03.2024): https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx
+- Imported: **32 beach micro-locations**, from Veliki žal near Brsečine through Zaton, Lapad and the
+  old town to the Elafiti islands (Šipan, Lopud, Koločep). Each lists its permits.
+  - **On DGU parcels (22):** k.o. Dubrovnik Nova 339385 (the Lapad parcels the plan places in "k.o. Dubrovnik" are there
+    now), Dubrovnik 306410, Zaton, Mokošica, Brsečine, Suđurađ, Šipanska Luka, Lopud and Koločep.
+  - **Points (10):** where the plan names a kilometre-long strip parcel, land in front of the beach, or
+    a parcel the cadastre wouldn't return (Dubravica).
+- Not imported: terraces in harbours and on rivas that aren't beaches (Rožat, Komolac, Pile harbour,
+  old port, Komarda), Trsteno, Orašac Hawai (1 jet ski) and Vrbica (vending only), and the 20-day
+  filming/event permits. Holders are not published. Data: `data/dubrovnik/dubrovnik.csv`.
+
+### Grad Zadar: municipal permits
+- Source: *Plan upravljanja pomorskim dobrom na području Grada Zadra 2024.–2028.* (adopted 26.03./22.04.2024),
+  čl. 13, in Glasnik Grada Zadra 5/2024: https://www.grad-zadar.hr/repos/doc/2024_GLASNIK%205.pdf
+- Imported: the **9 beach spots** of the permit table. Kolovare, Karma (Kolovare), Puntamika at the
+  lighthouse, Diklo and Kuline (Kožino) are drawn on their DGU parcels (k.o. Zadar 335193, Diklo 334634).
+  Petrčane, Punta Skala and Ist sit on kilometre-long strip parcels (83/1 k.o. Petrčane, 2797 k.o. Ist),
+  and Vitrenjak has no parcel, so these four are points.
+- Not imported: terraces on rivas and in harbours that aren't beaches (Punta Bajlo, Jazine, Foša,
+  Zapuntel, Silba, Rava, k.č. 9359/1). Holders are not published. Data: `data/zadar/zadar.csv`.
+
+### Grad Novalja: municipal permits
+- Source: *Plan upravljanja pomorskim dobrom na području Grada Novalje 2024.–2028.* (adopted 26.03.2024),
+  čl. 11: https://www.novalja.hr/db/db_dir/news/extra_dir/280320245493/plan_upravljanja_pomorskim_dobrom_na_podrucju_grada_novalje_za_razdoblje_od_2024_do_2028_godi.pdf
+- Imported: **all 17 beaches** of the permit table, each listing its permits (mostly 5 years).
+  - **Drawn on DGU parcels (11):** Škuncini stani, Vrtić–Straško, Stara Novalja, Jadra and Dabovi stani
+    (k.o. Novalja-Nova 338117 and Novalja 321524); Vidalići, Kustići, Plat, Metajna and Ručica
+    (k.o. Barbati 321494; the plan sometimes writes "Barbat", which is a different k.o. on Rab); and
+    Jakišnica (k.o. Lun 324426).
+  - **Points (6):** Gaj, Babe and Lokunje sit on 1 km+ coastal strip parcels (954/1, 1760/1761/1), and
+    Trinćel–Planjka on 13027, a 1.1 km strip. For Gajac (1807/3–4) and Caska (1935) the parcels aren't in
+    the cadastre. These are placed on the OSM beach or town (Gajac is approximate).
+- Holders are not published. Data: `data/novalja/novalja.csv`.
+
+### Općina Brela: municipal permits
+- Source: *Plan upravljanja pomorskim dobrom na području Općine Brela 2024.–2028.* (adopted 27.02.2024):
+  https://opcina-brela.hr/wp-content/uploads/2024/03/PLAN-FINAL-KATARINA-1.pdf . Its čl. 16 table gives
+  every permit's micro-location as a parcel in k.o. Brela.
+- Imported: **11 beaches**, each drawn on its DGU parcels and listing all its permits (boats, jet skis,
+  parasols and sunbeds by zone, boards, aqua parks, kiosks, terraces in m²): Jakiruša, Podcrkavlje,
+  Stomarica, Šćit, Listkamen, Punta rata, in front of Hotel Brela, Maestral, Soline, Za puntom and
+  Berulia–Loznica. Most Berulia spots have no recorded parcel, so the Loznica and U.O. Obala parcels are
+  drawn. Not imported: **Medvidina** (10 parasols, 20 sunbeds, no parcel, and the name can't be located).
+  The OCR'd PDF reads "ć" as "d" (Šdit, Mačid, Obid); the names were corrected. Holders are not published.
+- Data: `data/brela/brela.csv`.
 
 ### Grad Crikvenica: municipal permits
 **35 of the 39 micro-locations** from Crikvenica's

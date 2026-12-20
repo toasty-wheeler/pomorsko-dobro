@@ -22,8 +22,9 @@ class AppConfig {
     'COVERAGE_NOTE',
     defaultValue:
         'Status (koncesija/dozvole) zasad imaju: županijske koncesije u Istri, '
-        'Zrće i Straško (Novalja), Spongiola (Krapanj) i dozvole Grada '
-        'Crikvenice. Ostale plaže su prikazane smeđe, bez podataka o statusu.',
+        'državne koncesije s portala MMPI te dozvole gradova i općina Crikvenica, '
+        'Novi Vinodolski, Novalja, Posedarje, Zadar, Brela i Dubrovnik. '
+        'Ostale plaže su javne – za njih nismo našli ni koncesiju ni dozvolu.',
   );
 
   /// Cadastral parcels (Državna geodetska uprava, INSPIRE CP WFS for
@@ -57,6 +58,15 @@ class AppConfig {
     },
   );
   static const seaQualityAsset = 'assets/data/sea_quality.json';
+
+  /// Concessions, port areas and maritime-domain boundaries from the state
+  /// portal (tool/sources/mmpi_portal.py).
+  static const maritimeAsset = 'assets/data/maritime.geojson';
+
+  /// The bundled overview tiles (assets/tiles) are OpenStreetMap tiles, so
+  /// they are used only with the default OSM tile URL.
+  static const bundledOverviewTiles =
+      baseTilesUrl == 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
   /// IZOR's public page for one testing site (all samples of the season).
   static Uri seaSiteUri(int siteId, int year) => Uri.parse(

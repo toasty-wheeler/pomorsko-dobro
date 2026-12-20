@@ -1,0 +1,8088 @@
+{
+ "type": "FeatureCollection",
+ "name": "pomorsko_dobro",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.92761,
+     42.74043
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-veliki-zal",
+    "name": "Plaža Veliki žal",
+    "status": "permit",
+    "place": "Dubravica",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "Komercijalni sadržaji",
+     "Iznajmljivanje sredstava"
+    ],
+    "permits": [
+     "daske za jedrenje, kajaci, kanui, pedaline i sl. (5 kom, 5 godina)",
+     "skuteri (2 kom, 5 godina)",
+     "ležaljke i suncobrani (150 kom, 5 godina)",
+     "plovilo za vuču (skije, padobran, tube, banana) (1 kom, 5 godina)",
+     "šank s točionikom i kemijskim toaletom i terasom 100 m² (5 godina)",
+     "rashladni uređaj za sladoled i piće (1 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Nositelji dozvola nisu objavljeni. Plan navodi dio č.z. 513/4 k.o. Dubravica, koja se iz katastra nije mogla dohvatiti. Plaža je zato prikazana točkom prema karti OSM-a, približno.",
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.93641,
+     42.73475
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-mali-zal",
+    "name": "Plaža Mali žal",
+    "status": "permit",
+    "place": "Dubravica",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "Iznajmljivanje sredstava"
+    ],
+    "permits": [
+     "daske za jedrenje, kajaci, kanui, pedaline i sl. (5 kom, 5 godina)",
+     "skuter (1 kom, 5 godina)",
+     "ležaljke i suncobrani (30 kom, 5 godina)",
+     "rashladni uređaj za sladoled i piće (1 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Nositelji dozvola nisu objavljeni. Plan navodi obalu ispred č.z. 867/3 k.o. Dubravica (kopnena čestica). Plaža je zato prikazana točkom prema karti OSM-a, približno.",
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.05291,
+     42.68309
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-tri-brata",
+    "name": "Plaža Tri brata",
+    "status": "permit",
+    "place": "Zaton",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "Iznajmljivanje sredstava"
+    ],
+    "permits": [
+     "skuteri (3 kom, 5 godina)",
+     "ležaljke i suncobrani (30 kom, 5 godina)",
+     "daske za jedrenje, kajaci, kanui, pedaline i sl. (5 kom, 5 godina)",
+     "rashladni uređaj za sladoled i piće (1 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Nositelji dozvola nisu objavljeni. Plan navodi č.z. 2378 k.o. Zaton, obalni pojas od oko 700 m. Plaža je zato prikazana točkom prema karti OSM-a, približno.",
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        17.9536404,
+        42.7289837
+       ],
+       [
+        17.9536683,
+        42.7288133
+       ],
+       [
+        17.9536691,
+        42.7287564
+       ],
+       [
+        17.9537429,
+        42.7287293
+       ],
+       [
+        17.9538523,
+        42.7287601
+       ],
+       [
+        17.954197,
+        42.7286479
+       ],
+       [
+        17.954249,
+        42.7286288
+       ],
+       [
+        17.9543161,
+        42.7286855
+       ],
+       [
+        17.9541977,
+        42.7287433
+       ],
+       [
+        17.9541621,
+        42.7287015
+       ],
+       [
+        17.9541054,
+        42.728728
+       ],
+       [
+        17.9540304,
+        42.7287608
+       ],
+       [
+        17.9540525,
+        42.7287894
+       ],
+       [
+        17.9540263,
+        42.7287974
+       ],
+       [
+        17.9540269,
+        42.7288377
+       ],
+       [
+        17.954042,
+        42.7288729
+       ],
+       [
+        17.9540237,
+        42.7288809
+       ],
+       [
+        17.9538911,
+        42.7289314
+       ],
+       [
+        17.9536718,
+        42.728953
+       ],
+       [
+        17.9536742,
+        42.7289568
+       ],
+       [
+        17.9536404,
+        42.7289837
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-brsecine",
+    "name": "Plaža Brsečine",
+    "status": "permit",
+    "place": "Brsečine",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "306193",
+      "kc": "311/7",
+      "ref": "306193-311/7"
+     }
+    ],
+    "permits": [
+     "ležaljke i suncobrani (40 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     17.9538602,
+     42.7287885
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.01829,
+     42.69394
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-vrtovi-sunca",
+    "name": "Orašac – Vrtovi sunca (izvan koncesije)",
+    "status": "permit",
+    "place": "Orašac",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Iznajmljivanje sredstava"
+    ],
+    "permits": [
+     "skuteri (7 kom, 5 godina)",
+     "daske za jedrenje, kajaci, kanui, pedaline i sl. (14 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Nositelji dozvola nisu objavljeni. Plan navodi č.z. 2113/1, 2114 i 2097/1 k.o. Orašac, dio kojih je pod koncesijom. Plaža je zato prikazana točkom prema karti OSM-a, približno.",
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.01536,
+     42.69501
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-hlap",
+    "name": "Plaža Hlap, Orašac",
+    "status": "permit",
+    "place": "Orašac",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "Iznajmljivanje sredstava"
+    ],
+    "permits": [
+     "rashladni uređaj za sladoled i piće (1 kom, 5 godina)",
+     "prodaja putem automata (1 kom, 5 godina)",
+     "ležaljke i suncobrani (15 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Nositelji dozvola nisu objavljeni. Plan navodi pomorsko dobro ispred č.z. 2113/1 k.o. Orašac. Plaža je zato prikazana točkom prema karti OSM-a, približno.",
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.04585,
+     42.69707
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-zaton-mali",
+    "name": "Zaton Mali",
+    "status": "permit",
+    "place": "Zaton",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "Iznajmljivanje sredstava"
+    ],
+    "permits": [
+     "daske za jedrenje, kajaci, kanui, pedaline i sl. (8 kom, 5 godina)",
+     "daske za jedrenje, kajaci, kanui, pedaline i sl. (10 kom, 5 godina)",
+     "ležaljke i suncobrani (10 kom, 5 godina)",
+     "ležaljke i suncobrani (100 kom, 5 godina)",
+     "ležaljke i suncobrani (15 kom, 5 godina)",
+     "terasa ugostiteljskog objekta „Gverović-Orsan“ 80 m² (5 godina)",
+     "terasa ugostiteljskog objekta „Dandy“ 40 m² (5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Nositelji dozvola nisu objavljeni. Plan navodi dijelove č.z. 2378, 3189/1 i 3185/3 k.o. Zaton; 3185/3 je obalni pojas od oko 1,2 km. Plaža je zato prikazana točkom prema karti OSM-a, približno.",
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.03887,
+     42.68654
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-zaton-veliki",
+    "name": "Zaton Veliki (izvan lučkog područja)",
+    "status": "permit",
+    "place": "Zaton",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "Iznajmljivanje sredstava"
+    ],
+    "permits": [
+     "terasa ugostiteljskog objekta „Kasar“ 50 m² (5 godina)",
+     "terasa ugostiteljskog objekta „Popeye“ 20 m² (5 godina)",
+     "terasa ugostiteljskog objekta „La Rocca“ 25 m² (5 godina)",
+     "terasa ugostiteljskog objekta „Dva bora“ 25 m² (5 godina)",
+     "terasa ugostiteljskog objekta „Ankora“ 120 m² (5 godina)",
+     "rashladni uređaj za sladoled i piće (2 kom, 5 godina)",
+     "ležaljke i suncobrani (30 kom, 5 godina)",
+     "ležaljke i suncobrani (20 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Nositelji dozvola nisu objavljeni. Plan navodi dijelove č.z. 553/1 i 688/4 k.o. Zaton; 553/1 je obalni pojas od oko 600 m. Plaža je zato prikazana točkom prema karti OSM-a, približno.",
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        18.0684273,
+        42.6723107
+       ],
+       [
+        18.0683433,
+        42.6724104
+       ],
+       [
+        18.0683077,
+        42.6725031
+       ],
+       [
+        18.0682823,
+        42.6725694
+       ],
+       [
+        18.0682135,
+        42.6725572
+       ],
+       [
+        18.0680908,
+        42.6726932
+       ],
+       [
+        18.0680486,
+        42.672648
+       ],
+       [
+        18.0680747,
+        42.6726297
+       ],
+       [
+        18.0681384,
+        42.6725837
+       ],
+       [
+        18.0681563,
+        42.6725571
+       ],
+       [
+        18.068177,
+        42.6725553
+       ],
+       [
+        18.0681937,
+        42.6725521
+       ],
+       [
+        18.068184,
+        42.6725352
+       ],
+       [
+        18.0681871,
+        42.6725244
+       ],
+       [
+        18.068182,
+        42.6725118
+       ],
+       [
+        18.0681922,
+        42.6724966
+       ],
+       [
+        18.0681909,
+        42.6724867
+       ],
+       [
+        18.068179,
+        42.6724754
+       ],
+       [
+        18.0681815,
+        42.6724649
+       ],
+       [
+        18.068186,
+        42.6724514
+       ],
+       [
+        18.0681972,
+        42.6724332
+       ],
+       [
+        18.0682133,
+        42.6724157
+       ],
+       [
+        18.0682253,
+        42.672404
+       ],
+       [
+        18.0682392,
+        42.6723929
+       ],
+       [
+        18.0682568,
+        42.6723908
+       ],
+       [
+        18.0682685,
+        42.6723852
+       ],
+       [
+        18.0682623,
+        42.6723631
+       ],
+       [
+        18.068266,
+        42.672349
+       ],
+       [
+        18.0682691,
+        42.672333
+       ],
+       [
+        18.0682772,
+        42.6723173
+       ],
+       [
+        18.0682875,
+        42.6723127
+       ],
+       [
+        18.0682928,
+        42.672312
+       ],
+       [
+        18.0683083,
+        42.6723134
+       ],
+       [
+        18.0683089,
+        42.6723092
+       ],
+       [
+        18.0682875,
+        42.6723045
+       ],
+       [
+        18.0682862,
+        42.672297
+       ],
+       [
+        18.0682763,
+        42.6722869
+       ],
+       [
+        18.0682824,
+        42.672276
+       ],
+       [
+        18.0684273,
+        42.6723107
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        18.0676675,
+        42.6727301
+       ],
+       [
+        18.067678,
+        42.6727234
+       ],
+       [
+        18.0676691,
+        42.6727193
+       ],
+       [
+        18.0676744,
+        42.6727096
+       ],
+       [
+        18.0676833,
+        42.6727075
+       ],
+       [
+        18.0676834,
+        42.6727002
+       ],
+       [
+        18.0676924,
+        42.672692
+       ],
+       [
+        18.067701,
+        42.6726908
+       ],
+       [
+        18.067706,
+        42.6726879
+       ],
+       [
+        18.0677071,
+        42.6726722
+       ],
+       [
+        18.0677813,
+        42.6726746
+       ],
+       [
+        18.0677948,
+        42.6726946
+       ],
+       [
+        18.0678082,
+        42.672695
+       ],
+       [
+        18.0678127,
+        42.6727001
+       ],
+       [
+        18.0678181,
+        42.6727013
+       ],
+       [
+        18.0678333,
+        42.6726932
+       ],
+       [
+        18.0678488,
+        42.6726998
+       ],
+       [
+        18.0678623,
+        42.6726959
+       ],
+       [
+        18.067902,
+        42.6726951
+       ],
+       [
+        18.0679078,
+        42.6727015
+       ],
+       [
+        18.0678946,
+        42.6727058
+       ],
+       [
+        18.0678744,
+        42.672708
+       ],
+       [
+        18.067864,
+        42.6727123
+       ],
+       [
+        18.0678647,
+        42.6727208
+       ],
+       [
+        18.0678755,
+        42.6727275
+       ],
+       [
+        18.0678927,
+        42.6727276
+       ],
+       [
+        18.0679323,
+        42.6727229
+       ],
+       [
+        18.0680046,
+        42.6726787
+       ],
+       [
+        18.0680372,
+        42.6726558
+       ],
+       [
+        18.0681253,
+        42.6727548
+       ],
+       [
+        18.0677908,
+        42.6727613
+       ],
+       [
+        18.0677648,
+        42.6727618
+       ],
+       [
+        18.0676741,
+        42.6727542
+       ],
+       [
+        18.0676703,
+        42.6727755
+       ],
+       [
+        18.0673902,
+        42.6728174
+       ],
+       [
+        18.0674112,
+        42.6728877
+       ],
+       [
+        18.0673496,
+        42.6728907
+       ],
+       [
+        18.0673337,
+        42.6728384
+       ],
+       [
+        18.0673076,
+        42.6727577
+       ],
+       [
+        18.067332,
+        42.6727545
+       ],
+       [
+        18.0673424,
+        42.6727596
+       ],
+       [
+        18.0673372,
+        42.6727708
+       ],
+       [
+        18.0673331,
+        42.6727792
+       ],
+       [
+        18.0673364,
+        42.6727844
+       ],
+       [
+        18.0673431,
+        42.6727872
+       ],
+       [
+        18.0673535,
+        42.6727754
+       ],
+       [
+        18.0673679,
+        42.6727584
+       ],
+       [
+        18.0673811,
+        42.6727536
+       ],
+       [
+        18.0673894,
+        42.6727587
+       ],
+       [
+        18.067387,
+        42.6727698
+       ],
+       [
+        18.0673984,
+        42.6727755
+       ],
+       [
+        18.067407,
+        42.6727863
+       ],
+       [
+        18.067406,
+        42.6727977
+       ],
+       [
+        18.0674116,
+        42.6728026
+       ],
+       [
+        18.0674158,
+        42.672795
+       ],
+       [
+        18.0674176,
+        42.6727834
+       ],
+       [
+        18.0674234,
+        42.672775
+       ],
+       [
+        18.0674341,
+        42.6727724
+       ],
+       [
+        18.0674476,
+        42.6727755
+       ],
+       [
+        18.0674563,
+        42.6727817
+       ],
+       [
+        18.0674559,
+        42.6727914
+       ],
+       [
+        18.0674774,
+        42.672786
+       ],
+       [
+        18.0674811,
+        42.6727747
+       ],
+       [
+        18.0674848,
+        42.672761
+       ],
+       [
+        18.0674881,
+        42.6727581
+       ],
+       [
+        18.0674923,
+        42.6727241
+       ],
+       [
+        18.0675046,
+        42.6727225
+       ],
+       [
+        18.0675105,
+        42.6727243
+       ],
+       [
+        18.0675389,
+        42.6727221
+       ],
+       [
+        18.0675552,
+        42.6727198
+       ],
+       [
+        18.0675618,
+        42.6727304
+       ],
+       [
+        18.0675678,
+        42.6727389
+       ],
+       [
+        18.0675774,
+        42.6727349
+       ],
+       [
+        18.0675775,
+        42.6727189
+       ],
+       [
+        18.0675857,
+        42.672712
+       ],
+       [
+        18.0676012,
+        42.6727162
+       ],
+       [
+        18.0676168,
+        42.6727195
+       ],
+       [
+        18.0676286,
+        42.6727207
+       ],
+       [
+        18.0676412,
+        42.6727259
+       ],
+       [
+        18.0676601,
+        42.6727242
+       ],
+       [
+        18.0676675,
+        42.6727301
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-lozica",
+    "name": "Lozica",
+    "status": "permit",
+    "place": "Lozica",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "307408",
+      "kc": "2038",
+      "ref": "307408-2038"
+     },
+     {
+      "ko": "307408",
+      "kc": "2136",
+      "ref": "307408-2136"
+     }
+    ],
+    "permits": [
+     "skuteri (2 kom, 5 godina)",
+     "skuteri (4 kom, 5 godina)",
+     "ležaljke i suncobrani (10 kom, 5 godina)",
+     "rashladni uređaj za sladoled i piće (1 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni. Skuteri (4 kom) su u planu na č.z. 2010, koja nije prikazana.",
+    "pin": [
+     18.067805,
+     42.6727498
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        18.0997287,
+        42.6742105
+       ],
+       [
+        18.0999912,
+        42.6742317
+       ],
+       [
+        18.1000158,
+        42.6743282
+       ],
+       [
+        18.0998444,
+        42.6742646
+       ],
+       [
+        18.0998255,
+        42.6742621
+       ],
+       [
+        18.099789,
+        42.6742465
+       ],
+       [
+        18.0997287,
+        42.6742105
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        18.0994835,
+        42.6741505
+       ],
+       [
+        18.0996992,
+        42.6741573
+       ],
+       [
+        18.0997287,
+        42.6742105
+       ],
+       [
+        18.099789,
+        42.6742465
+       ],
+       [
+        18.0996829,
+        42.6742201
+       ],
+       [
+        18.0996157,
+        42.6742079
+       ],
+       [
+        18.0995486,
+        42.6742026
+       ],
+       [
+        18.0995039,
+        42.6741964
+       ],
+       [
+        18.0994835,
+        42.6741505
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-mokosica",
+    "name": "Mokošica (izvan lučkog područja)",
+    "status": "permit",
+    "place": "Mokošica",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "Komercijalni sadržaji",
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "306789",
+      "kc": "655",
+      "ref": "306789-655"
+     },
+     {
+      "ko": "306789",
+      "kc": "656",
+      "ref": "306789-656"
+     }
+    ],
+    "permits": [
+     "prodaja putem automata (1 kom, 5 godina)",
+     "šank s točionikom i terasom 60 m² (5 godina)",
+     "ležaljke i suncobrani (20 kom, 5 godina)",
+     "prostor za plovila i opremu škole jedrenja (50 m², 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     18.09988,
+     42.674234
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        18.0607363,
+        42.6639808
+       ],
+       [
+        18.0607509,
+        42.663945
+       ],
+       [
+        18.0607611,
+        42.6639276
+       ],
+       [
+        18.0607875,
+        42.663883
+       ],
+       [
+        18.0608795,
+        42.6637349
+       ],
+       [
+        18.0609338,
+        42.6636482
+       ],
+       [
+        18.0610237,
+        42.6636713
+       ],
+       [
+        18.0610413,
+        42.6636755
+       ],
+       [
+        18.0610956,
+        42.6636851
+       ],
+       [
+        18.0611643,
+        42.6636896
+       ],
+       [
+        18.0611756,
+        42.6636906
+       ],
+       [
+        18.0612926,
+        42.663699
+       ],
+       [
+        18.0614124,
+        42.6637048
+       ],
+       [
+        18.0614879,
+        42.6637082
+       ],
+       [
+        18.0616224,
+        42.6637124
+       ],
+       [
+        18.0616992,
+        42.663714
+       ],
+       [
+        18.061822,
+        42.6637215
+       ],
+       [
+        18.0621701,
+        42.6637463
+       ],
+       [
+        18.0622439,
+        42.6637494
+       ],
+       [
+        18.0622967,
+        42.6637527
+       ],
+       [
+        18.0623709,
+        42.6637567
+       ],
+       [
+        18.0624421,
+        42.6637605
+       ],
+       [
+        18.062492,
+        42.6637628
+       ],
+       [
+        18.0625721,
+        42.6637657
+       ],
+       [
+        18.0627133,
+        42.6637665
+       ],
+       [
+        18.0628861,
+        42.6637644
+       ],
+       [
+        18.0630229,
+        42.6637601
+       ],
+       [
+        18.063142,
+        42.6637486
+       ],
+       [
+        18.0632394,
+        42.6637293
+       ],
+       [
+        18.0634806,
+        42.6636724
+       ],
+       [
+        18.0635792,
+        42.6636476
+       ],
+       [
+        18.0637741,
+        42.6640306
+       ],
+       [
+        18.0638039,
+        42.664108
+       ],
+       [
+        18.0637171,
+        42.6641308
+       ],
+       [
+        18.0636143,
+        42.6640673
+       ],
+       [
+        18.0634368,
+        42.664124
+       ],
+       [
+        18.0632058,
+        42.6641416
+       ],
+       [
+        18.0630939,
+        42.6641497
+       ],
+       [
+        18.0627941,
+        42.664177
+       ],
+       [
+        18.0628278,
+        42.6642167
+       ],
+       [
+        18.0628238,
+        42.6642381
+       ],
+       [
+        18.062679,
+        42.664256
+       ],
+       [
+        18.0625919,
+        42.6642732
+       ],
+       [
+        18.0625764,
+        42.6642489
+       ],
+       [
+        18.0626456,
+        42.6642024
+       ],
+       [
+        18.0625438,
+        42.6641651
+       ],
+       [
+        18.0624414,
+        42.6641409
+       ],
+       [
+        18.0623342,
+        42.6641282
+       ],
+       [
+        18.0622216,
+        42.6641266
+       ],
+       [
+        18.0621911,
+        42.6641348
+       ],
+       [
+        18.0619339,
+        42.6641494
+       ],
+       [
+        18.0617028,
+        42.664116
+       ],
+       [
+        18.0616891,
+        42.6640648
+       ],
+       [
+        18.0616139,
+        42.6640473
+       ],
+       [
+        18.0614995,
+        42.6640308
+       ],
+       [
+        18.0613759,
+        42.6640424
+       ],
+       [
+        18.06123,
+        42.6640858
+       ],
+       [
+        18.061257,
+        42.6641221
+       ],
+       [
+        18.0612272,
+        42.6641427
+       ],
+       [
+        18.0609462,
+        42.6640902
+       ],
+       [
+        18.0609491,
+        42.6640352
+       ],
+       [
+        18.0608887,
+        42.6640296
+       ],
+       [
+        18.0608056,
+        42.6640084
+       ],
+       [
+        18.0607877,
+        42.6639854
+       ],
+       [
+        18.0607363,
+        42.6639808
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-copacabana",
+    "name": "Plaža Copacabana (izvan koncesije)",
+    "status": "permit",
+    "place": "Lapad",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Komercijalni sadržaji",
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "339385",
+      "kc": "361/2",
+      "ref": "339385-361/2"
+     }
+    ],
+    "permits": [
+     "skuteri (2 kom, 5 godina)",
+     "aquapark u moru (600 m², 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     18.0622423,
+     42.663976
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        18.0661941,
+        42.6639838
+       ],
+       [
+        18.0661981,
+        42.6639584
+       ],
+       [
+        18.066216,
+        42.6638931
+       ],
+       [
+        18.0662097,
+        42.6638302
+       ],
+       [
+        18.0662423,
+        42.66391
+       ],
+       [
+        18.0662449,
+        42.6639275
+       ],
+       [
+        18.0662599,
+        42.6639441
+       ],
+       [
+        18.066283,
+        42.6639527
+       ],
+       [
+        18.0663048,
+        42.6639529
+       ],
+       [
+        18.0663276,
+        42.6639465
+       ],
+       [
+        18.0663489,
+        42.6639551
+       ],
+       [
+        18.0663617,
+        42.6639604
+       ],
+       [
+        18.0665457,
+        42.6640107
+       ],
+       [
+        18.0666808,
+        42.6640225
+       ],
+       [
+        18.0670116,
+        42.6640516
+       ],
+       [
+        18.0670468,
+        42.6640546
+       ],
+       [
+        18.0674243,
+        42.6640124
+       ],
+       [
+        18.0677212,
+        42.6639643
+       ],
+       [
+        18.0679565,
+        42.6638938
+       ],
+       [
+        18.0683828,
+        42.6639179
+       ],
+       [
+        18.0684165,
+        42.6639844
+       ],
+       [
+        18.0686025,
+        42.6640014
+       ],
+       [
+        18.0688923,
+        42.6640721
+       ],
+       [
+        18.0691975,
+        42.6639874
+       ],
+       [
+        18.0696273,
+        42.6639942
+       ],
+       [
+        18.0697095,
+        42.6640685
+       ],
+       [
+        18.0697146,
+        42.6640714
+       ],
+       [
+        18.0700344,
+        42.664115
+       ],
+       [
+        18.0705927,
+        42.6641
+       ],
+       [
+        18.0707259,
+        42.6641248
+       ],
+       [
+        18.0709128,
+        42.6641168
+       ],
+       [
+        18.0709411,
+        42.664115
+       ],
+       [
+        18.070993,
+        42.6641138
+       ],
+       [
+        18.0711416,
+        42.6640197
+       ],
+       [
+        18.0713064,
+        42.663978
+       ],
+       [
+        18.0714378,
+        42.6639258
+       ],
+       [
+        18.0715554,
+        42.6639112
+       ],
+       [
+        18.0715843,
+        42.6639166
+       ],
+       [
+        18.0716484,
+        42.6639178
+       ],
+       [
+        18.0717714,
+        42.6639297
+       ],
+       [
+        18.0718868,
+        42.6639495
+       ],
+       [
+        18.0719198,
+        42.663953
+       ],
+       [
+        18.0722094,
+        42.6639767
+       ],
+       [
+        18.0722227,
+        42.6639774
+       ],
+       [
+        18.0722699,
+        42.6639791
+       ],
+       [
+        18.0724049,
+        42.6639779
+       ],
+       [
+        18.0725121,
+        42.6639727
+       ],
+       [
+        18.0726003,
+        42.6639567
+       ],
+       [
+        18.0726489,
+        42.6639374
+       ],
+       [
+        18.0727864,
+        42.6638663
+       ],
+       [
+        18.0728415,
+        42.6638273
+       ],
+       [
+        18.072888,
+        42.6637781
+       ],
+       [
+        18.0729101,
+        42.6637445
+       ],
+       [
+        18.0729275,
+        42.6637074
+       ],
+       [
+        18.0729535,
+        42.6635161
+       ],
+       [
+        18.0729703,
+        42.6634848
+       ],
+       [
+        18.073059,
+        42.6634233
+       ],
+       [
+        18.0730922,
+        42.6634144
+       ],
+       [
+        18.0732588,
+        42.6634112
+       ],
+       [
+        18.0731994,
+        42.6634681
+       ],
+       [
+        18.0729807,
+        42.6636685
+       ],
+       [
+        18.0729859,
+        42.6637463
+       ],
+       [
+        18.0728785,
+        42.6638959
+       ],
+       [
+        18.072724,
+        42.6639876
+       ],
+       [
+        18.0725218,
+        42.6640491
+       ],
+       [
+        18.0723755,
+        42.6640617
+       ],
+       [
+        18.0722645,
+        42.66407
+       ],
+       [
+        18.0720651,
+        42.6640388
+       ],
+       [
+        18.0718372,
+        42.6640069
+       ],
+       [
+        18.0717894,
+        42.6639499
+       ],
+       [
+        18.0715473,
+        42.663963
+       ],
+       [
+        18.0713756,
+        42.6639653
+       ],
+       [
+        18.0712898,
+        42.6640551
+       ],
+       [
+        18.0711548,
+        42.6641614
+       ],
+       [
+        18.0709965,
+        42.6642139
+       ],
+       [
+        18.0709872,
+        42.6642155
+       ],
+       [
+        18.0708085,
+        42.6641943
+       ],
+       [
+        18.0706127,
+        42.6641456
+       ],
+       [
+        18.0704498,
+        42.6641896
+       ],
+       [
+        18.0704335,
+        42.664192
+       ],
+       [
+        18.0699961,
+        42.6642161
+       ],
+       [
+        18.0697934,
+        42.6641697
+       ],
+       [
+        18.0695368,
+        42.6640759
+       ],
+       [
+        18.0695077,
+        42.6640352
+       ],
+       [
+        18.0693775,
+        42.6640453
+       ],
+       [
+        18.0691941,
+        42.6640751
+       ],
+       [
+        18.0690497,
+        42.6641479
+       ],
+       [
+        18.0689463,
+        42.664083
+       ],
+       [
+        18.0689524,
+        42.6641626
+       ],
+       [
+        18.0687737,
+        42.664194
+       ],
+       [
+        18.068625,
+        42.664106
+       ],
+       [
+        18.0684908,
+        42.6640765
+       ],
+       [
+        18.0684813,
+        42.6640759
+       ],
+       [
+        18.0683301,
+        42.6640606
+       ],
+       [
+        18.0683279,
+        42.6640102
+       ],
+       [
+        18.0682806,
+        42.6639726
+       ],
+       [
+        18.0679915,
+        42.6641063
+       ],
+       [
+        18.0680009,
+        42.663938
+       ],
+       [
+        18.067887,
+        42.663967
+       ],
+       [
+        18.0677981,
+        42.6639812
+       ],
+       [
+        18.0677707,
+        42.6640731
+       ],
+       [
+        18.0676528,
+        42.6641301
+       ],
+       [
+        18.0675437,
+        42.6640882
+       ],
+       [
+        18.0673812,
+        42.6641287
+       ],
+       [
+        18.0672585,
+        42.664162
+       ],
+       [
+        18.0671512,
+        42.664192
+       ],
+       [
+        18.0670835,
+        42.664121
+       ],
+       [
+        18.0670016,
+        42.6641121
+       ],
+       [
+        18.0668912,
+        42.6641954
+       ],
+       [
+        18.0666959,
+        42.6641339
+       ],
+       [
+        18.0666024,
+        42.6641172
+       ],
+       [
+        18.066493,
+        42.6641002
+       ],
+       [
+        18.0663836,
+        42.6640833
+       ],
+       [
+        18.0662982,
+        42.6641338
+       ],
+       [
+        18.0662832,
+        42.664162
+       ],
+       [
+        18.0662684,
+        42.6641622
+       ],
+       [
+        18.066278,
+        42.664132
+       ],
+       [
+        18.0662243,
+        42.6641235
+       ],
+       [
+        18.0662097,
+        42.6640632
+       ],
+       [
+        18.0662074,
+        42.6640532
+       ],
+       [
+        18.0662271,
+        42.6640255
+       ],
+       [
+        18.0662242,
+        42.6639816
+       ],
+       [
+        18.0661941,
+        42.6639838
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-solitudo-mandrac",
+    "name": "Plaža Solitudo – Mandrač",
+    "status": "permit",
+    "place": "Lapad",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "339385",
+      "kc": "347/1",
+      "ref": "339385-347/1"
+     }
+    ],
+    "permits": [
+     "šank s točionikom i kemijskim toaletom (istočni dio) (5 godina)",
+     "šank s točionikom i kemijskim toaletom (središnji dio) (5 godina)",
+     "rashladni uređaj za sladoled i piće (zapadni dio) (1 kom, 5 godina)",
+     "ležaljke i suncobrani (istočni dio) (50 kom, 5 godina)",
+     "ležaljke i suncobrani (središnji dio) (50 kom, 5 godina)",
+     "ležaljke i suncobrani (zapadni dio) (50 kom, 5 godina)",
+     "daske za jedrenje, kajaci, kanui, pedaline i sl. (5 kom, 5 godina)",
+     "ležaljke i suncobrani ispred Kuće starog kapetana (15 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     18.066992,
+     42.6640551
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        18.0584315,
+        42.6626746
+       ],
+       [
+        18.0585103,
+        42.6625971
+       ],
+       [
+        18.0585122,
+        42.6625952
+       ],
+       [
+        18.0585653,
+        42.6625758
+       ],
+       [
+        18.0586444,
+        42.6626724
+       ],
+       [
+        18.0588138,
+        42.662836
+       ],
+       [
+        18.0589572,
+        42.662918
+       ],
+       [
+        18.0590618,
+        42.6630654
+       ],
+       [
+        18.0593085,
+        42.6632949
+       ],
+       [
+        18.0595306,
+        42.6634696
+       ],
+       [
+        18.0596586,
+        42.6635935
+       ],
+       [
+        18.0597916,
+        42.6636316
+       ],
+       [
+        18.0598508,
+        42.6636271
+       ],
+       [
+        18.0599313,
+        42.6636573
+       ],
+       [
+        18.0600022,
+        42.6636802
+       ],
+       [
+        18.0602849,
+        42.6637078
+       ],
+       [
+        18.0603776,
+        42.6637243
+       ],
+       [
+        18.0605627,
+        42.6636518
+       ],
+       [
+        18.0608795,
+        42.6637349
+       ],
+       [
+        18.0607875,
+        42.663883
+       ],
+       [
+        18.0607611,
+        42.6639276
+       ],
+       [
+        18.0607509,
+        42.663945
+       ],
+       [
+        18.0607335,
+        42.6639405
+       ],
+       [
+        18.0607086,
+        42.6639791
+       ],
+       [
+        18.0606853,
+        42.6639887
+       ],
+       [
+        18.0606268,
+        42.6639718
+       ],
+       [
+        18.0606104,
+        42.6639436
+       ],
+       [
+        18.06055,
+        42.6639539
+       ],
+       [
+        18.0604221,
+        42.6639347
+       ],
+       [
+        18.0604164,
+        42.6639076
+       ],
+       [
+        18.0603367,
+        42.6638819
+       ],
+       [
+        18.060307,
+        42.6638932
+       ],
+       [
+        18.0602062,
+        42.6638873
+       ],
+       [
+        18.0601745,
+        42.663833
+       ],
+       [
+        18.0601467,
+        42.6638486
+       ],
+       [
+        18.0599656,
+        42.6638137
+       ],
+       [
+        18.0599376,
+        42.6637573
+       ],
+       [
+        18.0599537,
+        42.6637349
+       ],
+       [
+        18.0599282,
+        42.663732
+       ],
+       [
+        18.0599191,
+        42.6637772
+       ],
+       [
+        18.0597831,
+        42.6637783
+       ],
+       [
+        18.0597608,
+        42.6637532
+       ],
+       [
+        18.0597844,
+        42.6637042
+       ],
+       [
+        18.0597666,
+        42.6637019
+       ],
+       [
+        18.0597345,
+        42.6637419
+       ],
+       [
+        18.0596778,
+        42.6637445
+       ],
+       [
+        18.0596809,
+        42.6637164
+       ],
+       [
+        18.0595933,
+        42.6636962
+       ],
+       [
+        18.0595898,
+        42.6636491
+       ],
+       [
+        18.0595023,
+        42.663599
+       ],
+       [
+        18.0594873,
+        42.6635634
+       ],
+       [
+        18.0595094,
+        42.6635343
+       ],
+       [
+        18.059524,
+        42.66351
+       ],
+       [
+        18.0594639,
+        42.6635296
+       ],
+       [
+        18.0593498,
+        42.6635025
+       ],
+       [
+        18.0593859,
+        42.6634647
+       ],
+       [
+        18.059351,
+        42.6634409
+       ],
+       [
+        18.0593052,
+        42.6634389
+       ],
+       [
+        18.0593059,
+        42.6634088
+       ],
+       [
+        18.0592078,
+        42.6633554
+       ],
+       [
+        18.0592347,
+        42.6633117
+       ],
+       [
+        18.0591268,
+        42.6632761
+       ],
+       [
+        18.0591248,
+        42.6632365
+       ],
+       [
+        18.0591786,
+        42.663238
+       ],
+       [
+        18.0591787,
+        42.6632187
+       ],
+       [
+        18.0590968,
+        42.663205
+       ],
+       [
+        18.0590714,
+        42.6631912
+       ],
+       [
+        18.0590623,
+        42.6631688
+       ],
+       [
+        18.0589893,
+        42.6631518
+       ],
+       [
+        18.0590306,
+        42.66311
+       ],
+       [
+        18.0589562,
+        42.6631006
+       ],
+       [
+        18.0589103,
+        42.6630712
+       ],
+       [
+        18.0589417,
+        42.6629583
+       ],
+       [
+        18.0588355,
+        42.6630065
+       ],
+       [
+        18.0588686,
+        42.6629783
+       ],
+       [
+        18.0587922,
+        42.6629598
+       ],
+       [
+        18.0587262,
+        42.6629312
+       ],
+       [
+        18.0587114,
+        42.6629055
+       ],
+       [
+        18.0587286,
+        42.6628773
+       ],
+       [
+        18.0586887,
+        42.6628671
+       ],
+       [
+        18.0586884,
+        42.6628494
+       ],
+       [
+        18.0586221,
+        42.6628184
+       ],
+       [
+        18.0586505,
+        42.6627787
+       ],
+       [
+        18.0585883,
+        42.6627651
+       ],
+       [
+        18.0585495,
+        42.6627447
+       ],
+       [
+        18.0585415,
+        42.6627254
+       ],
+       [
+        18.0584992,
+        42.6627381
+       ],
+       [
+        18.0584783,
+        42.6627224
+       ],
+       [
+        18.0584872,
+        42.6626944
+       ],
+       [
+        18.0584648,
+        42.6626864
+       ],
+       [
+        18.0584335,
+        42.6626958
+       ],
+       [
+        18.0584315,
+        42.6626746
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-president",
+    "name": "Uz plažu hotela President i Cava (izvan koncesije)",
+    "status": "permit",
+    "place": "Lapad",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Komercijalni sadržaji",
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "339385",
+      "kc": "361/1",
+      "ref": "339385-361/1"
+     }
+    ],
+    "permits": [
+     "skuteri (4 kom, 5 godina)",
+     "skuteri (3 kom, 5 godina)",
+     "info pult (2 m², 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     18.0604122,
+     42.6637414
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        18.0569988,
+        42.6598429
+       ],
+       [
+        18.0570658,
+        42.6598093
+       ],
+       [
+        18.057127,
+        42.6598613
+       ],
+       [
+        18.0571638,
+        42.6598395
+       ],
+       [
+        18.0571493,
+        42.6597981
+       ],
+       [
+        18.057092,
+        42.6597441
+       ],
+       [
+        18.0571249,
+        42.6597061
+       ],
+       [
+        18.0570848,
+        42.6596619
+       ],
+       [
+        18.0572403,
+        42.6594424
+       ],
+       [
+        18.0572364,
+        42.6594034
+       ],
+       [
+        18.0572488,
+        42.6593971
+       ],
+       [
+        18.0572717,
+        42.6594027
+       ],
+       [
+        18.0573352,
+        42.6593495
+       ],
+       [
+        18.0573574,
+        42.6593545
+       ],
+       [
+        18.0573614,
+        42.6593671
+       ],
+       [
+        18.0574268,
+        42.6592766
+       ],
+       [
+        18.0574746,
+        42.6592543
+       ],
+       [
+        18.0575301,
+        42.6592046
+       ],
+       [
+        18.057565,
+        42.6591564
+       ],
+       [
+        18.0576195,
+        42.6591703
+       ],
+       [
+        18.0576628,
+        42.6591553
+       ],
+       [
+        18.0577479,
+        42.6590726
+       ],
+       [
+        18.0577129,
+        42.6590446
+       ],
+       [
+        18.0577317,
+        42.6590116
+       ],
+       [
+        18.0577047,
+        42.6589983
+       ],
+       [
+        18.0577406,
+        42.6589709
+       ],
+       [
+        18.0577751,
+        42.658955
+       ],
+       [
+        18.0577867,
+        42.6589715
+       ],
+       [
+        18.0578212,
+        42.6589587
+       ],
+       [
+        18.0578245,
+        42.6589103
+       ],
+       [
+        18.0577605,
+        42.6588801
+       ],
+       [
+        18.0577536,
+        42.65886
+       ],
+       [
+        18.057815,
+        42.6588251
+       ],
+       [
+        18.0579188,
+        42.6587702
+       ],
+       [
+        18.0579554,
+        42.658777
+       ],
+       [
+        18.0580231,
+        42.6587512
+       ],
+       [
+        18.0580457,
+        42.6587341
+       ],
+       [
+        18.0581224,
+        42.6587058
+       ],
+       [
+        18.0582153,
+        42.6586895
+       ],
+       [
+        18.058267,
+        42.6586983
+       ],
+       [
+        18.0583295,
+        42.6586838
+       ],
+       [
+        18.0584178,
+        42.6586477
+       ],
+       [
+        18.0585275,
+        42.6586448
+       ],
+       [
+        18.0587391,
+        42.6586349
+       ],
+       [
+        18.0588098,
+        42.6586539
+       ],
+       [
+        18.0587981,
+        42.6586734
+       ],
+       [
+        18.0588393,
+        42.6586819
+       ],
+       [
+        18.0588779,
+        42.6586577
+       ],
+       [
+        18.0588883,
+        42.6586739
+       ],
+       [
+        18.0588709,
+        42.6586995
+       ],
+       [
+        18.058921,
+        42.6587029
+       ],
+       [
+        18.0589555,
+        42.6586856
+       ],
+       [
+        18.0590042,
+        42.6586962
+       ],
+       [
+        18.0590538,
+        42.658662
+       ],
+       [
+        18.0590529,
+        42.6586029
+       ],
+       [
+        18.0590971,
+        42.6586059
+       ],
+       [
+        18.0591673,
+        42.6586243
+       ],
+       [
+        18.0591946,
+        42.6585841
+       ],
+       [
+        18.0591078,
+        42.658585
+       ],
+       [
+        18.059127,
+        42.6585626
+       ],
+       [
+        18.059174,
+        42.6585256
+       ],
+       [
+        18.0592095,
+        42.6584839
+       ],
+       [
+        18.0593053,
+        42.6584621
+       ],
+       [
+        18.0593281,
+        42.6584233
+       ],
+       [
+        18.0594315,
+        42.6583671
+       ],
+       [
+        18.0595038,
+        42.6583565
+       ],
+       [
+        18.0595264,
+        42.6583209
+       ],
+       [
+        18.0595622,
+        42.6583052
+       ],
+       [
+        18.0597991,
+        42.6582867
+       ],
+       [
+        18.059823,
+        42.6583195
+       ],
+       [
+        18.0597817,
+        42.6583536
+       ],
+       [
+        18.0599376,
+        42.6583707
+       ],
+       [
+        18.0600495,
+        42.6583691
+       ],
+       [
+        18.0601438,
+        42.658314
+       ],
+       [
+        18.0601888,
+        42.6583052
+       ],
+       [
+        18.0602082,
+        42.6583336
+       ],
+       [
+        18.0601888,
+        42.6583784
+       ],
+       [
+        18.0602188,
+        42.6583812
+       ],
+       [
+        18.0602364,
+        42.6583613
+       ],
+       [
+        18.0603132,
+        42.658374
+       ],
+       [
+        18.0603245,
+        42.6583173
+       ],
+       [
+        18.060366,
+        42.6583216
+       ],
+       [
+        18.0603934,
+        42.6583415
+       ],
+       [
+        18.0605372,
+        42.6583348
+       ],
+       [
+        18.0606533,
+        42.6582426
+       ],
+       [
+        18.0608024,
+        42.6582252
+       ],
+       [
+        18.0607717,
+        42.6582471
+       ],
+       [
+        18.0607197,
+        42.6582638
+       ],
+       [
+        18.0606688,
+        42.6582676
+       ],
+       [
+        18.0606678,
+        42.6582849
+       ],
+       [
+        18.0606502,
+        42.6583188
+       ],
+       [
+        18.0606449,
+        42.6583215
+       ],
+       [
+        18.0606206,
+        42.6583347
+       ],
+       [
+        18.0605833,
+        42.6583384
+       ],
+       [
+        18.0605571,
+        42.6583517
+       ],
+       [
+        18.0605437,
+        42.6583749
+       ],
+       [
+        18.0603899,
+        42.6584438
+       ],
+       [
+        18.0602135,
+        42.6584253
+       ],
+       [
+        18.0599856,
+        42.6584957
+       ],
+       [
+        18.059737,
+        42.6585255
+       ],
+       [
+        18.059397,
+        42.6586048
+       ],
+       [
+        18.0592825,
+        42.6586852
+       ],
+       [
+        18.0592558,
+        42.6587039
+       ],
+       [
+        18.0591908,
+        42.6587499
+       ],
+       [
+        18.0589952,
+        42.6588876
+       ],
+       [
+        18.0587647,
+        42.65883
+       ],
+       [
+        18.0587587,
+        42.6588311
+       ],
+       [
+        18.058671,
+        42.6588475
+       ],
+       [
+        18.058676,
+        42.658844
+       ],
+       [
+        18.0586732,
+        42.6588412
+       ],
+       [
+        18.0586653,
+        42.6588456
+       ],
+       [
+        18.0586151,
+        42.6587927
+       ],
+       [
+        18.058622,
+        42.658789
+       ],
+       [
+        18.0586176,
+        42.6587849
+       ],
+       [
+        18.0584868,
+        42.6588547
+       ],
+       [
+        18.0584092,
+        42.6587767
+       ],
+       [
+        18.0584163,
+        42.6587734
+       ],
+       [
+        18.0584125,
+        42.6587689
+       ],
+       [
+        18.0583294,
+        42.6588135
+       ],
+       [
+        18.0583321,
+        42.6588175
+       ],
+       [
+        18.0583399,
+        42.6588144
+       ],
+       [
+        18.0583574,
+        42.658834
+       ],
+       [
+        18.0582785,
+        42.6588775
+       ],
+       [
+        18.0582664,
+        42.6588844
+       ],
+       [
+        18.0582385,
+        42.6589002
+       ],
+       [
+        18.0582237,
+        42.6588852
+       ],
+       [
+        18.0581882,
+        42.6588499
+       ],
+       [
+        18.0581845,
+        42.658846
+       ],
+       [
+        18.0579543,
+        42.6589686
+       ],
+       [
+        18.0579757,
+        42.6589865
+       ],
+       [
+        18.0579859,
+        42.6589949
+       ],
+       [
+        18.0579361,
+        42.6591275
+       ],
+       [
+        18.0579239,
+        42.65916
+       ],
+       [
+        18.0579194,
+        42.659172
+       ],
+       [
+        18.0579025,
+        42.659217
+       ],
+       [
+        18.0578827,
+        42.6592697
+       ],
+       [
+        18.05787,
+        42.6592838
+       ],
+       [
+        18.0578619,
+        42.6592923
+       ],
+       [
+        18.057833,
+        42.6593226
+       ],
+       [
+        18.0578251,
+        42.6593309
+       ],
+       [
+        18.0578223,
+        42.6593338
+       ],
+       [
+        18.0578071,
+        42.6593496
+       ],
+       [
+        18.0577323,
+        42.6594278
+       ],
+       [
+        18.0576661,
+        42.6594928
+       ],
+       [
+        18.0575845,
+        42.659573
+       ],
+       [
+        18.057484,
+        42.6596991
+       ],
+       [
+        18.0574057,
+        42.6598375
+       ],
+       [
+        18.0573096,
+        42.6599753
+       ],
+       [
+        18.0570149,
+        42.6598612
+       ],
+       [
+        18.0569988,
+        42.6598429
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        18.0604712,
+        42.6584812
+       ],
+       [
+        18.0605818,
+        42.6584202
+       ],
+       [
+        18.0607249,
+        42.6583639
+       ],
+       [
+        18.0607307,
+        42.6583612
+       ],
+       [
+        18.0607969,
+        42.6583312
+       ],
+       [
+        18.0608611,
+        42.6582792
+       ],
+       [
+        18.0608957,
+        42.6582327
+       ],
+       [
+        18.0610425,
+        42.6579941
+       ],
+       [
+        18.0610498,
+        42.6579817
+       ],
+       [
+        18.0610647,
+        42.6579598
+       ],
+       [
+        18.0610725,
+        42.6579471
+       ],
+       [
+        18.0610863,
+        42.6579262
+       ],
+       [
+        18.0610937,
+        42.6579141
+       ],
+       [
+        18.0611091,
+        42.6578996
+       ],
+       [
+        18.0611217,
+        42.657888
+       ],
+       [
+        18.0611476,
+        42.6578774
+       ],
+       [
+        18.0611633,
+        42.6578719
+       ],
+       [
+        18.0612464,
+        42.6578411
+       ],
+       [
+        18.0612831,
+        42.6578589
+       ],
+       [
+        18.0612822,
+        42.6578642
+       ],
+       [
+        18.0612436,
+        42.6578797
+       ],
+       [
+        18.0612264,
+        42.6578785
+       ],
+       [
+        18.0611751,
+        42.6578856
+       ],
+       [
+        18.06116,
+        42.6578917
+       ],
+       [
+        18.0611414,
+        42.6578999
+       ],
+       [
+        18.0611297,
+        42.657911
+       ],
+       [
+        18.0611176,
+        42.6579232
+       ],
+       [
+        18.0611089,
+        42.6579349
+       ],
+       [
+        18.0611012,
+        42.6579461
+       ],
+       [
+        18.0610956,
+        42.6579544
+       ],
+       [
+        18.061086,
+        42.6579678
+       ],
+       [
+        18.061072,
+        42.6579893
+       ],
+       [
+        18.0610644,
+        42.6580021
+       ],
+       [
+        18.0609189,
+        42.6582388
+       ],
+       [
+        18.0608791,
+        42.6582921
+       ],
+       [
+        18.0608501,
+        42.6583144
+       ],
+       [
+        18.0608095,
+        42.6583426
+       ],
+       [
+        18.0607465,
+        42.6583743
+       ],
+       [
+        18.0605501,
+        42.6584582
+       ],
+       [
+        18.0605377,
+        42.6584613
+       ],
+       [
+        18.0605115,
+        42.6584677
+       ],
+       [
+        18.0604712,
+        42.6584812
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-importanne",
+    "name": "Importanne Resort (Lapad)",
+    "status": "permit",
+    "place": "Lapad",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "339385",
+      "kc": "394/1",
+      "ref": "339385-394/1"
+     },
+     {
+      "ko": "339385",
+      "kc": "398/1",
+      "ref": "339385-398/1"
+     }
+    ],
+    "permits": [
+     "daske za jedrenje, kajaci, kanui, pedaline i sl. (2 kom, 5 godina)",
+     "skuteri (3 kom, 5 godina)",
+     "ležaljke i suncobrani (45 kom, 5 godina)",
+     "ležaljke i suncobrani (350 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     18.0586074,
+     42.6587502
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        18.069073,
+        42.6544729
+       ],
+       [
+        18.0692988,
+        42.6542812
+       ],
+       [
+        18.0693399,
+        42.6542462
+       ],
+       [
+        18.069332,
+        42.6542458
+       ],
+       [
+        18.0693345,
+        42.654243
+       ],
+       [
+        18.0693562,
+        42.6542182
+       ],
+       [
+        18.0693583,
+        42.6542157
+       ],
+       [
+        18.0693713,
+        42.6542071
+       ],
+       [
+        18.0693727,
+        42.6542053
+       ],
+       [
+        18.0693743,
+        42.6542034
+       ],
+       [
+        18.0694129,
+        42.6541699
+       ],
+       [
+        18.0694487,
+        42.6541396
+       ],
+       [
+        18.069721,
+        42.6539101
+       ],
+       [
+        18.0699471,
+        42.6537194
+       ],
+       [
+        18.0700262,
+        42.6537648
+       ],
+       [
+        18.0700835,
+        42.6537097
+       ],
+       [
+        18.0703937,
+        42.6538824
+       ],
+       [
+        18.0706684,
+        42.6540347
+       ],
+       [
+        18.07074,
+        42.6540769
+       ],
+       [
+        18.0707928,
+        42.6541163
+       ],
+       [
+        18.0708342,
+        42.6541538
+       ],
+       [
+        18.0708725,
+        42.6541886
+       ],
+       [
+        18.0709039,
+        42.6542176
+       ],
+       [
+        18.0709287,
+        42.6542484
+       ],
+       [
+        18.0709504,
+        42.6542777
+       ],
+       [
+        18.0710213,
+        42.6543843
+       ],
+       [
+        18.0712026,
+        42.6546555
+       ],
+       [
+        18.0712205,
+        42.6546835
+       ],
+       [
+        18.071262,
+        42.6547591
+       ],
+       [
+        18.0712727,
+        42.6547776
+       ],
+       [
+        18.0713417,
+        42.6549433
+       ],
+       [
+        18.0713634,
+        42.655005
+       ],
+       [
+        18.0713814,
+        42.6550761
+       ],
+       [
+        18.0714024,
+        42.6552073
+       ],
+       [
+        18.0714573,
+        42.6554278
+       ],
+       [
+        18.0715064,
+        42.6556606
+       ],
+       [
+        18.0715232,
+        42.655754
+       ],
+       [
+        18.0715144,
+        42.6557721
+       ],
+       [
+        18.0714809,
+        42.6557922
+       ],
+       [
+        18.0714559,
+        42.6558
+       ],
+       [
+        18.0714358,
+        42.6558012
+       ],
+       [
+        18.0713378,
+        42.6557904
+       ],
+       [
+        18.0712562,
+        42.65578
+       ],
+       [
+        18.0711703,
+        42.6557735
+       ],
+       [
+        18.0708894,
+        42.6557623
+       ],
+       [
+        18.0707172,
+        42.6557588
+       ],
+       [
+        18.0705624,
+        42.6557442
+       ],
+       [
+        18.0704618,
+        42.6557377
+       ],
+       [
+        18.0701241,
+        42.6557525
+       ],
+       [
+        18.0700249,
+        42.6556982
+       ],
+       [
+        18.0698481,
+        42.6558043
+       ],
+       [
+        18.0698396,
+        42.6557966
+       ],
+       [
+        18.0698315,
+        42.655731
+       ],
+       [
+        18.0700239,
+        42.6556152
+       ],
+       [
+        18.0700424,
+        42.655629
+       ],
+       [
+        18.0700429,
+        42.6553329
+       ],
+       [
+        18.070043,
+        42.6552029
+       ],
+       [
+        18.069944,
+        42.6549117
+       ],
+       [
+        18.0698642,
+        42.654808
+       ],
+       [
+        18.0698111,
+        42.6547407
+       ],
+       [
+        18.0697662,
+        42.6546924
+       ],
+       [
+        18.069666,
+        42.6547446
+       ],
+       [
+        18.0694063,
+        42.6544686
+       ],
+       [
+        18.0691833,
+        42.6545881
+       ],
+       [
+        18.069073,
+        42.6544729
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-sumartin",
+    "name": "Uvala Sumartin (izvan koncesije)",
+    "status": "permit",
+    "place": "Lapad",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "Komercijalni sadržaji",
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "339385",
+      "kc": "619/1",
+      "ref": "339385-619/1"
+     }
+    ],
+    "permits": [
+     "flyboard (1 plovilo, 5 godina)",
+     "objekt za prodaju suvenira do 15 m² (5 godina)",
+     "zabavne igre – dječje igračke na automat (do 15 kom, 5 godina)",
+     "prostor za dvije jedrilice škole jedrenja (4 m², 5 godina)",
+     "terasa ugostiteljskog objekta „Casa“ 70 m² (5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     18.0700844,
+     42.6544428
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        18.067233,
+        42.6533308
+       ],
+       [
+        18.0672331,
+        42.653313
+       ],
+       [
+        18.0672884,
+        42.6533172
+       ],
+       [
+        18.067398,
+        42.6533244
+       ],
+       [
+        18.0675642,
+        42.6533359
+       ],
+       [
+        18.0675714,
+        42.6532982
+       ],
+       [
+        18.0675765,
+        42.6532985
+       ],
+       [
+        18.0675703,
+        42.6533373
+       ],
+       [
+        18.0677604,
+        42.6533501
+       ],
+       [
+        18.067763,
+        42.6533359
+       ],
+       [
+        18.0679229,
+        42.6533574
+       ],
+       [
+        18.0679396,
+        42.6533241
+       ],
+       [
+        18.0679604,
+        42.6533313
+       ],
+       [
+        18.0679665,
+        42.6533394
+       ],
+       [
+        18.0681239,
+        42.6534256
+       ],
+       [
+        18.0681291,
+        42.6534309
+       ],
+       [
+        18.0681227,
+        42.6534365
+       ],
+       [
+        18.0682186,
+        42.6535041
+       ],
+       [
+        18.068235,
+        42.6535156
+       ],
+       [
+        18.0682074,
+        42.6535607
+       ],
+       [
+        18.0683288,
+        42.6536059
+       ],
+       [
+        18.0683359,
+        42.6536068
+       ],
+       [
+        18.0683408,
+        42.653606
+       ],
+       [
+        18.0683465,
+        42.6536035
+       ],
+       [
+        18.0683501,
+        42.6536021
+       ],
+       [
+        18.0683583,
+        42.6535893
+       ],
+       [
+        18.06838,
+        42.6535973
+       ],
+       [
+        18.0683716,
+        42.65361
+       ],
+       [
+        18.0683642,
+        42.6536167
+       ],
+       [
+        18.0683557,
+        42.6536205
+       ],
+       [
+        18.0683497,
+        42.6536216
+       ],
+       [
+        18.0683229,
+        42.6536687
+       ],
+       [
+        18.0683699,
+        42.6536823
+       ],
+       [
+        18.0684351,
+        42.6537013
+       ],
+       [
+        18.068438,
+        42.6536967
+       ],
+       [
+        18.068716,
+        42.6538155
+       ],
+       [
+        18.0689159,
+        42.653919
+       ],
+       [
+        18.0690452,
+        42.6540012
+       ],
+       [
+        18.0691352,
+        42.6540629
+       ],
+       [
+        18.0691403,
+        42.6540741
+       ],
+       [
+        18.0693117,
+        42.6542232
+       ],
+       [
+        18.069332,
+        42.6542458
+       ],
+       [
+        18.0693399,
+        42.6542462
+       ],
+       [
+        18.0692988,
+        42.6542812
+       ],
+       [
+        18.0690474,
+        42.6540399
+       ],
+       [
+        18.0686971,
+        42.6538466
+       ],
+       [
+        18.0683236,
+        42.6536834
+       ],
+       [
+        18.0683112,
+        42.6537007
+       ],
+       [
+        18.0682947,
+        42.6536955
+       ],
+       [
+        18.068305,
+        42.6536735
+       ],
+       [
+        18.0681609,
+        42.6535883
+       ],
+       [
+        18.0676661,
+        42.6534161
+       ],
+       [
+        18.0674143,
+        42.6533899
+       ],
+       [
+        18.0672484,
+        42.6533995
+       ],
+       [
+        18.067233,
+        42.6533308
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-adriatic-vis",
+    "name": "Uvala Lapad – ispred hotela Adriatic i Vis",
+    "status": "permit",
+    "place": "Lapad",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "Komercijalni sadržaji",
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "339385",
+      "kc": "1825/2",
+      "ref": "339385-1825/2"
+     }
+    ],
+    "permits": [
+     "ležaljke i suncobrani (ispred hotela Adriatic) (150 kom, 5 godina)",
+     "terasa ispred hotela Adriatic 80 m² (5 godina)",
+     "ležaljke i suncobrani (ispred hotela Vis) (150 kom, 5 godina)",
+     "aquapark u moru (874 m², 5 godina)",
+     "rashladni uređaj za sladoled i piće (2 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     18.0676341,
+     42.6533719
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        18.0668941,
+        42.653475
+       ],
+       [
+        18.0669059,
+        42.6534703
+       ],
+       [
+        18.0669065,
+        42.6534715
+       ],
+       [
+        18.0670985,
+        42.6533901
+       ],
+       [
+        18.067117,
+        42.6533815
+       ],
+       [
+        18.067111,
+        42.6533663
+       ],
+       [
+        18.0671775,
+        42.6533344
+       ],
+       [
+        18.0672331,
+        42.653313
+       ],
+       [
+        18.067233,
+        42.6533308
+       ],
+       [
+        18.0672484,
+        42.6533995
+       ],
+       [
+        18.0671571,
+        42.6534048
+       ],
+       [
+        18.066873,
+        42.6535674
+       ],
+       [
+        18.0666009,
+        42.6536835
+       ],
+       [
+        18.0665397,
+        42.6538362
+       ],
+       [
+        18.0665205,
+        42.6540714
+       ],
+       [
+        18.0660996,
+        42.6541561
+       ],
+       [
+        18.06587,
+        42.6541396
+       ],
+       [
+        18.0656499,
+        42.6542122
+       ],
+       [
+        18.0653255,
+        42.654135
+       ],
+       [
+        18.0651702,
+        42.6539486
+       ],
+       [
+        18.0651011,
+        42.6539239
+       ],
+       [
+        18.0650045,
+        42.6539962
+       ],
+       [
+        18.0650024,
+        42.6539374
+       ],
+       [
+        18.0648436,
+        42.6539063
+       ],
+       [
+        18.0648754,
+        42.6537827
+       ],
+       [
+        18.064889,
+        42.6537169
+       ],
+       [
+        18.0648918,
+        42.6537054
+       ],
+       [
+        18.0649325,
+        42.6537013
+       ],
+       [
+        18.0649292,
+        42.6537154
+       ],
+       [
+        18.0649198,
+        42.6537596
+       ],
+       [
+        18.064995,
+        42.6537815
+       ],
+       [
+        18.0650088,
+        42.6538056
+       ],
+       [
+        18.0650197,
+        42.6538199
+       ],
+       [
+        18.0652119,
+        42.6539239
+       ],
+       [
+        18.0652262,
+        42.6538999
+       ],
+       [
+        18.0652297,
+        42.6538851
+       ],
+       [
+        18.0652464,
+        42.6538862
+       ],
+       [
+        18.0654798,
+        42.6540146
+       ],
+       [
+        18.0655927,
+        42.6540474
+       ],
+       [
+        18.0657543,
+        42.6540641
+       ],
+       [
+        18.0658969,
+        42.6540051
+       ],
+       [
+        18.0660712,
+        42.6540004
+       ],
+       [
+        18.0662899,
+        42.6539558
+       ],
+       [
+        18.0664488,
+        42.6539281
+       ],
+       [
+        18.0665069,
+        42.6537437
+       ],
+       [
+        18.0666237,
+        42.6536112
+       ],
+       [
+        18.0668155,
+        42.65349
+       ],
+       [
+        18.0668845,
+        42.653462
+       ],
+       [
+        18.0668941,
+        42.653475
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-splendid",
+    "name": "Uvala Lapad – ispred hotela Splendid",
+    "status": "permit",
+    "place": "Lapad",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "339385",
+      "kc": "1825/1",
+      "ref": "339385-1825/1"
+     }
+    ],
+    "permits": [
+     "ležaljke i suncobrani (80 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     18.0658843,
+     42.6540773
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        18.0612729,
+        42.6523017
+       ],
+       [
+        18.0613898,
+        42.6522441
+       ],
+       [
+        18.061465,
+        42.6522061
+       ],
+       [
+        18.0614739,
+        42.6523688
+       ],
+       [
+        18.0615157,
+        42.6524298
+       ],
+       [
+        18.0617691,
+        42.6526967
+       ],
+       [
+        18.0617511,
+        42.6527155
+       ],
+       [
+        18.0618215,
+        42.6527503
+       ],
+       [
+        18.0620416,
+        42.6528577
+       ],
+       [
+        18.0620449,
+        42.652849
+       ],
+       [
+        18.062081,
+        42.6528565
+       ],
+       [
+        18.0620754,
+        42.652875
+       ],
+       [
+        18.0622286,
+        42.6529497
+       ],
+       [
+        18.0622532,
+        42.6529604
+       ],
+       [
+        18.0622558,
+        42.6529573
+       ],
+       [
+        18.0623436,
+        42.6529953
+       ],
+       [
+        18.0623318,
+        42.6530087
+       ],
+       [
+        18.0623449,
+        42.6530144
+       ],
+       [
+        18.0622487,
+        42.6530512
+       ],
+       [
+        18.0621066,
+        42.6530667
+       ],
+       [
+        18.0617736,
+        42.6529092
+       ],
+       [
+        18.0616169,
+        42.6526933
+       ],
+       [
+        18.0614447,
+        42.6525221
+       ],
+       [
+        18.0613481,
+        42.6523755
+       ],
+       [
+        18.0613985,
+        42.6523187
+       ],
+       [
+        18.0613341,
+        42.6522834
+       ],
+       [
+        18.0612803,
+        42.6523074
+       ],
+       [
+        18.0612729,
+        42.6523017
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-palace",
+    "name": "Ispod hotela Palace (izvan koncesije)",
+    "status": "permit",
+    "place": "Lapad",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "339385",
+      "kc": "1842/1",
+      "ref": "339385-1842/1"
+     }
+    ],
+    "permits": [
+     "skuteri (3 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     18.0621172,
+     42.6529806
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        18.063567,
+        42.65337
+       ],
+       [
+        18.0636834,
+        42.6533942
+       ],
+       [
+        18.0638061,
+        42.6534088
+       ],
+       [
+        18.064,
+        42.6533978
+       ],
+       [
+        18.0639899,
+        42.6534367
+       ],
+       [
+        18.0640126,
+        42.6534399
+       ],
+       [
+        18.064013,
+        42.6534356
+       ],
+       [
+        18.0642993,
+        42.6534897
+       ],
+       [
+        18.0642932,
+        42.6535024
+       ],
+       [
+        18.0642805,
+        42.6535668
+       ],
+       [
+        18.0641855,
+        42.6535189
+       ],
+       [
+        18.0641418,
+        42.6535464
+       ],
+       [
+        18.0640096,
+        42.6535197
+       ],
+       [
+        18.0638371,
+        42.6534806
+       ],
+       [
+        18.0636873,
+        42.6535916
+       ],
+       [
+        18.0635826,
+        42.6534968
+       ],
+       [
+        18.0635669,
+        42.653419
+       ],
+       [
+        18.0634673,
+        42.6534141
+       ],
+       [
+        18.0634075,
+        42.6534413
+       ],
+       [
+        18.0631559,
+        42.6534362
+       ],
+       [
+        18.0629678,
+        42.653328
+       ],
+       [
+        18.0627849,
+        42.6532811
+       ],
+       [
+        18.0625587,
+        42.6531555
+       ],
+       [
+        18.0624773,
+        42.6531885
+       ],
+       [
+        18.0623239,
+        42.6531014
+       ],
+       [
+        18.0624907,
+        42.6530226
+       ],
+       [
+        18.0627272,
+        42.6531392
+       ],
+       [
+        18.0628987,
+        42.6532091
+       ],
+       [
+        18.0629288,
+        42.6531941
+       ],
+       [
+        18.0630536,
+        42.6532335
+       ],
+       [
+        18.0631914,
+        42.6532507
+       ],
+       [
+        18.0633644,
+        42.653267
+       ],
+       [
+        18.0633531,
+        42.6532878
+       ],
+       [
+        18.0633475,
+        42.6533013
+       ],
+       [
+        18.0633331,
+        42.6533281
+       ],
+       [
+        18.063567,
+        42.65337
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-vis2-villa-lapad",
+    "name": "Između hotela Vis 2 i Ville Lapad",
+    "status": "permit",
+    "place": "Lapad",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "339385",
+      "kc": "1836/1",
+      "ref": "339385-1836/1"
+     }
+    ],
+    "permits": [
+     "skuteri (3 kom, 5 godina)",
+     "daske za jedrenje, kajaci, kanui, pedaline i sl. (5 kom, 5 godina)",
+     "ležaljke i suncobrani (15 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     18.0634464,
+     42.6534067
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        18.0923278,
+        42.6450351
+       ],
+       [
+        18.0923536,
+        42.6450666
+       ],
+       [
+        18.0922274,
+        42.6451552
+       ],
+       [
+        18.0922254,
+        42.6451245
+       ],
+       [
+        18.092181,
+        42.6451024
+       ],
+       [
+        18.092155,
+        42.6450644
+       ],
+       [
+        18.0921296,
+        42.6450662
+       ],
+       [
+        18.0920615,
+        42.6449808
+       ],
+       [
+        18.0919973,
+        42.6448521
+       ],
+       [
+        18.0919804,
+        42.6448414
+       ],
+       [
+        18.0922687,
+        42.6449362
+       ],
+       [
+        18.0923278,
+        42.6450351
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-rixos",
+    "name": "Ispred hotela Rixos (izvan koncesije)",
+    "status": "permit",
+    "place": "Lapad",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "306410",
+      "kc": "1877/3",
+      "ref": "306410-1877/3"
+     }
+    ],
+    "permits": [
+     "daske za jedrenje, kajaci, kanui, pedaline i sl. (5 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     18.0921797,
+     42.6449826
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.0922,
+     42.64624
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-bellevue",
+    "name": "Plaža Bellevue",
+    "status": "permit",
+    "place": "Dubrovnik",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "Iznajmljivanje sredstava"
+    ],
+    "permits": [
+     "terasa ispred hotela Bellevue 130 m² (2 godine)",
+     "ležaljke i suncobrani (160 kom, 2 godine)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Nositelji dozvola nisu objavljeni. Plan navodi obalu ispred č.z. 5818/1, 5818/2, 5819/1, 2150/2 i 5868 k.o. Dubrovnik (četvrtina plaže od mula do plivališta). Plaža je zato prikazana točkom prema karti OSM-a, približno.",
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        18.1015183,
+        42.6402888
+       ],
+       [
+        18.1018716,
+        42.6402646
+       ],
+       [
+        18.101879,
+        42.6404443
+       ],
+       [
+        18.1016316,
+        42.6405247
+       ],
+       [
+        18.1014664,
+        42.6406184
+       ],
+       [
+        18.1012696,
+        42.6407109
+       ],
+       [
+        18.1012536,
+        42.6407266
+       ],
+       [
+        18.1012216,
+        42.6408296
+       ],
+       [
+        18.1011985,
+        42.6409116
+       ],
+       [
+        18.1012739,
+        42.6410726
+       ],
+       [
+        18.1013094,
+        42.6411724
+       ],
+       [
+        18.1013124,
+        42.6411883
+       ],
+       [
+        18.1013103,
+        42.6411927
+       ],
+       [
+        18.1013017,
+        42.6412051
+       ],
+       [
+        18.1012861,
+        42.6412226
+       ],
+       [
+        18.101278,
+        42.6412307
+       ],
+       [
+        18.1012571,
+        42.6412466
+       ],
+       [
+        18.1012505,
+        42.6412533
+       ],
+       [
+        18.1012424,
+        42.6412673
+       ],
+       [
+        18.1012494,
+        42.64131
+       ],
+       [
+        18.1012358,
+        42.6413222
+       ],
+       [
+        18.1012254,
+        42.6414009
+       ],
+       [
+        18.1012248,
+        42.6414159
+       ],
+       [
+        18.1012259,
+        42.6414195
+       ],
+       [
+        18.1012402,
+        42.6414251
+       ],
+       [
+        18.1012466,
+        42.6414288
+       ],
+       [
+        18.1012642,
+        42.6414446
+       ],
+       [
+        18.1012615,
+        42.6414699
+       ],
+       [
+        18.1012571,
+        42.6415091
+       ],
+       [
+        18.1012503,
+        42.6415418
+       ],
+       [
+        18.1011719,
+        42.6415997
+       ],
+       [
+        18.1011477,
+        42.64163
+       ],
+       [
+        18.1010842,
+        42.6417002
+       ],
+       [
+        18.1010672,
+        42.641777
+       ],
+       [
+        18.1011482,
+        42.6417831
+       ],
+       [
+        18.1011943,
+        42.6418358
+       ],
+       [
+        18.1013249,
+        42.6419006
+       ],
+       [
+        18.1011152,
+        42.6422149
+       ],
+       [
+        18.1010582,
+        42.6422631
+       ],
+       [
+        18.1010768,
+        42.6422726
+       ],
+       [
+        18.1010685,
+        42.6422824
+       ],
+       [
+        18.101081,
+        42.6422867
+       ],
+       [
+        18.1010791,
+        42.6422891
+       ],
+       [
+        18.1010813,
+        42.6422898
+       ],
+       [
+        18.1010715,
+        42.6423043
+       ],
+       [
+        18.101055,
+        42.6423287
+       ],
+       [
+        18.1010456,
+        42.6423425
+       ],
+       [
+        18.1010274,
+        42.642368
+       ],
+       [
+        18.1010179,
+        42.6423819
+       ],
+       [
+        18.1009915,
+        42.6424041
+       ],
+       [
+        18.1009724,
+        42.6424225
+       ],
+       [
+        18.1009593,
+        42.642435
+       ],
+       [
+        18.1007689,
+        42.6425109
+       ],
+       [
+        18.1007012,
+        42.6425368
+       ],
+       [
+        18.1005978,
+        42.6425759
+       ],
+       [
+        18.1002805,
+        42.642496
+       ],
+       [
+        18.1000388,
+        42.6424216
+       ],
+       [
+        18.099855,
+        42.6424834
+       ],
+       [
+        18.0996317,
+        42.6425544
+       ],
+       [
+        18.0995016,
+        42.6426018
+       ],
+       [
+        18.0994254,
+        42.6426594
+       ],
+       [
+        18.099317,
+        42.6427554
+       ],
+       [
+        18.0991627,
+        42.6428298
+       ],
+       [
+        18.0989453,
+        42.6430026
+       ],
+       [
+        18.0988199,
+        42.6430835
+       ],
+       [
+        18.0987584,
+        42.643146
+       ],
+       [
+        18.0987748,
+        42.6431695
+       ],
+       [
+        18.0987709,
+        42.6433334
+       ],
+       [
+        18.0984969,
+        42.6433513
+       ],
+       [
+        18.0984131,
+        42.6433079
+       ],
+       [
+        18.0984113,
+        42.643237
+       ],
+       [
+        18.0983931,
+        42.6431844
+       ],
+       [
+        18.0985178,
+        42.643073
+       ],
+       [
+        18.0986912,
+        42.6429624
+       ],
+       [
+        18.0989035,
+        42.6428205
+       ],
+       [
+        18.0990948,
+        42.6427405
+       ],
+       [
+        18.0992527,
+        42.642631
+       ],
+       [
+        18.0994417,
+        42.6424587
+       ],
+       [
+        18.0996799,
+        42.6423374
+       ],
+       [
+        18.0997197,
+        42.6424122
+       ],
+       [
+        18.0997199,
+        42.6425031
+       ],
+       [
+        18.0999165,
+        42.6423359
+       ],
+       [
+        18.1000893,
+        42.6423721
+       ],
+       [
+        18.1002158,
+        42.6424406
+       ],
+       [
+        18.1002303,
+        42.6422811
+       ],
+       [
+        18.1003052,
+        42.6422641
+       ],
+       [
+        18.1004221,
+        42.6422376
+       ],
+       [
+        18.1005491,
+        42.6422107
+       ],
+       [
+        18.1007285,
+        42.642176
+       ],
+       [
+        18.1008034,
+        42.6419512
+       ],
+       [
+        18.1009668,
+        42.6419423
+       ],
+       [
+        18.101009,
+        42.6417923
+       ],
+       [
+        18.1008582,
+        42.6416925
+       ],
+       [
+        18.1009021,
+        42.6416163
+       ],
+       [
+        18.1010487,
+        42.6415975
+       ],
+       [
+        18.1011578,
+        42.641536
+       ],
+       [
+        18.1011464,
+        42.6413587
+       ],
+       [
+        18.1012157,
+        42.6411654
+       ],
+       [
+        18.1011343,
+        42.641133
+       ],
+       [
+        18.1011451,
+        42.6410167
+       ],
+       [
+        18.1010588,
+        42.6409576
+       ],
+       [
+        18.1010639,
+        42.640826
+       ],
+       [
+        18.1009961,
+        42.6408926
+       ],
+       [
+        18.1009426,
+        42.640871
+       ],
+       [
+        18.1008467,
+        42.6407297
+       ],
+       [
+        18.1006717,
+        42.6407247
+       ],
+       [
+        18.1006639,
+        42.6407531
+       ],
+       [
+        18.1006262,
+        42.6407591
+       ],
+       [
+        18.1006245,
+        42.6407348
+       ],
+       [
+        18.1004464,
+        42.6406224
+       ],
+       [
+        18.1001901,
+        42.6406049
+       ],
+       [
+        18.0996931,
+        42.640476
+       ],
+       [
+        18.0997231,
+        42.6404095
+       ],
+       [
+        18.1002173,
+        42.6405294
+       ],
+       [
+        18.1008141,
+        42.6403621
+       ],
+       [
+        18.1009247,
+        42.6404247
+       ],
+       [
+        18.1011453,
+        42.6403785
+       ],
+       [
+        18.1010815,
+        42.6402523
+       ],
+       [
+        18.1011592,
+        42.6402222
+       ],
+       [
+        18.1015183,
+        42.6402888
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-dance",
+    "name": "Danče",
+    "status": "permit",
+    "place": "Dubrovnik",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina"
+    ],
+    "cadastre": [
+     {
+      "ko": "306410",
+      "kc": "3565",
+      "ref": "306410-3565"
+     }
+    ],
+    "permits": [
+     "šank s točionikom i terasom do 20 m² (5 godina)",
+     "rashladni uređaj za sladoled i piće (1 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     18.1007671,
+     42.6405351
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        18.1061709,
+        42.6410185
+       ],
+       [
+        18.1062063,
+        42.6410068
+       ],
+       [
+        18.1062667,
+        42.6410017
+       ],
+       [
+        18.1062859,
+        42.6410021
+       ],
+       [
+        18.1062943,
+        42.6410081
+       ],
+       [
+        18.1063668,
+        42.6411296
+       ],
+       [
+        18.1063587,
+        42.6411322
+       ],
+       [
+        18.1063099,
+        42.6412672
+       ],
+       [
+        18.1063004,
+        42.6413053
+       ],
+       [
+        18.1062935,
+        42.6413609
+       ],
+       [
+        18.1062898,
+        42.6413923
+       ],
+       [
+        18.1062845,
+        42.6414488
+       ],
+       [
+        18.10627,
+        42.641451
+       ],
+       [
+        18.1062596,
+        42.6414725
+       ],
+       [
+        18.1061225,
+        42.6414488
+       ],
+       [
+        18.1060408,
+        42.6414359
+       ],
+       [
+        18.1057245,
+        42.6413878
+       ],
+       [
+        18.1056279,
+        42.6413847
+       ],
+       [
+        18.1055926,
+        42.6413826
+       ],
+       [
+        18.1054999,
+        42.6414348
+       ],
+       [
+        18.1053517,
+        42.6415153
+       ],
+       [
+        18.1052507,
+        42.6415593
+       ],
+       [
+        18.1052325,
+        42.6415679
+       ],
+       [
+        18.1052151,
+        42.6415712
+       ],
+       [
+        18.1050996,
+        42.6415704
+       ],
+       [
+        18.1051062,
+        42.641568
+       ],
+       [
+        18.105228,
+        42.64156
+       ],
+       [
+        18.1053221,
+        42.6415163
+       ],
+       [
+        18.1055892,
+        42.6413709
+       ],
+       [
+        18.1057702,
+        42.6413792
+       ],
+       [
+        18.1061348,
+        42.64143
+       ],
+       [
+        18.1062645,
+        42.6410112
+       ],
+       [
+        18.1062103,
+        42.6410167
+       ],
+       [
+        18.1061776,
+        42.6410274
+       ],
+       [
+        18.1061709,
+        42.6410185
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-pile",
+    "name": "Pile – ispod parka Gradac",
+    "status": "permit",
+    "place": "Dubrovnik",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "306410",
+      "kc": "3660",
+      "ref": "306410-3660"
+     }
+    ],
+    "permits": [
+     "kajaci, 10 dozvola po 10 kom (100 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     18.1061856,
+     42.6414431
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.10884,
+     42.63899
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-buza",
+    "name": "Mala i Velika Buža",
+    "status": "permit",
+    "place": "Dubrovnik",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina"
+    ],
+    "permits": [
+     "šank s točionikom i terasom 75 m² (Mala Buža) (5 godina)",
+     "rashladni uređaj za sladoled i piće (Mala Buža) (3 kom, 5 godina)",
+     "šank s točionikom i terasom 90 m² (Velika Buža) (5 godina)",
+     "rashladni uređaj za sladoled i piće (Velika Buža) (3 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Nositelji dozvola nisu objavljeni. Plan navodi obalu ispred č.z. 4642 k.o. Dubrovnik (gradske zidine). Plaža je zato prikazana točkom prema karti OSM-a, približno.",
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        18.1343196,
+        42.6318652
+       ],
+       [
+        18.1343311,
+        42.6318387
+       ],
+       [
+        18.1343684,
+        42.6318335
+       ],
+       [
+        18.1343917,
+        42.6318253
+       ],
+       [
+        18.1344088,
+        42.6317905
+       ],
+       [
+        18.1344355,
+        42.6317751
+       ],
+       [
+        18.134458,
+        42.6317677
+       ],
+       [
+        18.1344899,
+        42.631772
+       ],
+       [
+        18.1345349,
+        42.6317709
+       ],
+       [
+        18.1345562,
+        42.6317808
+       ],
+       [
+        18.1345754,
+        42.6318051
+       ],
+       [
+        18.1345778,
+        42.6318149
+       ],
+       [
+        18.1345651,
+        42.6318302
+       ],
+       [
+        18.1345672,
+        42.6318462
+       ],
+       [
+        18.1345619,
+        42.6318543
+       ],
+       [
+        18.1345435,
+        42.631864
+       ],
+       [
+        18.1345389,
+        42.6318823
+       ],
+       [
+        18.134508,
+        42.6319217
+       ],
+       [
+        18.1344851,
+        42.6319666
+       ],
+       [
+        18.1344881,
+        42.6319815
+       ],
+       [
+        18.1345155,
+        42.6320138
+       ],
+       [
+        18.1345765,
+        42.6320299
+       ],
+       [
+        18.1346392,
+        42.6320312
+       ],
+       [
+        18.1347176,
+        42.6320299
+       ],
+       [
+        18.1348105,
+        42.6320248
+       ],
+       [
+        18.1349004,
+        42.6320135
+       ],
+       [
+        18.1349724,
+        42.6319942
+       ],
+       [
+        18.134999,
+        42.6319757
+       ],
+       [
+        18.1350054,
+        42.6319473
+       ],
+       [
+        18.1349777,
+        42.6318913
+       ],
+       [
+        18.1349762,
+        42.6318762
+       ],
+       [
+        18.1350036,
+        42.6318506
+       ],
+       [
+        18.1350007,
+        42.6318339
+       ],
+       [
+        18.1349856,
+        42.6318224
+       ],
+       [
+        18.1350108,
+        42.6318056
+       ],
+       [
+        18.1350354,
+        42.6318205
+       ],
+       [
+        18.135086,
+        42.6318333
+       ],
+       [
+        18.1351213,
+        42.6318258
+       ],
+       [
+        18.1351356,
+        42.6318063
+       ],
+       [
+        18.1351348,
+        42.6317925
+       ],
+       [
+        18.1351236,
+        42.6317809
+       ],
+       [
+        18.1351377,
+        42.6317525
+       ],
+       [
+        18.1351391,
+        42.6317383
+       ],
+       [
+        18.1351246,
+        42.6317132
+       ],
+       [
+        18.1351166,
+        42.6317121
+       ],
+       [
+        18.1351426,
+        42.6316946
+       ],
+       [
+        18.135152,
+        42.6316959
+       ],
+       [
+        18.1351598,
+        42.6317057
+       ],
+       [
+        18.1351771,
+        42.6317099
+       ],
+       [
+        18.1352273,
+        42.6316892
+       ],
+       [
+        18.1352257,
+        42.6316787
+       ],
+       [
+        18.1352185,
+        42.6316733
+       ],
+       [
+        18.1352259,
+        42.6316672
+       ],
+       [
+        18.1352579,
+        42.6316664
+       ],
+       [
+        18.1352767,
+        42.6316751
+       ],
+       [
+        18.1353082,
+        42.6316668
+       ],
+       [
+        18.1353378,
+        42.6316467
+       ],
+       [
+        18.1353481,
+        42.6316271
+       ],
+       [
+        18.1354014,
+        42.6315869
+       ],
+       [
+        18.1354357,
+        42.6315824
+       ],
+       [
+        18.1354654,
+        42.6315892
+       ],
+       [
+        18.1354931,
+        42.6315879
+       ],
+       [
+        18.1355238,
+        42.6315797
+       ],
+       [
+        18.1355517,
+        42.6315633
+       ],
+       [
+        18.1355494,
+        42.6315435
+       ],
+       [
+        18.1355357,
+        42.6315279
+       ],
+       [
+        18.1355217,
+        42.631485
+       ],
+       [
+        18.135534,
+        42.6314429
+       ],
+       [
+        18.1355546,
+        42.63142
+       ],
+       [
+        18.1355594,
+        42.6313913
+       ],
+       [
+        18.135549,
+        42.6313387
+       ],
+       [
+        18.1355719,
+        42.6313203
+       ],
+       [
+        18.1355881,
+        42.6313135
+       ],
+       [
+        18.1356171,
+        42.6313161
+       ],
+       [
+        18.1356148,
+        42.6312975
+       ],
+       [
+        18.1355855,
+        42.6312723
+       ],
+       [
+        18.1355754,
+        42.6312191
+       ],
+       [
+        18.1355826,
+        42.6311974
+       ],
+       [
+        18.1355997,
+        42.6311828
+       ],
+       [
+        18.135659,
+        42.6311572
+       ],
+       [
+        18.1357082,
+        42.6311416
+       ],
+       [
+        18.1358098,
+        42.6311511
+       ],
+       [
+        18.1358394,
+        42.6311806
+       ],
+       [
+        18.1358394,
+        42.631194
+       ],
+       [
+        18.1358017,
+        42.6312056
+       ],
+       [
+        18.135796,
+        42.6312226
+       ],
+       [
+        18.1358165,
+        42.6312456
+       ],
+       [
+        18.1358511,
+        42.6312391
+       ],
+       [
+        18.1358614,
+        42.6312215
+       ],
+       [
+        18.1359226,
+        42.6312032
+       ],
+       [
+        18.1359656,
+        42.6311822
+       ],
+       [
+        18.1359824,
+        42.6311891
+       ],
+       [
+        18.1360043,
+        42.631181
+       ],
+       [
+        18.1360129,
+        42.6311602
+       ],
+       [
+        18.1359611,
+        42.6311006
+       ],
+       [
+        18.1359814,
+        42.6310488
+       ],
+       [
+        18.1359978,
+        42.631058
+       ],
+       [
+        18.1360171,
+        42.6310587
+       ],
+       [
+        18.1360431,
+        42.6310475
+       ],
+       [
+        18.1360909,
+        42.6310013
+       ],
+       [
+        18.136098,
+        42.630967
+       ],
+       [
+        18.1361553,
+        42.6309448
+       ],
+       [
+        18.1362274,
+        42.6308658
+       ],
+       [
+        18.136258,
+        42.6308619
+       ],
+       [
+        18.1362363,
+        42.6308218
+       ],
+       [
+        18.136231,
+        42.6307936
+       ],
+       [
+        18.1362528,
+        42.6307739
+       ],
+       [
+        18.1362935,
+        42.6307846
+       ],
+       [
+        18.13631,
+        42.6307945
+       ],
+       [
+        18.1363188,
+        42.6307767
+       ],
+       [
+        18.1363528,
+        42.6307472
+       ],
+       [
+        18.1363836,
+        42.6307385
+       ],
+       [
+        18.1364286,
+        42.6307071
+       ],
+       [
+        18.1364943,
+        42.630685
+       ],
+       [
+        18.1365453,
+        42.6306144
+       ],
+       [
+        18.1365742,
+        42.6305852
+       ],
+       [
+        18.1366312,
+        42.6305547
+       ],
+       [
+        18.1366504,
+        42.6305508
+       ],
+       [
+        18.136675,
+        42.6305581
+       ],
+       [
+        18.136759,
+        42.6305502
+       ],
+       [
+        18.1367725,
+        42.6305374
+       ],
+       [
+        18.1367901,
+        42.6304947
+       ],
+       [
+        18.1368171,
+        42.6304889
+       ],
+       [
+        18.1369049,
+        42.6305126
+       ],
+       [
+        18.1369352,
+        42.6305261
+       ],
+       [
+        18.1369404,
+        42.6305322
+       ],
+       [
+        18.1369232,
+        42.6305436
+       ],
+       [
+        18.136923,
+        42.630558
+       ],
+       [
+        18.1369478,
+        42.6305724
+       ],
+       [
+        18.1370211,
+        42.6305553
+       ],
+       [
+        18.1370332,
+        42.6305339
+       ],
+       [
+        18.1370281,
+        42.6305239
+       ],
+       [
+        18.137047,
+        42.6305166
+       ],
+       [
+        18.1370954,
+        42.6305171
+       ],
+       [
+        18.1371125,
+        42.6305235
+       ],
+       [
+        18.1371604,
+        42.6305837
+       ],
+       [
+        18.1371759,
+        42.6305627
+       ],
+       [
+        18.1371759,
+        42.6305486
+       ],
+       [
+        18.1371907,
+        42.6305494
+       ],
+       [
+        18.1371964,
+        42.63053
+       ],
+       [
+        18.1372198,
+        42.6305429
+       ],
+       [
+        18.1372245,
+        42.6305641
+       ],
+       [
+        18.1372704,
+        42.6305758
+       ],
+       [
+        18.1373597,
+        42.6305767
+       ],
+       [
+        18.1374261,
+        42.6305589
+       ],
+       [
+        18.1375211,
+        42.6305162
+       ],
+       [
+        18.1375664,
+        42.630528
+       ],
+       [
+        18.137618,
+        42.6305169
+       ],
+       [
+        18.1376381,
+        42.6305284
+       ],
+       [
+        18.1376757,
+        42.6305795
+       ],
+       [
+        18.1376797,
+        42.6305952
+       ],
+       [
+        18.1377271,
+        42.6306222
+       ],
+       [
+        18.1377564,
+        42.6306297
+       ],
+       [
+        18.1377734,
+        42.630646
+       ],
+       [
+        18.1377971,
+        42.6306892
+       ],
+       [
+        18.1378064,
+        42.630726
+       ],
+       [
+        18.1378,
+        42.6307622
+       ],
+       [
+        18.1378961,
+        42.6309235
+       ],
+       [
+        18.1379413,
+        42.6309672
+       ],
+       [
+        18.1379313,
+        42.6310214
+       ],
+       [
+        18.1379429,
+        42.6310625
+       ],
+       [
+        18.1379091,
+        42.6311259
+       ],
+       [
+        18.1378838,
+        42.6311607
+       ],
+       [
+        18.1378692,
+        42.6311719
+       ],
+       [
+        18.1378617,
+        42.6311718
+       ],
+       [
+        18.1378608,
+        42.6311595
+       ],
+       [
+        18.1376829,
+        42.6312478
+       ],
+       [
+        18.1376721,
+        42.631276
+       ],
+       [
+        18.1377175,
+        42.6313104
+       ],
+       [
+        18.13775,
+        42.6313515
+       ],
+       [
+        18.1378367,
+        42.6314173
+       ],
+       [
+        18.1378942,
+        42.6314305
+       ],
+       [
+        18.137859,
+        42.6314665
+       ],
+       [
+        18.137818,
+        42.6314713
+       ],
+       [
+        18.137809,
+        42.6315042
+       ],
+       [
+        18.1378503,
+        42.6315371
+       ],
+       [
+        18.1379525,
+        42.6315746
+       ],
+       [
+        18.1381053,
+        42.631716
+       ],
+       [
+        18.1382409,
+        42.6317524
+       ],
+       [
+        18.1383044,
+        42.6317527
+       ],
+       [
+        18.1382985,
+        42.6318139
+       ],
+       [
+        18.138004,
+        42.6317911
+       ],
+       [
+        18.1376422,
+        42.6315906
+       ],
+       [
+        18.1375352,
+        42.6312925
+       ],
+       [
+        18.1377011,
+        42.6311027
+       ],
+       [
+        18.1378027,
+        42.6309154
+       ],
+       [
+        18.1376643,
+        42.630722
+       ],
+       [
+        18.1375477,
+        42.6306759
+       ],
+       [
+        18.137537,
+        42.6306504
+       ],
+       [
+        18.1374856,
+        42.6306591
+       ],
+       [
+        18.137307,
+        42.6307684
+       ],
+       [
+        18.1370182,
+        42.6308007
+       ],
+       [
+        18.1366091,
+        42.6309236
+       ],
+       [
+        18.1363196,
+        42.6310281
+       ],
+       [
+        18.1361624,
+        42.6310298
+       ],
+       [
+        18.1360642,
+        42.6311091
+       ],
+       [
+        18.1361357,
+        42.6312733
+       ],
+       [
+        18.1358922,
+        42.6314522
+       ],
+       [
+        18.1356676,
+        42.6315237
+       ],
+       [
+        18.1356453,
+        42.6315941
+       ],
+       [
+        18.1353805,
+        42.6318601
+       ],
+       [
+        18.1352124,
+        42.6319625
+       ],
+       [
+        18.1349657,
+        42.632133
+       ],
+       [
+        18.1346027,
+        42.6321886
+       ],
+       [
+        18.1343238,
+        42.6322125
+       ],
+       [
+        18.1338216,
+        42.6321717
+       ],
+       [
+        18.1338176,
+        42.6320654
+       ],
+       [
+        18.1339042,
+        42.6320389
+       ],
+       [
+        18.1339058,
+        42.6320549
+       ],
+       [
+        18.1340071,
+        42.6321315
+       ],
+       [
+        18.1341873,
+        42.6321335
+       ],
+       [
+        18.1343551,
+        42.6320665
+       ],
+       [
+        18.1343803,
+        42.6320597
+       ],
+       [
+        18.1343987,
+        42.6320388
+       ],
+       [
+        18.134388,
+        42.6320192
+       ],
+       [
+        18.1343638,
+        42.6320073
+       ],
+       [
+        18.13433,
+        42.6319644
+       ],
+       [
+        18.1343048,
+        42.6319604
+       ],
+       [
+        18.1342814,
+        42.6319448
+       ],
+       [
+        18.1342799,
+        42.6319293
+       ],
+       [
+        18.1342736,
+        42.6319154
+       ],
+       [
+        18.1342791,
+        42.6318869
+       ],
+       [
+        18.1343196,
+        42.6318652
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-sv-jakov-orsula",
+    "name": "Sv. Jakov – Orsula (izvan koncesije)",
+    "status": "permit",
+    "place": "Dubrovnik",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "306410",
+      "kc": "5043/2",
+      "ref": "306410-5043/2"
+     }
+    ],
+    "permits": [
+     "kajaci (5 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     18.1371313,
+     42.6306182
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        18.1304309,
+        42.6339309
+       ],
+       [
+        18.1304623,
+        42.6339103
+       ],
+       [
+        18.1304876,
+        42.6339456
+       ],
+       [
+        18.1305007,
+        42.6339631
+       ],
+       [
+        18.1306036,
+        42.6341127
+       ],
+       [
+        18.1306198,
+        42.6341113
+       ],
+       [
+        18.1306738,
+        42.634107
+       ],
+       [
+        18.1306801,
+        42.6341065
+       ],
+       [
+        18.1306967,
+        42.6342177
+       ],
+       [
+        18.1306724,
+        42.6342376
+       ],
+       [
+        18.1306634,
+        42.6342396
+       ],
+       [
+        18.1306482,
+        42.6341378
+       ],
+       [
+        18.1305611,
+        42.6341437
+       ],
+       [
+        18.1303933,
+        42.6342543
+       ],
+       [
+        18.1303621,
+        42.6342266
+       ],
+       [
+        18.130543,
+        42.6341072
+       ],
+       [
+        18.1304226,
+        42.6339361
+       ],
+       [
+        18.1304309,
+        42.6339309
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-sv-jakov",
+    "name": "Sv. Jakov (izvan koncesije)",
+    "status": "permit",
+    "place": "Dubrovnik",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "306410",
+      "kc": "5796",
+      "ref": "306410-5796"
+     }
+    ],
+    "permits": [
+     "skuteri (2 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     18.1305934,
+     42.6341339
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        17.9094891,
+        42.7102613
+       ],
+       [
+        17.9094999,
+        42.7102946
+       ],
+       [
+        17.9095184,
+        42.7103512
+       ],
+       [
+        17.9095811,
+        42.7103394
+       ],
+       [
+        17.9096505,
+        42.7103123
+       ],
+       [
+        17.9096769,
+        42.7103025
+       ],
+       [
+        17.9097034,
+        42.7102927
+       ],
+       [
+        17.9097332,
+        42.7102869
+       ],
+       [
+        17.9097474,
+        42.7102837
+       ],
+       [
+        17.9097514,
+        42.7102826
+       ],
+       [
+        17.9097544,
+        42.7102803
+       ],
+       [
+        17.909846,
+        42.7102025
+       ],
+       [
+        17.9099383,
+        42.7101282
+       ],
+       [
+        17.9099364,
+        42.7101189
+       ],
+       [
+        17.9099304,
+        42.7100991
+       ],
+       [
+        17.909969,
+        42.7100769
+       ],
+       [
+        17.9099695,
+        42.7101316
+       ],
+       [
+        17.9097719,
+        42.7102881
+       ],
+       [
+        17.9096965,
+        42.710315
+       ],
+       [
+        17.9097001,
+        42.7103904
+       ],
+       [
+        17.9098056,
+        42.7103707
+       ],
+       [
+        17.9100014,
+        42.7103576
+       ],
+       [
+        17.9101064,
+        42.7103493
+       ],
+       [
+        17.9102029,
+        42.7103183
+       ],
+       [
+        17.9102343,
+        42.710308
+       ],
+       [
+        17.9102355,
+        42.7102759
+       ],
+       [
+        17.910471,
+        42.7102676
+       ],
+       [
+        17.9105831,
+        42.710403
+       ],
+       [
+        17.9105307,
+        42.7104499
+       ],
+       [
+        17.9105025,
+        42.7105039
+       ],
+       [
+        17.9104681,
+        42.710525
+       ],
+       [
+        17.9104292,
+        42.7105653
+       ],
+       [
+        17.9102501,
+        42.7105838
+       ],
+       [
+        17.9102501,
+        42.7105812
+       ],
+       [
+        17.910209,
+        42.7105842
+       ],
+       [
+        17.9100668,
+        42.7105998
+       ],
+       [
+        17.9099574,
+        42.7106102
+       ],
+       [
+        17.9098872,
+        42.7106042
+       ],
+       [
+        17.9097068,
+        42.7106232
+       ],
+       [
+        17.9097081,
+        42.7106
+       ],
+       [
+        17.9098131,
+        42.7105847
+       ],
+       [
+        17.9099941,
+        42.710573
+       ],
+       [
+        17.9100751,
+        42.7105678
+       ],
+       [
+        17.9102375,
+        42.71056
+       ],
+       [
+        17.9103268,
+        42.7105553
+       ],
+       [
+        17.9103267,
+        42.7105398
+       ],
+       [
+        17.9104071,
+        42.7105319
+       ],
+       [
+        17.9104315,
+        42.7105309
+       ],
+       [
+        17.9104291,
+        42.7104966
+       ],
+       [
+        17.9104057,
+        42.7104978
+       ],
+       [
+        17.9104009,
+        42.7104708
+       ],
+       [
+        17.9104427,
+        42.7104666
+       ],
+       [
+        17.9104403,
+        42.7104415
+       ],
+       [
+        17.910505,
+        42.7104212
+       ],
+       [
+        17.9105045,
+        42.7103594
+       ],
+       [
+        17.9104401,
+        42.710293
+       ],
+       [
+        17.9103621,
+        42.7102983
+       ],
+       [
+        17.9103118,
+        42.7103234
+       ],
+       [
+        17.9102308,
+        42.7103244
+       ],
+       [
+        17.9102285,
+        42.7103675
+       ],
+       [
+        17.9101246,
+        42.7103664
+       ],
+       [
+        17.9101041,
+        42.7103685
+       ],
+       [
+        17.9100518,
+        42.7103711
+       ],
+       [
+        17.9100047,
+        42.7103747
+       ],
+       [
+        17.909947,
+        42.7103798
+       ],
+       [
+        17.9099245,
+        42.7103819
+       ],
+       [
+        17.9098313,
+        42.7103846
+       ],
+       [
+        17.9098062,
+        42.71039
+       ],
+       [
+        17.9096834,
+        42.710415
+       ],
+       [
+        17.9096721,
+        42.7104168
+       ],
+       [
+        17.9096724,
+        42.7104068
+       ],
+       [
+        17.909502,
+        42.7104392
+       ],
+       [
+        17.9094732,
+        42.7104482
+       ],
+       [
+        17.9093692,
+        42.7104631
+       ],
+       [
+        17.9093271,
+        42.7104735
+       ],
+       [
+        17.9093177,
+        42.7104766
+       ],
+       [
+        17.9093155,
+        42.7104668
+       ],
+       [
+        17.9093312,
+        42.7104612
+       ],
+       [
+        17.9093637,
+        42.7104515
+       ],
+       [
+        17.9093712,
+        42.710449
+       ],
+       [
+        17.9094291,
+        42.7104302
+       ],
+       [
+        17.9094661,
+        42.7104194
+       ],
+       [
+        17.9095281,
+        42.7103982
+       ],
+       [
+        17.9095069,
+        42.7103648
+       ],
+       [
+        17.9095014,
+        42.7103539
+       ],
+       [
+        17.9094817,
+        42.7103038
+       ],
+       [
+        17.9094679,
+        42.7102645
+       ],
+       [
+        17.9094658,
+        42.7102588
+       ],
+       [
+        17.9094872,
+        42.7102554
+       ],
+       [
+        17.9094891,
+        42.7102613
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        17.9118156,
+        42.7117231
+       ],
+       [
+        17.9118826,
+        42.711587
+       ],
+       [
+        17.9119853,
+        42.7116863
+       ],
+       [
+        17.9120467,
+        42.7116489
+       ],
+       [
+        17.9119939,
+        42.7115939
+       ],
+       [
+        17.9120442,
+        42.7115659
+       ],
+       [
+        17.9120802,
+        42.7116542
+       ],
+       [
+        17.9120689,
+        42.711727
+       ],
+       [
+        17.9118156,
+        42.7117231
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-sudurad",
+    "name": "Suđurađ (Šipan)",
+    "status": "permit",
+    "place": "Suđurađ",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "307190",
+      "kc": "1864/1",
+      "ref": "307190-1864/1"
+     },
+     {
+      "ko": "307190",
+      "kc": "1473",
+      "ref": "307190-1473"
+     }
+    ],
+    "permits": [
+     "terasa ugostiteljskog objekta „Stara mlinica“ 50 m² (5 godina)",
+     "terasa ugostiteljskog objekta „Orica“ 40 m² (5 godina)",
+     "terasa ugostiteljskog objekta „Bowa“ 60 m² (5 godina)",
+     "terasa ugostiteljskog objekta „Balun“ 4 m² (5 godina)",
+     "trgovački štand do 3 m² (5 godina)",
+     "rashladni uređaj za sladoled i piće (2 kom, 5 godina)",
+     "kajaci (15 kom, 5 godina)",
+     "ležaljke i suncobrani (kamena obala ispred č.z. 1422) (25 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     17.9100437,
+     42.7105822
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        17.8526151,
+        42.7289402
+       ],
+       [
+        17.8528125,
+        42.7288736
+       ],
+       [
+        17.8530008,
+        42.7290584
+       ],
+       [
+        17.8530088,
+        42.7290642
+       ],
+       [
+        17.8526983,
+        42.7293862
+       ],
+       [
+        17.8526624,
+        42.7291592
+       ],
+       [
+        17.8526151,
+        42.7289402
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        17.8530017,
+        42.7288981
+       ],
+       [
+        17.8532749,
+        42.7288049
+       ],
+       [
+        17.8533283,
+        42.7287865
+       ],
+       [
+        17.8533519,
+        42.7289532
+       ],
+       [
+        17.8533524,
+        42.7289573
+       ],
+       [
+        17.8533533,
+        42.7289703
+       ],
+       [
+        17.8535877,
+        42.7290216
+       ],
+       [
+        17.8537554,
+        42.7290777
+       ],
+       [
+        17.8540227,
+        42.7292035
+       ],
+       [
+        17.8539667,
+        42.7292813
+       ],
+       [
+        17.853784,
+        42.7291731
+       ],
+       [
+        17.8535563,
+        42.7290971
+       ],
+       [
+        17.8531746,
+        42.7290707
+       ],
+       [
+        17.8530017,
+        42.7288981
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        17.8528125,
+        42.7288736
+       ],
+       [
+        17.8532222,
+        42.7287338
+       ],
+       [
+        17.8533283,
+        42.7287865
+       ],
+       [
+        17.8532749,
+        42.7288049
+       ],
+       [
+        17.8530017,
+        42.7288981
+       ],
+       [
+        17.8531746,
+        42.7290707
+       ],
+       [
+        17.8530008,
+        42.7290584
+       ],
+       [
+        17.8528125,
+        42.7288736
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        17.8533283,
+        42.7287865
+       ],
+       [
+        17.8534505,
+        42.7285858
+       ],
+       [
+        17.8536019,
+        42.7285835
+       ],
+       [
+        17.8537003,
+        42.7286335
+       ],
+       [
+        17.8538743,
+        42.728564
+       ],
+       [
+        17.854152,
+        42.7288146
+       ],
+       [
+        17.8540048,
+        42.7290964
+       ],
+       [
+        17.8539792,
+        42.7291478
+       ],
+       [
+        17.85392,
+        42.7291205
+       ],
+       [
+        17.8537866,
+        42.7290482
+       ],
+       [
+        17.8536582,
+        42.7289923
+       ],
+       [
+        17.8534769,
+        42.7289631
+       ],
+       [
+        17.8533519,
+        42.7289532
+       ],
+       [
+        17.8533283,
+        42.7287865
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-luka-sipan",
+    "name": "Šipanska Luka",
+    "status": "permit",
+    "place": "Šipanska Luka",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "Komercijalni sadržaji",
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "307220",
+      "kc": "7",
+      "ref": "307220-7"
+     },
+     {
+      "ko": "307220",
+      "kc": "8/1",
+      "ref": "307220-8/1"
+     },
+     {
+      "ko": "307220",
+      "kc": "8/2",
+      "ref": "307220-8/2"
+     },
+     {
+      "ko": "307220",
+      "kc": "9/1",
+      "ref": "307220-9/1"
+     }
+    ],
+    "permits": [
+     "šank s točionikom, terasom 40 m² i kemijskim toaletom (5 godina)",
+     "rashladni uređaj za sladoled i piće (1 kom, 5 godina)",
+     "kajaci (15 kom, 5 godina)",
+     "ležaljke i suncobrani (50 kom, 5 godina)",
+     "terasa ugostiteljskog objekta „Kod Marka“ 40 m² (5 godina)",
+     "terasa ugostiteljskog objekta „Lukrecija“ 40 m² (5 godina)",
+     "terasa ispred hotela Šipan 90 m² (5 godina)",
+     "terasa ugostiteljskog objekta „u Balda“ 60 m² (5 godina)",
+     "terasa ugostiteljskog objekta „Dubravka“ 40 m² (5 godina)",
+     "terasa ugostiteljskog objekta „Taverna“ 40 m² (5 godina)",
+     "objekt za prodaju brodskih karata do 15 m² (5 godina)",
+     "vaterpolo igralište u moru (600 m², 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     17.8537406,
+     42.7288121
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        17.9422181,
+        42.6907932
+       ],
+       [
+        17.942182,
+        42.6907767
+       ],
+       [
+        17.9422635,
+        42.6906953
+       ],
+       [
+        17.9423726,
+        42.6905141
+       ],
+       [
+        17.9423724,
+        42.6904343
+       ],
+       [
+        17.9423905,
+        42.6904327
+       ],
+       [
+        17.9423877,
+        42.6903435
+       ],
+       [
+        17.9423798,
+        42.6903439
+       ],
+       [
+        17.9423318,
+        42.6903451
+       ],
+       [
+        17.9423327,
+        42.6903593
+       ],
+       [
+        17.9423103,
+        42.690361
+       ],
+       [
+        17.942311,
+        42.6904233
+       ],
+       [
+        17.942337,
+        42.690421
+       ],
+       [
+        17.9423386,
+        42.6904374
+       ],
+       [
+        17.9423379,
+        42.6904935
+       ],
+       [
+        17.9423356,
+        42.6905174
+       ],
+       [
+        17.9422183,
+        42.6905205
+       ],
+       [
+        17.9421989,
+        42.690516
+       ],
+       [
+        17.9422116,
+        42.6904918
+       ],
+       [
+        17.9422439,
+        42.690316
+       ],
+       [
+        17.94228,
+        42.6901869
+       ],
+       [
+        17.9422987,
+        42.6900856
+       ],
+       [
+        17.9422995,
+        42.6899842
+       ],
+       [
+        17.9422927,
+        42.6899092
+       ],
+       [
+        17.9422561,
+        42.6899101
+       ],
+       [
+        17.9421375,
+        42.6896468
+       ],
+       [
+        17.9422012,
+        42.6896238
+       ],
+       [
+        17.9415233,
+        42.6885363
+       ],
+       [
+        17.9415142,
+        42.6885243
+       ],
+       [
+        17.941362,
+        42.6883494
+       ],
+       [
+        17.9412075,
+        42.6881855
+       ],
+       [
+        17.9412297,
+        42.6881742
+       ],
+       [
+        17.9413421,
+        42.6882967
+       ],
+       [
+        17.9414133,
+        42.6882806
+       ],
+       [
+        17.9414498,
+        42.6883342
+       ],
+       [
+        17.9415501,
+        42.6884888
+       ],
+       [
+        17.941934,
+        42.6890935
+       ],
+       [
+        17.9421069,
+        42.6893784
+       ],
+       [
+        17.9422531,
+        42.689605
+       ],
+       [
+        17.9422619,
+        42.6896217
+       ],
+       [
+        17.9422349,
+        42.6896299
+       ],
+       [
+        17.9421695,
+        42.6896518
+       ],
+       [
+        17.942261,
+        42.6898669
+       ],
+       [
+        17.9423742,
+        42.6898417
+       ],
+       [
+        17.9424264,
+        42.6898313
+       ],
+       [
+        17.9424717,
+        42.6899283
+       ],
+       [
+        17.9424741,
+        42.6900658
+       ],
+       [
+        17.9424495,
+        42.690217
+       ],
+       [
+        17.9424323,
+        42.6904862
+       ],
+       [
+        17.9424246,
+        42.6905906
+       ],
+       [
+        17.9422181,
+        42.6907932
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        17.9409622,
+        42.692461
+       ],
+       [
+        17.9409706,
+        42.6924696
+       ],
+       [
+        17.940987,
+        42.692487
+       ],
+       [
+        17.9409924,
+        42.6924928
+       ],
+       [
+        17.9410106,
+        42.6925125
+       ],
+       [
+        17.9410481,
+        42.6925528
+       ],
+       [
+        17.9410498,
+        42.692553
+       ],
+       [
+        17.9410643,
+        42.6925689
+       ],
+       [
+        17.9410847,
+        42.692591
+       ],
+       [
+        17.9410885,
+        42.6925946
+       ],
+       [
+        17.9410956,
+        42.6926021
+       ],
+       [
+        17.9411001,
+        42.6926067
+       ],
+       [
+        17.9410681,
+        42.6926326
+       ],
+       [
+        17.941059,
+        42.6926275
+       ],
+       [
+        17.941043,
+        42.6926186
+       ],
+       [
+        17.9407723,
+        42.6922513
+       ],
+       [
+        17.9406735,
+        42.69204
+       ],
+       [
+        17.940558,
+        42.6919087
+       ],
+       [
+        17.9408007,
+        42.691576
+       ],
+       [
+        17.9411539,
+        42.6913874
+       ],
+       [
+        17.9413115,
+        42.6913483
+       ],
+       [
+        17.9415762,
+        42.6911501
+       ],
+       [
+        17.9416346,
+        42.6912121
+       ],
+       [
+        17.9416451,
+        42.6912232
+       ],
+       [
+        17.941338,
+        42.6913811
+       ],
+       [
+        17.9413477,
+        42.6914094
+       ],
+       [
+        17.9411809,
+        42.6914303
+       ],
+       [
+        17.9411693,
+        42.6914335
+       ],
+       [
+        17.9411441,
+        42.6914488
+       ],
+       [
+        17.9409705,
+        42.6915364
+       ],
+       [
+        17.9408585,
+        42.6916
+       ],
+       [
+        17.9407955,
+        42.691635
+       ],
+       [
+        17.9407923,
+        42.6916374
+       ],
+       [
+        17.9407877,
+        42.6916403
+       ],
+       [
+        17.9407789,
+        42.6916495
+       ],
+       [
+        17.9407609,
+        42.6916731
+       ],
+       [
+        17.9407391,
+        42.6917175
+       ],
+       [
+        17.9407251,
+        42.6917407
+       ],
+       [
+        17.9407154,
+        42.6917557
+       ],
+       [
+        17.9407132,
+        42.6917593
+       ],
+       [
+        17.9407062,
+        42.691769
+       ],
+       [
+        17.9407037,
+        42.6917768
+       ],
+       [
+        17.9406975,
+        42.6917877
+       ],
+       [
+        17.9406932,
+        42.6917965
+       ],
+       [
+        17.9406875,
+        42.6918044
+       ],
+       [
+        17.9406835,
+        42.6918091
+       ],
+       [
+        17.9406763,
+        42.6918209
+       ],
+       [
+        17.9406689,
+        42.6918323
+       ],
+       [
+        17.9406616,
+        42.6918439
+       ],
+       [
+        17.9406521,
+        42.691857
+       ],
+       [
+        17.9406363,
+        42.6918782
+       ],
+       [
+        17.9406324,
+        42.6918852
+       ],
+       [
+        17.9406374,
+        42.6918915
+       ],
+       [
+        17.9406383,
+        42.6918933
+       ],
+       [
+        17.9406417,
+        42.691899
+       ],
+       [
+        17.9406421,
+        42.6919001
+       ],
+       [
+        17.9406558,
+        42.6919224
+       ],
+       [
+        17.940665,
+        42.691937
+       ],
+       [
+        17.9406767,
+        42.691955
+       ],
+       [
+        17.9406795,
+        42.6919593
+       ],
+       [
+        17.940682,
+        42.6919646
+       ],
+       [
+        17.940688,
+        42.6919737
+       ],
+       [
+        17.9406884,
+        42.6919765
+       ],
+       [
+        17.9407024,
+        42.6919989
+       ],
+       [
+        17.9407143,
+        42.6920236
+       ],
+       [
+        17.94072,
+        42.6920406
+       ],
+       [
+        17.9407291,
+        42.6920641
+       ],
+       [
+        17.9407337,
+        42.6920713
+       ],
+       [
+        17.9407365,
+        42.6920783
+       ],
+       [
+        17.9407504,
+        42.6921143
+       ],
+       [
+        17.9407564,
+        42.6921243
+       ],
+       [
+        17.9407661,
+        42.6921432
+       ],
+       [
+        17.9407728,
+        42.6921552
+       ],
+       [
+        17.9407808,
+        42.6921574
+       ],
+       [
+        17.9407901,
+        42.6921746
+       ],
+       [
+        17.9407973,
+        42.6921885
+       ],
+       [
+        17.9408104,
+        42.692211
+       ],
+       [
+        17.9408267,
+        42.6922414
+       ],
+       [
+        17.9408388,
+        42.6922611
+       ],
+       [
+        17.940854,
+        42.6922876
+       ],
+       [
+        17.9408606,
+        42.6922966
+       ],
+       [
+        17.9408723,
+        42.6923175
+       ],
+       [
+        17.9408882,
+        42.6923452
+       ],
+       [
+        17.9408978,
+        42.692364
+       ],
+       [
+        17.9409094,
+        42.6923817
+       ],
+       [
+        17.9409346,
+        42.6924264
+       ],
+       [
+        17.9409406,
+        42.6924373
+       ],
+       [
+        17.9409448,
+        42.6924449
+       ],
+       [
+        17.9409486,
+        42.6924508
+       ],
+       [
+        17.9409622,
+        42.692461
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        17.9398869,
+        42.6866695
+       ],
+       [
+        17.939463,
+        42.6864017
+       ],
+       [
+        17.9395445,
+        42.6863456
+       ],
+       [
+        17.9396998,
+        42.6863359
+       ],
+       [
+        17.9399546,
+        42.6865682
+       ],
+       [
+        17.9398614,
+        42.6866196
+       ],
+       [
+        17.9400713,
+        42.6868067
+       ],
+       [
+        17.9401587,
+        42.6867491
+       ],
+       [
+        17.9403819,
+        42.6870448
+       ],
+       [
+        17.9403619,
+        42.6870508
+       ],
+       [
+        17.9403222,
+        42.6870696
+       ],
+       [
+        17.9398869,
+        42.6866695
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        17.9398614,
+        42.6866196
+       ],
+       [
+        17.9399546,
+        42.6865682
+       ],
+       [
+        17.9401587,
+        42.6867491
+       ],
+       [
+        17.9400713,
+        42.6868067
+       ],
+       [
+        17.9398614,
+        42.6866196
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        17.9389428,
+        42.686191
+       ],
+       [
+        17.9390024,
+        42.6861294
+       ],
+       [
+        17.9390725,
+        42.6861476
+       ],
+       [
+        17.9390707,
+        42.686152
+       ],
+       [
+        17.9391428,
+        42.6861982
+       ],
+       [
+        17.9392079,
+        42.6861451
+       ],
+       [
+        17.9393485,
+        42.6862347
+       ],
+       [
+        17.9395445,
+        42.6863456
+       ],
+       [
+        17.939463,
+        42.6864017
+       ],
+       [
+        17.9390625,
+        42.6862187
+       ],
+       [
+        17.9389428,
+        42.686191
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        17.9390707,
+        42.686152
+       ],
+       [
+        17.9390725,
+        42.6861476
+       ],
+       [
+        17.9391358,
+        42.686099
+       ],
+       [
+        17.9392079,
+        42.6861451
+       ],
+       [
+        17.9391428,
+        42.6861982
+       ],
+       [
+        17.9390707,
+        42.686152
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-lopud",
+    "name": "Lopud – mjesna plaža, riva i plaža hotela Grand",
+    "status": "permit",
+    "place": "Lopud",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "306681",
+      "kc": "388",
+      "ref": "306681-388"
+     },
+     {
+      "ko": "306681",
+      "kc": "390/1",
+      "ref": "306681-390/1"
+     },
+     {
+      "ko": "306681",
+      "kc": "1050/1",
+      "ref": "306681-1050/1"
+     },
+     {
+      "ko": "306681",
+      "kc": "1050/2",
+      "ref": "306681-1050/2"
+     },
+     {
+      "ko": "306681",
+      "kc": "1088",
+      "ref": "306681-1088",
+      "splitInto": [
+       "1088/1",
+       "1088/2"
+      ]
+     }
+    ],
+    "permits": [
+     "terase 16 ugostiteljskih objekata na rivi (10–100 m²) (5 godina)",
+     "rashladni uređaj za sladoled i piće (5 kom, 5 godina)",
+     "prodaja na klupi (suveniri, voće i povrće) (4 kom, 5 godina)",
+     "daske za jedrenje, kajaci, kanui, pedaline i sl. (8 kom, 5 godina)",
+     "kajaci (8 kom, 5 godina)",
+     "kajaci (12 kom, 5 godina)",
+     "ležaljke i suncobrani (kod istezališta) (30 kom, 5 godina)",
+     "ležaljke i suncobrani (kod hotela Glavović) (105 kom, 5 godina)",
+     "ležaljke i suncobrani (ispred hotela Grand) (60 kom, 5 godina)",
+     "ležaljke i suncobrani (30 kom, 5 godina)",
+     "ležaljke i suncobrani (10 kom, 5 godina)",
+     "ležaljke i suncobrani (15 kom, 5 godina)",
+     "ležaljke i suncobrani (10 kom, 5 godina)",
+     "objekt za prodaju brodskih karata do 15 m² (5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni. Dio dozvola je na susjednim česticama riva (1524, 1342, 1334, 1609, 1610, 1614), koje nisu prikazane.",
+    "pin": [
+     17.9423443,
+     42.6898766
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        17.9510965,
+        42.6788492
+       ],
+       [
+        17.9514186,
+        42.678775
+       ],
+       [
+        17.9515248,
+        42.6787524
+       ],
+       [
+        17.9515321,
+        42.6787512
+       ],
+       [
+        17.9515427,
+        42.6787773
+       ],
+       [
+        17.9515893,
+        42.6788911
+       ],
+       [
+        17.951727,
+        42.6792026
+       ],
+       [
+        17.951833,
+        42.6794467
+       ],
+       [
+        17.9519643,
+        42.679736
+       ],
+       [
+        17.9517373,
+        42.6798408
+       ],
+       [
+        17.9514102,
+        42.6793883
+       ],
+       [
+        17.9510965,
+        42.6788492
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        17.951756,
+        42.679874
+       ],
+       [
+        17.9519807,
+        42.6797611
+       ],
+       [
+        17.952282,
+        42.6802075
+       ],
+       [
+        17.9521954,
+        42.680242
+       ],
+       [
+        17.9519851,
+        42.6803217
+       ],
+       [
+        17.951756,
+        42.679874
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        17.9520192,
+        42.6811132
+       ],
+       [
+        17.9519986,
+        42.6810999
+       ],
+       [
+        17.9519686,
+        42.6810803
+       ],
+       [
+        17.9519316,
+        42.6807923
+       ],
+       [
+        17.9522944,
+        42.6806153
+       ],
+       [
+        17.952424,
+        42.6805563
+       ],
+       [
+        17.9524531,
+        42.6805977
+       ],
+       [
+        17.9531151,
+        42.6811543
+       ],
+       [
+        17.952782,
+        42.6813449
+       ],
+       [
+        17.9526574,
+        42.6813701
+       ],
+       [
+        17.9526368,
+        42.6813738
+       ],
+       [
+        17.9525512,
+        42.6813331
+       ],
+       [
+        17.9524322,
+        42.6812696
+       ],
+       [
+        17.9523994,
+        42.6812492
+       ],
+       [
+        17.952338,
+        42.6812277
+       ],
+       [
+        17.9522766,
+        42.6812062
+       ],
+       [
+        17.9521766,
+        42.681173
+       ],
+       [
+        17.9521108,
+        42.6811541
+       ],
+       [
+        17.9520804,
+        42.6811426
+       ],
+       [
+        17.9520426,
+        42.6811274
+       ],
+       [
+        17.9520192,
+        42.6811132
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        17.9519793,
+        42.6811639
+       ],
+       [
+        17.9519746,
+        42.6811269
+       ],
+       [
+        17.9519857,
+        42.6811365
+       ],
+       [
+        17.9520095,
+        42.6811505
+       ],
+       [
+        17.9520604,
+        42.6811714
+       ],
+       [
+        17.9520928,
+        42.6811836
+       ],
+       [
+        17.9521552,
+        42.6812062
+       ],
+       [
+        17.9522858,
+        42.6812401
+       ],
+       [
+        17.9523527,
+        42.6812618
+       ],
+       [
+        17.95241,
+        42.6812918
+       ],
+       [
+        17.9525245,
+        42.6813559
+       ],
+       [
+        17.9525804,
+        42.6813837
+       ],
+       [
+        17.9520621,
+        42.6814752
+       ],
+       [
+        17.9519943,
+        42.6812391
+       ],
+       [
+        17.9519793,
+        42.6811639
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        17.9531151,
+        42.6811543
+       ],
+       [
+        17.9531963,
+        42.681105
+       ],
+       [
+        17.9533439,
+        42.6812286
+       ],
+       [
+        17.9535575,
+        42.6812793
+       ],
+       [
+        17.9535066,
+        42.6813501
+       ],
+       [
+        17.9533055,
+        42.6813225
+       ],
+       [
+        17.9531151,
+        42.6811543
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-sunj",
+    "name": "Plaža Šunj",
+    "status": "permit",
+    "place": "Lopud",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "306681",
+      "kc": "835",
+      "ref": "306681-835"
+     },
+     {
+      "ko": "306681",
+      "kc": "832",
+      "ref": "306681-832"
+     },
+     {
+      "ko": "306681",
+      "kc": "821",
+      "ref": "306681-821",
+      "splitInto": [
+       "821/1",
+       "821/2"
+      ]
+     },
+     {
+      "ko": "306681",
+      "kc": "818",
+      "ref": "306681-818"
+     }
+    ],
+    "permits": [
+     "šank s točionikom i kemijskim toaletom (5 godina)",
+     "ležaljke i suncobrani (100 kom, 5 godina)",
+     "ležaljke i suncobrani (300 kom, 5 godina)",
+     "ležaljke i suncobrani (300 kom, 5 godina)",
+     "šank s točionikom i kemijskim toaletom (5 godina)",
+     "ležaljke i suncobrani (100 kom, 5 godina)",
+     "kajaci (6 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     17.9525079,
+     42.6810877
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.0044,
+     42.67724
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-kolocep-donje-celo",
+    "name": "Koločep – Donje Čelo",
+    "status": "permit",
+    "place": "Donje Čelo",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Ugostiteljstvo i trgovina",
+     "Iznajmljivanje sredstava"
+    ],
+    "permits": [
+     "ležaljke i suncobrani (ispred hotela) (150 kom, 5 godina)",
+     "ležaljke i suncobrani (ispred Ville Ruže) (15 kom, 5 godina)",
+     "daske za jedrenje, kajaci, kanui, pedaline i sl. (15 kom, 5 godina)",
+     "terasa ugostiteljskog objekta „Stari miri“ 32 m² (5 godina)",
+     "terasa ugostiteljskog objekta „Callamota“ 40 m² (5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Nositelji dozvola nisu objavljeni. Plan navodi dio č.z. 1752/1 k.o. Koločep, obalni pojas od oko 1,5 km. Plaža je zato prikazana točkom prema karti OSM-a, približno.",
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        18.0185076,
+        42.669401
+       ],
+       [
+        18.0185218,
+        42.6697319
+       ],
+       [
+        18.0184858,
+        42.6699539
+       ],
+       [
+        18.0184498,
+        42.6701793
+       ],
+       [
+        18.0183502,
+        42.6704718
+       ],
+       [
+        18.0182714,
+        42.6705369
+       ],
+       [
+        18.0181631,
+        42.6705947
+       ],
+       [
+        18.0180673,
+        42.6706283
+       ],
+       [
+        18.0180352,
+        42.6706682
+       ],
+       [
+        18.0180089,
+        42.6705395
+       ],
+       [
+        18.0180015,
+        42.6704384
+       ],
+       [
+        18.0180044,
+        42.6702654
+       ],
+       [
+        18.0181206,
+        42.6702309
+       ],
+       [
+        18.0181761,
+        42.6701849
+       ],
+       [
+        18.0182476,
+        42.6701501
+       ],
+       [
+        18.018381,
+        42.669912
+       ],
+       [
+        18.0184294,
+        42.6697815
+       ],
+       [
+        18.0185076,
+        42.669401
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "dubrovnik-kolocep-gornje-celo",
+    "name": "Koločep – Gornje Čelo",
+    "status": "permit",
+    "place": "Gornje Čelo",
+    "municipality": "Grad Dubrovnik",
+    "county": "Dubrovačko-neretvanska županija",
+    "facilities": [
+     "Iznajmljivanje sredstava"
+    ],
+    "cadastre": [
+     {
+      "ko": "306606",
+      "kc": "1434/2",
+      "ref": "306606-1434/2"
+     }
+    ],
+    "permits": [
+     "daske za jedrenje, kajaci, kanui, pedaline i sl. (10 kom, 5 godina)"
+    ],
+    "note": "Dozvole uglavnom na 5 godina. Lokacija prema česticama iz plana (dio čestice). Nositelji dozvola nisu objavljeni.",
+    "pin": [
+     18.0182084,
+     42.670288
+    ],
+    "source": "Plan upravljanja pomorskim dobrom na području Grada Dubrovnika za razdoblje 2024.–2028. godine (Gradsko vijeće, 30. sjednica, 19.03.2024.) https://www.dubrovnik.hr/uploads/PLAN-UPRAVLJANJA-POMORSKIM-DOBROM.docx",
+    "updated": "2024-03-19"
+   }
+  }
+ ]
+}
